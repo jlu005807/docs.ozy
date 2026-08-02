@@ -9,7 +9,7 @@
 > - *lambda*表达式是C++编程中的游戏规则改变者。
 > - *lambda*是**创建函数对象**相当便捷的一种方法
 >
-> 1. STL中的“`_if`”算法（比如，`std::find_if`，`std::remove_if`，`std::count_if`等）通常需要繁琐的**谓词**可以通过lambda实现
+> 1. STL中的“`_if`”算法（比如，`std::find_if`，`std::remove_if`，`std::count_if`等）通常需要繁琐的**谓词**，可以通过lambda实现
 > 2. 用**比较函数**（比如，`std::sort`，`std::nth_element`，`std::lower_bound`等）来自定义算法也是同样方便的。
 > 3. 在STL外，*lambda*可以快速创建`std::unique_ptr`和`std::shared_ptr`的**自定义删除器**（见[Item18](https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item18.html)和[19](https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item19.html)）
 > 4. 线程API中**条件变量的谓词**指定变得同样简单
@@ -22,7 +22,7 @@
                [](int val){ return 0 < val && val < 10; });   //译者注：本行高亮就是*lambda*
   ```
 
-- **闭包**（*enclosure*）是*lambda*创建的**运行时对象**。依赖捕获模式，闭包持有被捕获数据的副本或者引用。在上面的`std::find_if`调用中，闭包是作为第三个实参在运行时传递给`std::find_if`的对象。
+- **闭包**（*closure*）是*lambda*创建的**运行时对象**。依赖捕获模式，闭包持有被捕获数据的副本或者引用。在上面的`std::find_if`调用中，闭包是作为第三个实参在运行时传递给`std::find_if`的对象。
 
 - **闭包类**（*closure class*）是从中**实例化闭包的类**。每个*lambda*都会使编译器生成唯一的闭包类。*lambda*中的语句成为其闭包类的**成员函数中的可执行指令**。
 
@@ -96,9 +96,9 @@
 > );
 > ```
 >
-> *lambda*对局部变量`divisor`进行了引用，但该变量的生命周期会在`addDivisorFilter`返回时结束，因此添加到`filters`的函数添加完，该函数就会导致未定义行为。
+> *lambda*对局部变量`divisor`进行了引用，但该变量的生命周期会在`addDivisorFilter`返回时结束，因此添加到`filters`的函数一旦在该函数返回后被调用，就会导致未定义行为。
 >
-> 通过显式的捕获，能更容易看到*lambda*的可行性**依赖**于变量`divisor`的生命周期。比起“`[&]`”传达的意思，显式捕获能让人更容易想起“确保没有悬空变量”。
+> 通过显式地捕获，能更容易看到*lambda*的可行性**依赖**于变量`divisor`的生命周期。比起“`[&]`”传达的意思，显式捕获能让人更容易想起“确保没有悬空变量”。
 
 - 一个闭包将会被马上使用（例如被传入到一个STL算法中）并且不会被拷贝
 
@@ -264,7 +264,7 @@ filters.emplace_back( 							    //现在divisor不会悬空了
 
   > [!tip]
   >
-  > 在C++14中，一个更好的捕获成员变量的方式时使用**通用的*lambda*捕获**：
+  > 在C++14中，一个更好的捕获成员变量的方式是使用**通用的*lambda*捕获**：
   >
   > ```c++
   > void Widget::addFilter() const
@@ -356,7 +356,7 @@ filters.emplace_back( 							    //现在divisor不会悬空了
   >
   > 高亮的文本包含了初始化捕获的使用（译者注：高亮了“`pw = std::move(pw)`”），“`=`”的左侧是指定的闭包类中数据成员的名称，右侧则是初始化表达式。
   >
-  > **`=`”左侧的作用域不同于右侧的作用域**。左侧的作用域是闭包类，右侧的作用域和*lambda*定义所在的作用域相同。
+  > **“`=`”左侧的作用域不同于右侧的作用域**。左侧的作用域是闭包类，右侧的作用域和*lambda*定义所在的作用域相同。
   >
   > > [!tip]
   > >
@@ -504,7 +504,7 @@ filters.emplace_back( 							    //现在divisor不会悬空了
 
 ## **Item 33: Use `decltype` on `auto&&` parameters to `std::forward` them**
 
-### lambada完美转发
+### lambda完美转发
 
 > [!important]
 >
@@ -543,7 +543,7 @@ filters.emplace_back( 							    //现在divisor不会悬空了
   >          { return func(normalize(std::forward<???>(x))); };
   > ```
   >
-  > 在理论和实际之间应该传递给`std::forward`的什么类型?
+  > 那么应该传递给`std::forward`什么类型呢？
   >
   > 这意味着在这个*lambda*中，可以通过检查形参`x`的类型来确定传递进来的实参是一个左值还是右值，`decltype`就可以实现这样的效果（见[Item3](https://cntransgroup.github.io/EffectiveModernCppChinese/1.DeducingTypes/item3.html)）。
   >

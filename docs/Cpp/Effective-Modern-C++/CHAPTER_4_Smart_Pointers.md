@@ -17,9 +17,9 @@
   >
   > 在C++11中存在四种智能指针
   >
-  > 1. `std::auto_ptr`是来自C++98的已废弃遗留物，它是一次标准化的尝试，后来变成了C++11的`std::unique_ptr`。拷贝一个`std::auto_ptr`会将它本身设置为null！）和令人沮丧的使用限制（比如不能将`std::auto_ptr`放入容器）。
+  > 1. `std::auto_ptr`是来自C++98的已废弃遗留物，它是一次标准化的尝试，后来变成了C++11的`std::unique_ptr`。由于C++98没有移动语义，它只能用拷贝来模拟移动，这导致了令人奇怪的代码（拷贝一个`std::auto_ptr`会将它本身设置为null！）和令人沮丧的使用限制（比如不能将`std::auto_ptr`放入容器）。
   > 2. `std::unique_ptr`在所有方面它都比`std::auto_ptr`好。
-  > 3. 在`std::auto_ptr`唯一合法的使用场景就是代码使用C++98编译器编译。
+  > 3. `std::auto_ptr`唯一合法的使用场景就是代码需要使用C++98编译器编译。
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### `std::unique_ptr`
 
-- 默认情况下，`std::unique_ptr`大小等同于原始指针，而且对于大多数操作（包括取消引用）
+- 默认情况下，`std::unique_ptr`大小等同于原始指针，而且对于大多数操作（包括解引用），它们执行的是完全相同的指令
 
   > - 可以在**内存和时间都比较紧张**的情况下使用它。如果原始指针够小够快，那么`std::unique_ptr`一样可以。
   >
@@ -105,7 +105,7 @@
    >       
    >    ```
    >
-   >    - 们通过基类指针删除派生类实例，为此，基类`Investment`必须有虚析构函数：
+   >    - 我们通过基类指针删除派生类实例，为此，基类`Investment`必须有虚析构函数：
    >
    >      ```cpp
    >      class Investment {
@@ -149,7 +149,7 @@
 
 - 对于函数对象形式的删除器来说，变化的大小取决于**函数对象中存储的状态多少**，无状态函数（stateless function）对象（比如不捕获变量的*lambda*表达式）对大小没有影响
 
-  > 这意味当自定义删除器可以实现为函数或者*lambda*时，尽量使用*lambda*：
+  > 这意味着当自定义删除器可以实现为函数或者*lambda*时，尽量使用*lambda*：
   >
   > ```cpp
   > auto delInvmt1 = [](Investment* pInvestment)        //无状态lambda的
@@ -173,7 +173,7 @@
   > 
   > ```
 
-- 工厂函数不是`std::unique_ptr`的唯一常见用法。作为实现**Pimpl Idiom**（译注：*pointer to implementation*，一种隐藏实际实现而减弱编译依赖性的设计思想
+- 工厂函数不是`std::unique_ptr`的唯一常见用法。它还可以作为实现**Pimpl Idiom**（译注：*pointer to implementation*，一种隐藏实际实现而减弱编译依赖性的设计思想）的工具。
 
 ### `std::unique_ptr`形式
 
@@ -185,7 +185,7 @@
 > - `std::unique_ptr`的API设计会自动匹配你的用法，
 > - 比如`operator[]`就是数组对象，解引用操作符（`operator*`和`operator->`）就是单个对象专有。
 
-- `std::unique_ptr`是C++11中表示专有所有权的方法，但是其最吸引人的功能之一是它可以轻松高效的转换为`std::shared_ptr`：
+- `std::unique_ptr`是C++11中表示专有所有权的方法，但是其最吸引人的功能之一是它可以轻松高效地转换为`std::shared_ptr`：
 
   ```cpp
   std::shared_ptr<Investment> sp =            //将std::unique_ptr
@@ -220,15 +220,15 @@
   >
   > 没有特定的`std::shared_ptr`拥有该对象。
   >
-  > 当**最后一个**指向某对象的`std::shared_ptr`不再指向那（比如因为`std::shared_ptr`被销毁或者指向另一个不同的对象），`std::shared_ptr`会销毁它所指向的对象。
+  > 当**最后一个**指向某对象的`std::shared_ptr`不再指向该对象时（比如因为`std::shared_ptr`被销毁或者指向另一个不同的对象），`std::shared_ptr`会销毁它所指向的对象。
 
-- 就垃圾回收来说，客户端不需要关心指向对象的生命周期，而对象的析构是确定性的（没有`std::unique_ptr`指向该对象）
+- 就垃圾回收来说，客户端不需要关心指向对象的生命周期，而对象的析构是确定性的（发生在没有`std::shared_ptr`指向该对象时）
 
 ### `std::shared_ptr`的引用计数
 
 - `std::shared_ptr`通过引用计数（*reference count*）来确保它是否是最后一个指向某种资源的指针，**引用计数关联资源并跟踪**有多少`std::shared_ptr`指向该资源。
 
-- `std::shared_ptr`**构造函数递增**引用计数值（注意是**通常**——原因参见下面），**析构函数递减**值，拷贝赋值运算符做前面这两个工作。
+- `std::shared_ptr`**构造函数递增**引用计数值（注意是**通常**——原因参见下面），**析构函数递减**引用计数值，拷贝赋值运算符做前面这两个工作。
 
   > 具体来说，`sp1`和`sp2`是`std::shared_ptr`并且指向不同对象
   >
@@ -432,7 +432,7 @@
 
 ### `std::weak_ptr`
 
-- `std::weak_ptr`最精确的描述：`std::shared_ptr`的增强
+- `std::weak_ptr`最精确的描述：像`std::shared_ptr`一样，但可以悬空的指针
 
   > 像`std::shared_ptr`（见[Item19](https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item19.html)）的但是不参与资源所有权共享的指针
   >
@@ -558,7 +558,7 @@
   > 有三种选择：
   >
   > 1. **原始指针**。如果`A`被销毁，但是`C`继续指向`B`，`B`就会有一个指向`A`的悬空指针。
-  > 2. **`std::shared_ptr`**。`A`和`B`都互相持有对方的`std::shared_ptr`，导致的`std::shared_ptr`环状结构（`A`指向`B`，`B`指向`A`）**阻止`A`和`B`的销毁**。当没有指针（C`不再指向`B）指向A和B的环形结构，每个的引用计数都还是1，无法降为0，**`A`和`B`都被泄漏**：程序无法访问它们，但是资源并没有被回收。
+  > 2. **`std::shared_ptr`**。`A`和`B`都互相持有对方的`std::shared_ptr`，导致的`std::shared_ptr`环状结构（`A`指向`B`，`B`指向`A`）**阻止`A`和`B`的销毁**。当没有指针（`C`不再指向`B`）指向A和B的环形结构时，每个的引用计数都还是1，无法降为0，**`A`和`B`都被泄漏**：程序无法访问它们，但是资源并没有被回收。
   > 3. **`std::weak_ptr`**。则避免了上述两个问题。并且破坏了A和B的环形结构。
   >
   > > [!tip]
@@ -567,7 +567,7 @@
   > >
   > > 在严格分层的数据结构比如树中，子节点只被父节点持有。当父节点被销毁时，子节点就被销毁。
   > >
-  > > 因此没有子节点解引用一个悬垂的父节点指针这样的风险。
+  > > 因此没有子节点解引用一个悬空的父节点指针这样的风险。
 
 - 效率角度来看，`std::weak_ptr`与`std::shared_ptr`基本相同。
 
@@ -592,7 +592,7 @@
 
 ## **Item 21: Prefer `std::make_unique` and `std::make_shared` to direct use of `new`**
 
-### `std::make_unique ans std::make_shared`
+### `std::make_unique and std::make_shared`
 
 - `std::make_unique`从C++14开始加入标准库。
 
@@ -667,7 +667,7 @@
 
   > 使用`std::make_shared`允许编译器生成更小，更快的代码，并使用更简洁的数据结构。
   >
-  > 对new的直接使用:`std::shared_ptr<Widget> spw(new Widget);`进行内存分配两次
+  > 对new的直接使用：`std::shared_ptr<Widget> spw(new Widget);`会进行两次内存分配
   >
   > `new`需要为`Widget`进行一次内存分配
   >
@@ -694,7 +694,7 @@
 
 - `make`函数第二个限制来自于其实现中的语法细节。
 
-  > `make`函数会将它们的参数完美转发给对象构造函数使用小括号
+  > `make`函数在将它们的参数完美转发给对象构造函数时，使用的是小括号
   >
   > 花括号初始化无法完美转发。但是，[Item30](https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html)介绍了一个变通的方法：使用`auto`类型推导从花括号初始化创建`std::initializer_list`对象
   >
@@ -715,7 +715,7 @@
 
    > `std::allocate_shared`需要的内存总大小不等于动态分配的对象大小，还需要**再加上**控制块大小
    >
-   > 而一些类重载了`operator new`和`operator delete`。这些函数的存在意味着对这些类型的对象的全局内存分配和释放是不合常规的。设计这种定制操作往往只会**精确的分配、释放对象大小的内存**。
+   > 而一些类重载了`operator new`和`operator delete`。这些函数的存在意味着对这些类型的对象的全局内存分配和释放是不合常规的。设计这种定制操作往往只会**精确地分配、释放对象大小的内存**。
 
 2. 如果对象类型非常大，而且销毁最后一个`std::shared_ptr`和销毁最后一个`std::weak_ptr`之间的时间很长，那么在销毁对象和释放它所占用的内存之间可能会出现延迟。
 
@@ -928,7 +928,7 @@
 
 - 允许**复制操作**，所以类`Widget`支持复制操作也很合理。 我们必须要自己来写这些函数
 
-  > 在头文件里声明函数，而在实现文件里去实现他们
+  > 在头文件里声明函数，而在实现文件里去实现它们
   >
   > ```cpp
   > class Widget {                          //仍然在“widget.h”中
@@ -979,7 +979,7 @@
 > };                                  //而不是std::unique_ptr
 > ```
 
-- `std::unique_ptr`和`std::shared_ptr`在`pImpl`指针上的表现上的区别的深层原因在于，他们**支持自定义删除器的方式不同**。
+- `std::unique_ptr`和`std::shared_ptr`在`pImpl`指针上的表现上的区别的深层原因在于，它们**支持自定义删除器的方式不同**。
 
   > - 对`std::unique_ptr`而言，**删除器的类型是这个智能指针的一部分**
   >   - 让编译器有可能生成更小的运行时数据结构和更快的运行代码
@@ -997,7 +997,7 @@
 > [!note]
 >
 > - Pimpl惯用法通过减少在类实现和类使用者之间的编译依赖来减少编译时间。
-> - 对于`std::unique_ptr`类型的`pImpl`指针，需要在头文件的类里声明特殊的成员函数，但是在实现文件里面来实现他们。即使是编译器自动生成的代码可以工作，也要这么做。
+> - 对于`std::unique_ptr`类型的`pImpl`指针，需要在头文件的类里声明特殊的成员函数，但是在实现文件里面来实现它们。即使是编译器自动生成的代码可以工作，也要这么做。
 > - 以上的建议只适用于`std::unique_ptr`，不适用于`std::shared_ptr`。
 
 ---

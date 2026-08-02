@@ -70,7 +70,7 @@
 
 - `std::move`和`std::forward`仅仅是**执行转换（cast）的函数**（事实上是函数模板）。
 - `std::move`无条件的将它的**实参转换为右值**
-- `std::forward`只在**特定情况满足**时下进行转换
+- `std::forward`只在**特定情况满足**时才进行转换
 
 ---
 
@@ -194,7 +194,7 @@
 >
 > 它们唯一的区别就是`std::move`总是执行转换，而`std::forward`偶尔为之。
 >
-> `std::forward`是可以完全胜任，`std::move`并非必须。
+> `std::forward`可以完全胜任，`std::move`并非必须。
 
 - `std::move`的吸引力在于它的便利性
 
@@ -527,7 +527,7 @@
 
 3. 关于对左值和右值的重载函数最重要的问题不是源代码的数量，也不是代码的运行时性能。而是设计的可扩展性差。
 
-   > `Widget::setName`有一个形参，因此需要两种重载实现，但是对于有更多形参的函数，每个都可能是左值或右值，重载函数的数量几何式增长：n个参数的话，就要实现2n种重载。
+   > `Widget::setName`有一个形参，因此需要两种重载实现，但是对于有更多形参的函数，每个都可能是左值或右值，重载函数的数量几何式增长：n个参数的话，就要实现2^n种重载。
    >
    > 此类函数的典型代表是`std::make_shared`，还有对于C++14的`std::make_unique`（见[Item21](https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item21.html)）。
    >
@@ -818,7 +818,7 @@
   >
   > “拷贝”non-`const`左值类型的`Person`交由完美转发构造函数处理，而不是拷贝构造函数。
   >
-  > 果我们将本例中的传递的对象改为`const`的，会得到完全不同的结果：
+  > 如果我们将本例中传递的对象改为`const`的，会得到完全不同的结果：
   >
   > ```cpp
   > const Person cp("Nancy");   //现在对象是const的
@@ -851,7 +851,7 @@
 > [!note]
 >
 > - 对通用引用形参的函数进行重载，通用引用函数的调用机会几乎总会比你期望的多得多。
-> - **完美转发构造函数是糟糕的实现**，因为对于non-`const`左值，它们比拷贝构造函数而更匹配，而且会劫持派生类对于基类的拷贝和移动构造函数的调用。
+> - **完美转发构造函数是糟糕的实现**，因为对于non-`const`左值，它们比拷贝构造函数更匹配，而且会劫持派生类对于基类的拷贝和移动构造函数的调用。
 
 ---
 
@@ -1267,7 +1267,7 @@ void logAndAdd(T&& name)
 >
 > 通常，**完美转发更有效率**，因为它避免了仅仅去为了符合形参声明的类型而创建临时对象。
 >
-> 完美转发也有缺点。即使某些类型的实参可以传递给接受特定类型的函数，也无法完美转发。。[Item30](https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html)中探索了完美转发失败的例子。
+> 完美转发也有缺点。即使某些类型的实参可以传递给接受特定类型的函数，也无法完美转发。[Item30](https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html)中探索了完美转发失败的例子。
 >
 > 第二个问题是当客户传递**无效参数**时错误消息的可理解性。
 
@@ -1647,7 +1647,7 @@ C++11最显眼的功能之一就是完美转发功能。
   >
   > 关于通常目的的转发，我们将处理**引用**形参。
   >
-  > **完美转发**（*perfect forwarding*）意味不仅转发对象，还转发显著的特征：类型，是**左值还是右值**，是**`const`还是`volatile`**。
+  > **完美转发**（*perfect forwarding*）意味着不仅转发对象，还转发其显著的特征：类型，是**左值还是右值**，是**`const`还是`volatile`**。
   >
   > 将使用**通用引用**（参见[Item24](https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item24.html)），因为通用引用形参被传入实参时才确定是左值还是右值。
 
@@ -1758,7 +1758,7 @@ fwd({ 1, 2, 3 });       //错误！不能编译
 > widgetData.reserve(Widget::MinVals);        //使用MinVals
 > ```
 >
-> 译器通过将值28放入所有提到`MinVals`的位置来补充缺少的定义（就像它们被要求的那样）
+> 编译器通过将值28放入所有提到`MinVals`的位置来补充缺少的定义（就像它们被要求的那样）
 >
 > 上面的代码仍然可以编译，但是链接时就会报错，直到为`MinVals`提供定义
 
@@ -1898,7 +1898,7 @@ fwd(h.totalLength);             //错误！
 >
 > 传reference-to-`const`形参的情况中，标准要求这个引用实际上绑定到存放位域值的副本对象
 >
-> 但是eference-to-`const`不直接绑定到位域，而是绑定位域值拷贝到的一个**普通对象**。
+> 但是reference-to-`const`不直接绑定到位域，而是绑定位域值拷贝到的一个**普通对象**。
 
 可以自己创建副本然后利用副本调用完美转发。在`IPv4Header`的例子中，可以如下写法：
 

@@ -61,7 +61,7 @@ f(&x);                          //T是int，param的类型是int*
 f(px);                          //T是const int，param的类型是const int*
 ```
 
-`px`的point-ness在类型推导中被忽略了
+`px`的point-ness在类型推导中被忽略了。
 
 ---
 
@@ -69,7 +69,7 @@ f(px);                          //T是const int，param的类型是const int*
 
 ### [情景二：`ParamType`是一个通用引用](https://cntransgroup.github.io/EffectiveModernCppChinese/1.DeducingTypes/item1.html#情景二paramtype是一个通用引用)
 
-这样的形参被声明为像右值引用一样（也就是，在函数模板中假设有一个类型形参`T`，那么通用引用声明形式就是`T&&`或者是`auto&&`)
+这样的形参被声明为像右值引用一样（也就是，在函数模板中假设有一个类型形参`T`，那么通用引用声明形式就是`T&&`或者是`auto&&`）
 
 - 如果`expr`是左值，`T`和`ParamType`都会被推导为左值引用。这非常不寻常，第一，这是模板类型推导中唯一一种`T`被推导为引用的情况。第二，虽然`ParamType`被声明为右值引用类型，但是最后推导的结果是左值引用。
 - 如果`expr`是右值，就使用正常的（也就是**情景一**）推导规则
@@ -124,7 +124,7 @@ f(rx);                          //T和param的类型都是int
 - `param`是一个完全独立于`cx`和`rx`的对象——是`cx`或`rx`的一个拷贝。
 - 具有常量性的`cx`和`rx`不可修改并不代表`param`也是一样。
 
-只有在传值给形参时才会忽略`const`（和`volatile`）这一点很重要:
+只有在传值给形参时才会忽略`const`（和`volatile`），这一点很重要：
 
 ```cpp
 template<typename T>
@@ -155,7 +155,7 @@ const char * ptrToName = name;          //数组退化为指针
 
 
 
-- 传值给模板的一个数组类型会被推导为一个指针类型
+- 以传值方式传给模板的数组类型实参，会被推导为一个指针类型
 
 ```cpp
 void myFunc(int param[]);
@@ -175,7 +175,7 @@ void f(T& param);                       //传引用形参的模板
 f(name);                                //T被推导为const char[13]
 ```
 
-借助可声明指向数组的引用的能力，使得我们可以**创建一个模板函数来推导出数组的大小**
+借助可声明指向数组的引用的能力，我们可以**创建一个模板函数来推导出数组的大小**
 
 ```cpp
 //在编译期间返回一个数组大小的常量值（//数组形参没有名字，
@@ -223,7 +223,7 @@ f2(someFunc);                       //param被推导为指向函数的引用，
 
 > [!note]
 >
-> - 在模板类型推导时，有引用的实参会被视为无引用，他们的**引用会被忽略**
+> - 在模板类型推导时，有引用的实参会被视为无引用，它们的**引用会被忽略**
 > - 对于通用引用的推导，**左值实参会被特殊对待**
 > - 对于传值类型推导，`const`和/或`volatile`实参会被认为是non-`const`的和non-`volatile`的
 > - 在模板类型推导时，**数组名或者函数名实参会退化为指针**，除非它们被用于初始化引用
@@ -243,7 +243,7 @@ f2(someFunc);                       //param被推导为指向函数的引用，
 在使用`auto`作为类型说明符的变量声明中，类型说明符代替了`ParamType`，因此Item1描述的三个情景稍作修改就能适用于auto：
 
 - 情景一：类型说明符是一个指针或引用但不是通用引用
-- 情景二：类型说明符一个通用引用
+- 情景二：类型说明符是一个通用引用
 - 情景三：类型说明符既不是指针也不是引用
 
 ```cpp
@@ -304,7 +304,7 @@ auto x4{ 27 };                  //同上
 auto x5 = { 1, 2, 3.0 };        //错误！无法推导std::initializer_list<T>中的T
 ```
 
-这里确实发生了两种类型推导是很重要的。
+认识到这里确实发生了两种类型推导是很重要的。
 
 - 一种是由于`auto`的使用：`x5`使用花括号的方式进行初始化，`x5`必须被推导为`std::initializer_list`。
 - `std::initializer_list<T>`会被某种类型`T`实例化，`T`也会被推导，推导之所以失败，是因为在花括号中的值并不是同一种类型。
@@ -368,7 +368,7 @@ resetV({ 1, 2, 3 });            //错误！不能推导{ 1, 2, 3 }的类型
 
 ### 主要作用
 
-`decltype`只是简单的返回**名字或者表达式的类型**：
+`decltype`只是简单地返回**名字或者表达式的类型**：
 
 ```cpp
 const int i = 0;                //decltype(i)是const int
@@ -397,7 +397,7 @@ vector<int> v;                  //decltype(v)是vector<int>
 if (v[0] == 0)…                 //decltype(v[0])是int&
 ```
 
-C++11，`decltype`最主要的用途就是用于**声明函数模板**，而这个函数返回类型依赖于形参类型。
+在C++11中，`decltype`最主要的用途就是用于**声明函数模板**，而这个函数的返回类型依赖于形参类型。
 
 ```cpp
 template<typename Container, typename Index>    //最终的C++14版本
@@ -447,9 +447,9 @@ decltype(auto) myWidget2 = cw;          //decltype类型推导
 
 > [!note]
 >
-> - `decltype`总是**不加修改**的产生变量或者表达式的类型。
+> - `decltype`总是**不加修改**地产生变量或者表达式的类型。
 > - 对于`T`类型的不是单纯的变量名的左值表达式，`decltype`总是产出`T`的引用即`T&`。
-> - C++14支持`decltype(auto)`，就像`auto`一样，推导出类型，但是它使**用`decltype`的规则**进行推导。
+> - C++14支持`decltype(auto)`，就像`auto`一样，推导出类型，但是它使用**`decltype`的规则**进行推导。
 
 ---
 
@@ -461,8 +461,8 @@ decltype(auto) myWidget2 = cw;          //decltype类型推导
 
 ### 1. [IDE编辑器](https://cntransgroup.github.io/EffectiveModernCppChinese/1.DeducingTypes/item4.html#ide编辑器)
 
-- 在IDE中的代码编辑器通常可以显示程序代码中变量，函数，参数的类型，你只需要简单的把鼠标移到它们的上面
-- 为此，你的代码必须或多或少的处于可编译状态，因为IDE之所以能提供这些信息是因为一个C++编译器（或者至少是前端中的一个部分）运行于IDE中。
+- 在IDE中的代码编辑器通常可以显示程序代码中变量、函数、参数的类型，你只需要简单地把鼠标移到它们的上面
+- 为此，你的代码必须或多或少地处于可编译状态，IDE之所以能提供这些信息，是因为一个C++编译器（或者至少是前端中的一个部分）运行于IDE中。
 
 ---
 
@@ -478,7 +478,7 @@ TD<decltype(x)> xType;              //引出包含x和y
 TD<decltype(y)> yType;              //的类型的错误消息
 ```
 
-***variableName*****Type**的结构来命名变量，因为这样它们产生的错误消息可以有助于我们查找
+使用***variableName*****Type**的结构来命名变量，因为这样它们产生的错误消息可以有助于我们查找推导出的类型。
 
 ---
 
@@ -491,6 +491,6 @@ std::cout << typeid(x).name() << '\n';  //显示x和y的类型
 std::cout << typeid(y).name() << '\n';
 ```
 
-对一个对象如`x`或`y`调用`typeid`产生一个`std::type_info`的对象，然后`std::type_info`里面的成员函数`name()`来产生一个C风格的字符串（即一个`const char*`）表示变量的名字。
+对一个对象如`x`或`y`调用`typeid`会产生一个`std::type_info`的对象，然后调用`std::type_info`里面的成员函数`name()`来产生一个C风格的字符串（即一个`const char*`）表示类型的名字。
 
-`td::type_info::name`的结果并不总是可信的
+`std::type_info::name`的结果并不总是可信的。

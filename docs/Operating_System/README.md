@@ -22,4 +22,4 @@
 
 
 我的github仓库[Operating_System](https://github.com/jlu005807/Operating_System)
-欢迎在仓库内提交 Issue 或 PR 来提供建建议和见解
+欢迎在仓库内提交 Issue 或 PR 来提供建议和见解

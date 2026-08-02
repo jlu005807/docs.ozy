@@ -22,7 +22,7 @@ public:
 ```
 
 ## 2. this 指针
-- 在非静态成员函数内部，`this` 指向当前对象（类型为 `T* const` 或 `const T* const` 于 `const` 成员函数）。
+- 在非静态成员函数内部，`this` 指向当前对象（类型为 `T* const`；在 `const` 成员函数中则为 `const T* const`）。
 - `this` 不能用于静态成员函数。
 
 示例：
@@ -32,7 +32,7 @@ struct S { int x; void set(int v){ this->x = v; } };
 ```
 
 ## 3. 类的定义与组织
-- 类通常放在头文件（.h/.hpp），成员函数实现放在源文件（.cpp），可以使用前置声明（forward declaration）降低编译依赖。`
+- 类通常放在头文件（.h/.hpp），成员函数实现放在源文件（.cpp），可以使用前置声明（forward declaration）降低编译依赖。
 - 使用 `#pragma once` 或 include guard 防止重复包含。
 
 示例：
@@ -83,7 +83,7 @@ class Small{ public: int id() const { return 42; } };
 设计建议：使用最小可见性原则（最少公开），通过接口隔离实现细节；对跨模块接口，暴露稳定、简单的函数签名。
 
 ## 8. 常量成员函数与 this 的类型
-- 常成员函数（`T::f() const`）中，`this` 的类型为 `const T* const`；因此只能调用其它 `const` 函数或访问可变成员。
+- 常成员函数（`T::f() const`）中，`this` 的类型为 `const T* const`；因此只能调用其它 `const` 成员函数，且不能修改数据成员（`mutable` 成员除外）。
 
 示例：
 

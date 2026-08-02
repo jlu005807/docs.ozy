@@ -51,6 +51,7 @@ public:
 
 Base* basePtr = new Derived();
 AnotherDerived* anotherPtr = dynamic_cast<AnotherDerived*>(basePtr);
+```
 
 # dynamic_cast（与类型转换概览）
 

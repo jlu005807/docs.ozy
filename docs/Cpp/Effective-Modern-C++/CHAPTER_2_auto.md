@@ -24,7 +24,7 @@ void dwim(It b,It e)
 }
 ```
 
-- 使用C++14，lambda*表达式中的形参也可以使用`auto`：
+- 使用C++14，*lambda*表达式中的形参也可以使用`auto`：
 
 ```cpp
 auto derefLess =                                //C++14版本
@@ -35,8 +35,8 @@ auto derefLess =                                //C++14版本
 
 ### std::function
 
-- `std::function`是一个C++11标准模板库中的一个模板，泛化了函数指针的概念。
-- `std::function`可以指向任何可调用对象，创建`std::function`对象时你也需要提供函数签名，由于它是一个模板所以你需要在它的模板参数里面提供。
+- `std::function`是C++11标准模板库中的一个模板，泛化了函数指针的概念。
+- `std::function`可以指向任何可调用对象，创建`std::function`对象时你也需要提供函数签名，由于它是一个模板，所以你需要在它的模板参数里面提供这个签名。
 
 ```cpp
 bool(const std::unique_ptr<Widget> &,           //C++11
@@ -58,9 +58,9 @@ derefUPLess = [](const std::unique_ptr<Widget> &p1,
 
 ```
 
-具体实现我们得知通过`std::function`调用一个闭包几乎无疑比`auto`声明的对象调用要慢。`std::function`方法比`auto`方法要更耗空间且更慢，还可能有*out-of-memory*异常。
+从具体实现我们得知，通过`std::function`调用一个闭包几乎无疑比通过`auto`声明的对象调用要慢。`std::function`方法比`auto`方法要更耗空间且更慢，还可能有*out-of-memory*异常。
 
-- `auto`除了可以避免未初始化的无效变量，省略冗长的声明类型，直接保存闭包外，可以实现类型快捷方式转变
+- `auto`除了可以避免未初始化的无效变量，省略冗长的声明类型，直接保存闭包外，还可以避免“类型快捷方式（type shortcuts）”带来的问题
 
 ```cpp
 auto sz =v.size();                      //sz的类型是std::vector<int>::size_type
@@ -81,7 +81,7 @@ auto sz =v.size();                      //sz的类型是std::vector<int>::size_t
 
 
 
-- 假如我有一个函数，参数为`Widget`，返回一个`std::vector<bool>`，这里的`bool`表示`Widget`是否提供一个独有的特性。
+- 假如我有一个函数，参数为`Widget`，返回一个`std::vector<bool>`，这里的每个`bool`表示`Widget`是否提供某个特定的特性。
 
 ```cpp
 std::vector<bool> features(const Widget& w);
@@ -106,7 +106,7 @@ bool highPriority = features(w)[5];     //显式的声明highPriority的类型
 auto highPriority = features(w)[5];     //推导highPriority的类型
 ```
 
-- 同样的，`features`返回一个`std::vector<bool>`对象，再调用`operator[]`，`operator[]`将会返回一个`std::vector<bool>::reference`对象，但是现在这里有一点变化了，`auto`推导`highPriority`的类型为`std::vector<bool>::reference`，但是`highPriority`对象没有第五*bit*的值。
+- 同样的，`features`返回一个`std::vector<bool>`对象，再调用`operator[]`，`operator[]`将会返回一个`std::vector<bool>::reference`对象，但是现在这里有一点变化了，`auto`推导`highPriority`的类型为`std::vector<bool>::reference`，但是`highPriority`对象并不真正持有第五个*bit*的值。
 
 原因：`std::vector<bool>::reference`是一个代理类
 
@@ -116,7 +116,7 @@ auto highPriority = features(w)[5];     //推导highPriority的类型
 
 - 作为一个通则，**不可见的代理类通常不适用于`auto`**。
 
-- 解决：强制使用一个不同的类型推导形式，这种方法我通常称之为显式类型初始器惯用法（*the explicitly typed initialized idiom*)。
+- 解决：强制使用一个不同的类型推导形式，这种方法我通常称之为显式类型初始器惯用法（*the explicitly typed initializer idiom*）。
 
   > ```cpp
   > auto highPriority = static_cast<bool>(features(w)[5]);

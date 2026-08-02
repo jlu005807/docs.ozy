@@ -18,7 +18,7 @@
 
 | 术语                           | 通俗解释                                                     |
 | ------------------------------ | ------------------------------------------------------------ |
-| **Natural Join（自然连接）**   | 自动匹配两个表中「列名 + 数据类型完全相同」的列（比如 course 和 prereq 都有 course_id，就自动按这个列匹配），结果中会去重重复的列（只留一个 course_id） |
+| **Natural Join（自然连接）**   | 自动匹配两个表中「列名 + 数据类型完全相同」的列（比如 course 和 prereq 都有 course_id，就自动按这个列匹配），结果中会去除重复的列（只留一个 course_id） |
 | **Join Type（连接类型）**      | 内连接（inner）：**只保留匹配行**；左 / 右外连接（left/right outer）：保留左 / 右表所有行；全外连接（full outer）：保留两侧所有行 |
 | **Join Condition（连接条件）** | ON <条件>：手动指定匹配规则（比如只按 course_id 匹配）；USING (列名)：手动指定匹配列（自动去重该列）；Natural：自动匹配同名列 |
 
@@ -207,7 +207,7 @@ group by dept_name;  -- 按部门分组
 
 3. 递归视图（recursive）:如果一个视图 v 依赖于它自己（直接 / 间接），那么这个视图就是 “递归视图”。依赖链形成 “自环”，是特殊的嵌套视图
 
-   - SQL 定义有一个 **强制固定结构**，**永远由两部分组成(基础查询+递归查询），通过 `UNION ALL` 拼接**，缺一不可
+   - SQL 定义有一个 **强制固定结构**，**永远由两部分组成（基础查询+递归查询），通过 `UNION ALL` 拼接**，缺一不可
 
      ```sql
      CREATE RECURSIVE VIEW 递归视图名 AS
@@ -298,7 +298,7 @@ GROUP BY dept_name;
 
 事务的启动与结束：隐式启动 + 显式 / 自动结束
 
-- 事务隐形启动，即事务不会要求你手动写 “开始事务”，而是「自动启动」
+- 事务隐式启动，即事务不会要求你手动写 “开始事务”，而是「自动启动」
 - 通过 commit/rollback 结束
   - `commit work`（提交事务）：事务中所有操作执行成功，**确认将修改永久保存**到数据库；
   - `rollback work`（回滚事务）：撤销事务中所有已执行的操作，数据**回到事务开始前**的状态；
@@ -512,7 +512,7 @@ check (time_slot_id in (select time_slot_id from time_slot))
 
 - 为什么不优先用外键（Foreign Key）？
 
-  > **被引用的字段必须是主表的主键或候选键（UNIQUE 约束）**；如果`time_slot.time_slot_id`仅仅为主键的一部分不满足这个条件，外键无法创建，才会退而求其次想写 CHECK 约束
+  > **被引用的字段必须是主表的主键或候选键（UNIQUE 约束）**；如果`time_slot.time_slot_id`仅仅是主键的一部分，不满足这个条件，外键无法创建，才会退而求其次想写 CHECK 约束
 
 Every section has at least one instructor teaching the section（每个课程段至少有一位授课教师）
 

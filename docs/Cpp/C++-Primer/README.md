@@ -1,7 +1,7 @@
 # C++-Primer 
 
 - 本目录收集了基于《C++ Primer》/C++ 基础与进阶主题的笔记与章节译注，面向想系统学习 C++ 语言及 STL 的读者。
-- 在掌握了`cpp`的基础知识的基础上，通过学习`cpp`的高级语法可以更好掌握这门语言
+- 在掌握了`cpp`基础知识的前提下，通过学习`cpp`的高级语法可以更好地掌握这门语言。
 - 在[yuzujr](https://github.com/yuzujr)的笔记上完成,所以有问题也可以寻找[yuzujr](https://github.com/yuzujr)进行咨询。
 - tip:[yuzujr](https://github.com/yuzujr)看到后让我请他喝奶茶，在这里募捐，可以在首页付款并备注
 

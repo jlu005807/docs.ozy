@@ -15,6 +15,6 @@
 - `Algorithms/`：算法思想与常见算法（分治、动态规划、贪心、回溯、分支限界等），含概念解释与示例。
 
 我的github仓库[Data_Structure_and_Algorithm](https://github.com/jlu005807/Data_Structure_and_Algorithm)
-欢迎在仓库内提交 Issue 或 PR 来提供建建议和见解
+欢迎在仓库内提交 Issue 或 PR 来提供建议和见解
 
 
