@@ -2706,7 +2706,7 @@
 </tbody>
 </table>
 <h3 id="密码系统的核心组成要素"><a name="密码系统的核心组成要素" class="anchor-navigation-ex-anchor" href="#密码系统的核心组成要素"><i class="fa fa-link" aria-hidden="true"></i></a>密码系统的核心组成要素</h3>
-<p>加密技术是对信息进行编码（加密）和解码（解密）的技术，</p>
+<p>加密技术是对信息进行编码（加密）和解码（解密）的技术：</p>
 <ul>
 <li>编码（加密）是把原来可读信息（又称明文）译成代码形式（又称密文）</li>
 <li>其逆过程就是解码（解密）</li>
@@ -2763,7 +2763,7 @@
 <ul>
 <li><p>仿射密码 (Affine Cipher)：代换密码的数学泛化。</p>
 <ul>
-<li><strong>加密公式：**</strong>加密动作<em>*：</em>c<em>=(</em>k<em>1×</em>m<em>+</em>k2)(mod26)。也就是把明文字母的数字 <em>m</em> 乘以 <em>k</em>1，再加上 <em>k</em>2，最后除以26取余数，得到密文字母 <em>c</em>。</li>
+<li><strong>加密公式（加密动作）</strong>：<em>c</em>=(<em>k</em>1×<em>m</em>+<em>k</em>2)(mod26)。也就是把明文字母的数字 <em>m</em> 乘以 <em>k</em>1，再加上 <em>k</em>2，最后除以26取余数，得到密文字母 <em>c</em>。</li>
 </ul>
 </li>
 <li><strong>解密动作</strong>：<em>m</em>=<em>k</em>1−1×(<em>c</em>−<em>k</em>2)(mod26)。解密是加密的逆运算：先把加上的 <em>k</em>2 减掉，然后再除以 <em>k</em>1。但在模运算（取余运算）中，我们不能直接做除法，而是要乘以 <em>k</em>1 的<strong>“模乘法逆元（<em>k</em>1−1）”</strong>。</li>
@@ -2775,12 +2775,12 @@
 </ul>
 <h2 id="对称密码体制：效率与保密的平衡"><a name="对称密码体制：效率与保密的平衡" class="anchor-navigation-ex-anchor" href="#对称密码体制：效率与保密的平衡"><i class="fa fa-link" aria-hidden="true"></i></a>对称密码体制：效率与保密的平衡</h2>
 <h3 id="kerckhoff原理"><a name="kerckhoff原理" class="anchor-navigation-ex-anchor" href="#kerckhoff原理"><i class="fa fa-link" aria-hidden="true"></i></a>Kerckhoff原理</h3>
-<p><strong>Kerckhoff原理</strong>指出：<strong>只有密钥是保密的</strong>。即密码分析者知道双方使用的密码系统，包括明文的统计特性、加解密体制等， 唯一不知道的是密钥</p>
+<p><strong>Kerckhoff原理</strong>指出：<strong>只有密钥是保密的</strong>。即密码分析者知道双方使用的密码系统，包括明文的统计特性、加解密体制等，唯一不知道的是密钥。</p>
 <h3 id="对称密码定义"><a name="对称密码定义" class="anchor-navigation-ex-anchor" href="#对称密码定义"><i class="fa fa-link" aria-hidden="true"></i></a>对称密码定义</h3>
 <p><strong>对称密码</strong>：加密和解密使用的是<strong>同一把钥匙</strong>（密钥）</p>
 <p>对称密码术通常需要在一个受限组内共享密钥并同时维护其保密性。</p>
 <p>所以<strong>速度极快</strong>。但是<strong>密钥共享太难</strong>。</p>
-<p><strong>密钥长度</strong>：我们常听到的 56位（如DES）、128位（如AES），指的就是对称密钥的长度。在算法公开的情况下，<strong>密钥越长，黑客靠暴力猜解的难度就越大，安全性就越高</strong></p>
+<p><strong>密钥长度</strong>：我们常听到的 56位（如DES）、128位（如AES），指的就是对称密钥的长度。在算法公开的情况下，<strong>密钥越长，黑客靠暴力猜解的难度就越大，安全性就越高</strong>。</p>
 <h3 id="流密码与分组密码"><a name="流密码与分组密码" class="anchor-navigation-ex-anchor" href="#流密码与分组密码"><i class="fa fa-link" aria-hidden="true"></i></a>流密码与分组密码</h3>
 <p>根据处理数据的方式，对称密码分为流密码与分组密码：</p>
 <table>
@@ -2795,7 +2795,7 @@
 <tr>
 <td><strong>变换逻辑</strong></td>
 <td>随时间变化的逐位/逐字节加密变换。</td>
-<td>文数据<strong>固定切分成一组一组的等长块</strong>，进行固定不变的数学变换。</td>
+<td>将明文数据<strong>固定切分成一组一组的等长块</strong>，进行固定不变的数学变换。</td>
 </tr>
 <tr>
 <td><strong>典型优势</strong></td>
@@ -2840,7 +2840,7 @@
 </li>
 </ol>
 </li>
-<li><p>核心部件：<strong>轮函数</strong> <strong>F </strong>与 <strong>S盒  (S-box)：</strong></p>
+<li><p>核心部件：<strong>轮函数 F</strong> 与 <strong>S盒 (S-box)：</strong></p>
 <ul>
 <li>在上述的16轮迭代中，每一轮都会用到一个<strong>轮函数</strong> <em>F</em>。这部分是DES安全性的核心，它分四步将32位的数据变幻莫测：<ul>
 <li><strong>E盒扩展（扩充置换）</strong>：输入是32位，为了能和48位的子密钥运算，先通过E盒将它“拉伸”扩展成48位。</li>
@@ -2862,11 +2862,11 @@
 <li>移位后合并，再经过<strong>置换选择2（PC-2）</strong>，从56位中挑选出 <strong>48位</strong> 作为这一轮的子密钥 <em>Ki</em></li>
 </ol>
 </li>
-<li><p><strong>安全特性：</strong> <strong>密和解密用的是同一套算法硬件和流程</strong>！加密时子密钥的顺序是 <em>K</em>1,<em>K</em>2,…,<em>K</em>16；而解密时，依然是这段密文输入，但子密钥按反顺序 <em>K</em>16,<em>K</em>15,…,<em>K</em>1 喂入机器，最后吐出来的直接就是明文。结构与加密完全相同，只是子密钥顺序相反。</p>
+<li><p><strong>安全特性：</strong> <strong>加密和解密用的是同一套算法硬件和流程</strong>！加密时子密钥的顺序是 <em>K</em>1,<em>K</em>2,…,<em>K</em>16；而解密时，依然是这段密文输入，但子密钥按反顺序 <em>K</em>16,<em>K</em>15,…,<em>K</em>1 喂入机器，最后吐出来的直接就是明文。结构与加密完全相同，只是子密钥顺序相反。</p>
 </li>
 </ol>
 <p>缺点：<strong>密钥长度太短（有效仅56位）</strong>，1990年提出的<strong>差分密码分析法</strong>和后来的<strong>线性密码分析法</strong>也对DES构成了严重威胁</p>
-<p><strong>续命方案（三重DES / 3DES）</strong>：为了解决密钥过短的问题，人们提出了3DES。它使用两个独立的密钥（<em>K</em>1 和 <em>K</em>2），让数据在DES机器里跑三次，使得有效密钥强度瞬间提升到了112位</p>
+<p><strong>续命方案（三重DES / 3DES）</strong>：为了解决密钥过短的问题，人们提出了3DES。它使用两个独立的密钥（<em>K</em>1 和 <em>K</em>2），让数据在DES机器里跑三次，使得有效密钥强度瞬间提升到了112位。</p>
 <h3 id="aes（高级加密标准）"><a name="aes（高级加密标准）" class="anchor-navigation-ex-anchor" href="#aes（高级加密标准）"><i class="fa fa-link" aria-hidden="true"></i></a>AES（高级加密标准）</h3>
 <p>AES并没有改变大方向，它和DES一样，依然属于<strong>对称密码体制</strong>中的<strong>分组密码</strong>（即加密解密用同一把钥匙，且把明文切成一块一块地打包处理）</p>
 <p>但是不同于DES，AES的明文/密文分组长度，以及它的密钥长度，都不是死板固定的。它们都可以灵活地选择 <strong>128比特、192比特或256比特</strong></p>
@@ -2880,7 +2880,7 @@
 <ul>
 <li><strong>8轮迭代 + 1个输出变换</strong>：整个加密过程跑 8 圈（Round）。</li>
 <li><strong>三种核心运算</strong>：它没有 DES 里那种复杂的 S盒/P盒 查表置换，而是巧妙地结合了三种纯数学运算：<strong>模乘法、模加法和按位异或（XOR）</strong>。</li>
-<li><strong>密钥扩展</strong>：把初始的 128位 密钥，通过循环左移和截取，扩展成了 <strong>52 Byte</strong> 的子密钥序列（供8圈迭代和最后输出使用）。</li>
+<li><strong>密钥扩展</strong>：把初始的 128位 密钥，通过循环左移和截取，扩展成了 <strong>52 个 16 位</strong> 的子密钥序列（供8圈迭代和最后输出使用）。</li>
 <li><strong>加解密同体</strong>：和 DES 一样，加密和解密用的是<strong>完全相同的过程</strong>，只是输入的子密钥不同（加密用EK，解密用DK）</li>
 </ul>
 <p>⚔️ 对称分组密码“三剑客”核心对比表</p>
@@ -2930,10 +2930,10 @@
 <h2 id="非对称密码体制（公钥密码体制）"><a name="非对称密码体制（公钥密码体制）" class="anchor-navigation-ex-anchor" href="#非对称密码体制（公钥密码体制）"><i class="fa fa-link" aria-hidden="true"></i></a>非对称密码体制（公钥密码体制）</h2>
 <p>加密和解密时所使用的密钥是不同的，即有<strong>两个密钥</strong></p>
 <ul>
-<li>一个是可以公开的 ，另一个是私有的，这两个密钥组成一对密钥对。</li>
-<li>如果使用其中一个密钥对数据进行加密，则只有用另外一个密钥才能解密。同时想由一个密钥推知另一个密钥，在计 算上是不可能的</li>
+<li>一个是可以公开的，另一个是私有的，这两个密钥组成一对密钥对。</li>
+<li>如果使用其中一个密钥对数据进行加密，则只有用另外一个密钥才能解密。同时想由一个密钥推知另一个密钥，在计算上是不可能的</li>
 </ul>
-<p>公钥密码体制是建立在数学函数基础上的 ，而不是建立在位方式的操作上的</p>
+<p>公钥密码体制是建立在数学函数基础上的，而不是建立在位方式的操作上的</p>
 <h3 id="密钥功能分配逻辑"><a name="密钥功能分配逻辑" class="anchor-navigation-ex-anchor" href="#密钥功能分配逻辑"><i class="fa fa-link" aria-hidden="true"></i></a>密钥功能分配逻辑</h3>
 <ul>
 <li><strong>公钥 (Public Key)：</strong> 允许公开，用于<strong>加密数据或验证数字签名</strong>。</li>
@@ -2941,7 +2941,7 @@
 <li><strong>核心逻辑对立：</strong> “公钥加密/私钥解密”确保保密性；“私钥签名/公钥验签”确保身份真实性。<ul>
 <li><strong>机密性</strong>：通过<strong>“数据加密”</strong>实现。用接收方的公钥加密，确保只有接收方（有私钥）能看懂。</li>
 <li><strong>可认证性</strong>：通过<strong>“数字签名”</strong>实现。证明发送方的真实身份。一般用发送方私钥进行签名</li>
-<li><strong>数据完整性</strong>：通过<strong>“数字签名”</strong>实现。保证信息没被黑客偷换或篡改。哈希</li>
+<li><strong>数据完整性</strong>：通过<strong>“数字签名”</strong>实现。保证信息没被黑客偷换或篡改（借助哈希摘要实现）。</li>
 <li><strong>不可抵赖性</strong>：通过<strong>“数字签名”</strong>实现。发过消息事后绝不能赖账，第三方可以实锤证明就是你发的。</li>
 </ul>
 </li>
@@ -2955,7 +2955,7 @@
 <li><strong>公钥推不出私钥</strong>：给定公钥等公开信息，绝对无法在计算上反推出这个关键的陷门参数 <em>k</em>′</li>
 </ul>
 <h3 id="rsa-公钥密码体制"><a name="rsa-公钥密码体制" class="anchor-navigation-ex-anchor" href="#rsa-公钥密码体制"><i class="fa fa-link" aria-hidden="true"></i></a>RSA 公钥密码体制</h3>
-<p>RSA安全性基于<strong>大整数素因子分解难题</strong>。给你两个巨大的素数 <em>p</em> 和 <em>q</em>，让你乘起来得到 <em>n</em>，但是只把这个几百位的巨大结果 <em>n</em> 公布出去，需要反向算出它是由哪两个素数乘出来的</p>
+<p>RSA安全性基于<strong>大整数素因子分解难题</strong>。给你两个巨大的素数 <em>p</em> 和 <em>q</em>，让你乘起来得到 <em>n</em>，但是只把这个几百位的巨大结果 <em>n</em> 公布出去，攻击者要反向算出它是由哪两个素数乘出来的，在计算上是不可行的</p>
 <p>一对公私钥是怎么造出来的：</p>
 <ol>
 <li><strong>找素数（选材）</strong>：偷偷挑两个超级大的随机素数，命名为 <em>p</em> 和 <em>q</em>。</li>
@@ -3000,7 +3000,7 @@
 <p><strong>接收方操作阶段（解密与拆包）</strong>： </p>
 <ul>
 <li><strong>私钥提取会话密钥</strong>：接收方收到数据包后，首先使用只有自己死死捂住的<strong>接收者私钥（Recipients private key）</strong>，对“加密后的会话密钥”进行解密（Decrypt）。还原出原始的<strong>会话密钥（Session key）</strong>。 </li>
-<li>解密实际数据<strong>：接收方拿到真正的会话密钥后，再用它去解密（Decrypt）那份庞大的</strong>加密后的数据（Encrypted data）**，最终阅读到原始明文。</li>
+<li><strong>解密实际数据</strong>：接收方拿到真正的会话密钥后，再用它去解密（Decrypt）那份庞大的<strong>加密后的数据（Encrypted data）</strong>，最终阅读到原始明文。</li>
 </ul>
 <p><img src="assets/image-20260528231618547.png" alt="image-20260528231618547"></img></p>
 <h2 id="散列函数与数据完整性"><a name="散列函数与数据完整性" class="anchor-navigation-ex-anchor" href="#散列函数与数据完整性"><i class="fa fa-link" aria-hidden="true"></i></a>散列函数与数据完整性</h2>
@@ -3015,7 +3015,7 @@
 <li><strong>灵敏性：</strong> 输入数据的微小变动（即使是1比特）都会引起摘要的剧烈变化。</li>
 </ul>
 </li>
-<li><strong>防篡改机制：</strong> 发送方发送“明文+摘要”，接收方重算摘要并对比。若一致，则证明数据在截收过程中保持了完整性。</li>
+<li><strong>防篡改机制：</strong> 发送方发送“明文+摘要”，接收方重算摘要并对比。若一致，则证明数据在传输过程中保持了完整性。</li>
 </ol>
 <h3 id="md5（信息摘要算法）"><a name="md5（信息摘要算法）" class="anchor-navigation-ex-anchor" href="#md5（信息摘要算法）"><i class="fa fa-link" aria-hidden="true"></i></a>MD5（信息摘要算法）</h3>
 <p>能把任意长度的数据块运算成固定的 <strong>128位</strong> 数据输出</p>
@@ -3052,7 +3052,7 @@
 <li><strong>不可抵赖</strong>：发送方事后绝对不能否认自己签过这份文件（因为只有他的私钥能签出这个名）。</li>
 </ul>
 <p>数字签名是实现<strong>不可抵赖性</strong>（Non-repudiation）的唯一技术手段。</p>
-<p>数字签名技术是将摘要信息用<strong>发送者的私钥</strong>加密，接受者只有用<strong>发送者的公钥</strong>才能解密被加密的摘要信息</p>
+<p>数字签名技术是将摘要信息用<strong>发送者的私钥</strong>加密，接收者只有用<strong>发送者的公钥</strong>才能解密被加密的摘要信息</p>
 <ol>
 <li><p><strong>签名过程（发送方）</strong>：</p>
 <ul>
@@ -3077,9 +3077,9 @@
 </ul>
 </li>
 </ol>
-<p>数字签名算法主要有三种：RSA签名、DSS（数字签名标准 ）签名和Hash签名</p>
+<p>数字签名算法主要有三种：RSA签名、DSS（数字签名标准）签名和Hash签名</p>
 <p>数字签名是通过密码算法对数据进行加密/解密变换实现的。</p>
-<p>但是存在一个问题，需要证明公钥的实际拥有者，即公钥必须由接受者信任的人（身份认证机构）来注册。注册后身份认证机构给用户发一个<strong>数字证书</strong></p>
+<p>但是存在一个问题，需要证明公钥的实际拥有者，即公钥必须由接收者信任的人（身份认证机构）来注册。注册后身份认证机构给用户发一个<strong>数字证书</strong></p>
 <h3 id="rsa数字签名技术"><a name="rsa数字签名技术" class="anchor-navigation-ex-anchor" href="#rsa数字签名技术"><i class="fa fa-link" aria-hidden="true"></i></a>RSA数字签名技术</h3>
 <p>RSA数字签名技术，是“<strong>散列算法</strong>（Hash）”与“<strong>RSA非对称加密</strong>”的完美组合</p>
 <p><strong>Encryption（加密流程）</strong>：这个过程的终极目标是<strong>机密性</strong>，即<strong>公钥加密，私钥解密。（用接收者的钥匙）</strong></p>
@@ -3136,18 +3136,18 @@
 <p><strong>CA 内部的“流水线分工”</strong>：<strong>RA（注册服务器 / Reception）</strong>，<strong>VA（审核机构 / Validation）</strong>，<strong>CA（认证中心服务器 / Certificate Authority）</strong></p>
 <p>CA 还有一个极其重要的工作——<strong>生成和处理 CRL（Certificate Revocation List，证书废止列表/黑名单）</strong></p>
 <h4 id="数字证书"><a name="数字证书" class="anchor-navigation-ex-anchor" href="#数字证书"><i class="fa fa-link" aria-hidden="true"></i></a>数字证书</h4>
-<p>证书是一个经证书认证中心的数字签名包含公开密钥拥有者信息以及公开密钥的文件</p>
+<p>证书是一个经证书认证中心数字签名的、包含公开密钥拥有者信息以及公开密钥的文件</p>
 <p>数字证书可分为签名证书和加密证书</p>
 <ul>
 <li><strong>签名证书</strong>：用来给信息签名，保证发送方<strong>不可否认</strong>（防抵赖）。</li>
-<li><strong>加密证书</strong>：用来给传送的信息加密，保证信息的<strong>真实性和完整性</strong>（防偷窥篡改）。</li>
+<li><strong>加密证书</strong>：用来给传送的信息加密，保证信息的<strong>机密性和完整性</strong>（防偷窥篡改）。</li>
 </ul>
 <p>数字证书的格式和内容必须遵循 <strong>X.509 标准</strong></p>
 <p>它里面除了包含版本号、有效期、发行者（CA）名称、主体（你）的名称之外，<strong>最最核心的东西只有两样</strong>：<strong>用户（主体）的公钥信息</strong>。<strong>身份验证机构（CA）的数字签名</strong>。</p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3198,7 +3198,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_密码技术基础","level":"1.16.2","depth":2,"next":{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},"previous":{"title":"01_物联网安全概述","level":"1.16.1","depth":2,"path":"docs/物联网安全/01_物联网安全概述.md","ref":"docs/物联网安全/01_物联网安全概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/02_密码技术基础.md","mtime":"2026-06-25T14:57:49.235Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_密码技术基础","level":"1.16.2","depth":2,"next":{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},"previous":{"title":"01_物联网安全概述","level":"1.16.1","depth":2,"path":"docs/物联网安全/01_物联网安全概述.md","ref":"docs/物联网安全/01_物联网安全概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/02_密码技术基础.md","mtime":"2026-08-02T03:59:36.848Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

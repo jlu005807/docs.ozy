@@ -2664,7 +2664,7 @@
 </ul>
 </li>
 <li><strong>UML与关系</strong>：<ul>
-<li>泛化（继承）：<code>Weapon</code>, <code>Armor</code>, <code>Ring</code> ——▷ <code>Item</code> (抽象类)。</li>
+<li>泛化（继承）：<code>Weapon</code>, <code>Armor</code>, <code>Ring</code> ——▷ <code>Item</code>（抽象类）。</li>
 <li>实现：装备类 ···▷ <code>IEquipable</code> 接口。</li>
 <li>组合/关联：<code>Character</code> 包含 1个 <code>Backpack</code>（生命周期一致，用组合），<code>Backpack</code> 聚合多个 <code>Item</code>（物品可脱离背包独立存在，用聚合）。</li>
 </ul>
@@ -2674,7 +2674,7 @@
 </ul>
 <h3 id="2-订单系统重构"><a name="2-订单系统重构" class="anchor-navigation-ex-anchor" href="#2-订单系统重构"><i class="fa fa-link" aria-hidden="true"></i></a>2. 订单系统重构</h3>
 <ul>
-<li><strong>原代码问题</strong>：<code>Order</code> 类包含了数据存储、总价计算、数据库保存、发送邮件4个功能。严重违反<strong>单一职责原则</strong>。内部系统强耦合。</li>
+<li><strong>原代码问题</strong>：<code>Order</code> 类包含了数据存储、总价计算、数据库保存、发送邮件4个功能。严重违反<strong>单一职责原则</strong>，且内部各功能之间强耦合。</li>
 <li><strong>重构结构</strong>：<ul>
 <li><strong>数据层</strong>：<code>Order</code> 仅保留 <code>items</code> 列表及增删查方法。</li>
 <li><strong>计算层</strong>：<code>OrderCalculator</code> 提供 <code>calculate(Order order)</code>。</li>
@@ -2711,19 +2711,19 @@
 <td style="text-align:left"><strong>3</strong></td>
 <td style="text-align:left">数据导出</td>
 <td style="text-align:left"><strong>模板方法 (Template Method)</strong></td>
-<td style="text-align:left"><strong>结构</strong>：抽象类定义 <code>export()</code> 模板，和抽象步骤<br></br><strong>代码</strong>：<code>export(){ buildHeader(); buildBody(); buildFooter(); }</code>。具体如XmlExport重写具体步骤。</td>
+<td style="text-align:left"><strong>结构</strong>：抽象类定义 <code>export()</code> 模板方法和各抽象步骤<br></br><strong>代码</strong>：<code>export(){ buildHeader(); buildBody(); buildFooter(); }</code>。具体如XmlExport重写具体步骤。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>4</strong></td>
 <td style="text-align:left">序列号生成</td>
 <td style="text-align:left"><strong>单例 (Singleton)</strong></td>
-<td style="text-align:left"><strong>核心</strong>：<code>private</code> 构造函数；<code>private static instance</code>；<code>public static getInstance()</code>。只有通过getInstance获取，保证全局唯一。</td>
+<td style="text-align:left"><strong>核心</strong>：<code>private</code> 构造函数；<code>private static instance</code>；<code>public static getInstance()</code>。只能通过getInstance获取实例，保证全局唯一。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>5</strong></td>
 <td style="text-align:left">数据库连接</td>
 <td style="text-align:left"><strong>多例 (Multiton)</strong></td>
-<td style="text-align:left"><strong>核心</strong>：<code>private static vector&lt;DBConnections&gt; pool</code>。可通过单例演化，上限为3。当请求超过数量时，可轮询返回或抛出异常。</td>
+<td style="text-align:left"><strong>核心</strong>：<code>private static vector&lt;DBConnection&gt; pool</code>。可由单例演化而来，实例数上限为3。当请求超过上限时，可轮询返回或抛出异常。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>6</strong></td>
@@ -2783,7 +2783,7 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>3</strong></td>
-<td style="text-align:left">时价饮品配料</td>
+<td style="text-align:left">计价饮品配料</td>
 <td style="text-align:left"><strong>装饰器 (Decorator)</strong></td>
 <td style="text-align:left"><strong>结构</strong>：<code>Beverage</code> 接口。<code>CondimentDecorator</code> 继承Beverage并持有一个Beverage。<br></br><strong>代码</strong>：<code>return beverage.price() + this.price;</code> 动态叠加价格。</td>
 </tr>
@@ -2803,7 +2803,7 @@
 <td style="text-align:left"><strong>6</strong></td>
 <td style="text-align:left">相册树+特效</td>
 <td style="text-align:left"><strong>组合 + 装饰</strong></td>
-<td style="text-align:left"><strong>结构</strong>：将照片和按年月日的文件夹变成<strong>组合</strong>关系。对底层的单一照片对象包一层<strong>装饰器</strong>（加花边/音效），不改变其原节点接口。</td>
+<td style="text-align:left"><strong>结构</strong>：将照片和按年月日分类的文件夹组织成<strong>组合</strong>关系。对底层的单一照片对象包一层<strong>装饰器</strong>（加花边/音效），不改变其原节点接口。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>7</strong></td>
@@ -2853,7 +2853,7 @@
 <td style="text-align:left"><strong>2</strong></td>
 <td style="text-align:left">点餐排队后厨做</td>
 <td style="text-align:left"><strong>命令 (Command)</strong></td>
-<td style="text-align:left"><strong>核心</strong>：点餐请求封装为 <code>OrderCommand</code>。服务员(Invoker) <code>takeOrder(cmd)</code>。厨师为(Receiver)。解耦请求的发送者与执行者。</td>
+<td style="text-align:left"><strong>核心</strong>：点餐请求封装为 <code>OrderCommand</code>。服务员(Invoker) <code>takeOrder(cmd)</code>。厨师为接收者(Receiver)。解耦请求的发送者与执行者。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>3</strong></td>
@@ -2877,7 +2877,7 @@
 <td style="text-align:left"><strong>6</strong></td>
 <td style="text-align:left">昼夜金库安防</td>
 <td style="text-align:left"><strong>状态 (State)</strong></td>
-<td style="text-align:left"><strong>代码</strong>：金库由 <code>VaultContext</code> 代理，其状态指针动态指向 <code>DayState</code> 或 <code>NightState</code>。打电话方法在两状态类中的实现截然不同。</td>
+<td style="text-align:left"><strong>代码</strong>：金库由 <code>VaultContext</code> 管理，其状态指针动态指向 <code>DayState</code> 或 <code>NightState</code>。打电话方法在两状态类中的实现截然不同。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>7</strong></td>
@@ -2901,13 +2901,13 @@
 <td style="text-align:left"><strong>10</strong></td>
 <td style="text-align:left">事件循环/回调</td>
 <td style="text-align:left"><strong>观察者(变体)</strong></td>
-<td style="text-align:left"><strong>核心</strong>：<code>Trigger</code> 类内部有 <code>map&lt;string, vector&lt;function&gt;&gt; events</code>。<code>on</code> 方法注函数入map，<code>raiseEvent</code> 按key遍历执行所有函数。</td>
+<td style="text-align:left"><strong>核心</strong>：<code>Trigger</code> 类内部有 <code>map&lt;string, vector&lt;function&gt;&gt; events</code>。<code>on</code> 方法将函数注册入map，<code>raiseEvent</code> 按key遍历执行所有函数。</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
 <h2 id="第五部分：考场实战（如何根据题干字眼一秒锁定设计模式）"><a name="第五部分：考场实战（如何根据题干字眼一秒锁定设计模式）" class="anchor-navigation-ex-anchor" href="#第五部分：考场实战（如何根据题干字眼一秒锁定设计模式）"><i class="fa fa-link" aria-hidden="true"></i></a>第五部分：考场实战（如何根据题干字眼一秒锁定设计模式）</h2>
-<p>在考场上，当你看到题目描述中的某些<strong>高频关键词</strong>或<strong>特定业务场景</strong>时，可以迅速对应该用什么模式：</p>
+<p>在考场上，当你看到题目描述中的某些<strong>高频关键词</strong>或<strong>特定业务场景</strong>时，可以迅速判断应该选用什么模式：</p>
 <h3 id="1-创建型（管怎么生对象）"><a name="1-创建型（管怎么生对象）" class="anchor-navigation-ex-anchor" href="#1-创建型（管怎么生对象）"><i class="fa fa-link" aria-hidden="true"></i></a>1. 创建型（管怎么“生”对象）</h3>
 <table>
 <thead>
@@ -2934,7 +2934,7 @@
 <td style="text-align:left">提供 <code>clone()</code> 方法，注意内存深拷贝问题。</td>
 </tr>
 <tr>
-<td style="text-align:left">“不修改现有代码的前提下增加新对象”、“不知道具体类名”</td>
+<td style="text-align:left">“在不修改现有代码的前提下增加新对象”、“不知道具体类名”</td>
 <td style="text-align:left"><strong>工厂方法 (Factory Method)</strong></td>
 <td style="text-align:left">把 <code>new Obj()</code> 的逻辑推迟到具体子类工厂去做。</td>
 </tr>
@@ -2972,7 +2972,7 @@
 </tr>
 <tr>
 <td style="text-align:left">“动态增加功能/特效”、“层层叠加（如相框、饮料加料）”</td>
-<td style="text-align:left"><strong>装饰器设计 (Decorator)</strong></td>
+<td style="text-align:left"><strong>装饰器模式 (Decorator)</strong></td>
 <td style="text-align:left">继承并包含！自己是某接口子类，内部又持有一个该接口的对象。</td>
 </tr>
 <tr>
@@ -2988,7 +2988,7 @@
 <tr>
 <td style="text-align:left">“大量颗粒度小的对象”、“内存溢出”、“共享同一属性”</td>
 <td style="text-align:left"><strong>享元模式 (Flyweight)</strong></td>
-<td style="text-align:left">分离内在/外在状态。内部对象存池子里复用，外部坐标等参数在渲染时传。</td>
+<td style="text-align:left">分离内在/外在状态。内部对象存池子里复用，外部坐标等参数在渲染时传入。</td>
 </tr>
 </tbody>
 </table>
@@ -3035,9 +3035,9 @@
 </tbody>
 </table>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:37
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3088,7 +3088,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"设计模式_开卷考速查表","level":"1.14.1","depth":2,"next":{"title":"design_patterns_exam_cheatsheet_examples","level":"1.14.2","depth":2,"path":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","ref":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","articles":[]},"previous":{"title":"设计模式","level":"1.14","depth":1,"path":"docs/设计模式/README.md","ref":"docs/设计模式/README.md","articles":[{"title":"设计模式_开卷考速查表","level":"1.14.1","depth":2,"path":"docs/设计模式/设计模式_开卷考速查表.md","ref":"docs/设计模式/设计模式_开卷考速查表.md","articles":[]},{"title":"design_patterns_exam_cheatsheet_examples","level":"1.14.2","depth":2,"path":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","ref":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/设计模式/设计模式_开卷考速查表.md","mtime":"2026-06-25T14:57:49.498Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"设计模式_开卷考速查表","level":"1.14.1","depth":2,"next":{"title":"design_patterns_exam_cheatsheet_examples","level":"1.14.2","depth":2,"path":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","ref":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","articles":[]},"previous":{"title":"设计模式","level":"1.14","depth":1,"path":"docs/设计模式/README.md","ref":"docs/设计模式/README.md","articles":[{"title":"设计模式_开卷考速查表","level":"1.14.1","depth":2,"path":"docs/设计模式/设计模式_开卷考速查表.md","ref":"docs/设计模式/设计模式_开卷考速查表.md","articles":[]},{"title":"design_patterns_exam_cheatsheet_examples","level":"1.14.2","depth":2,"path":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","ref":"docs/设计模式/design_patterns_exam_cheatsheet_examples.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/设计模式/设计模式_开卷考速查表.md","mtime":"2026-08-02T03:59:37.202Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

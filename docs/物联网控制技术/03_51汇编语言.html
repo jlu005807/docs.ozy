@@ -2712,9 +2712,9 @@
 <p>PL/M语言源文件： .P51</p>
 <p>C语言源文件： .C、.C51</p>
 <p>包含汇编/编译的程序和错误的列表文件：.LST</p>
-<p>可重定位的目标文件：.HEX</p>
+<p>可执行的十六进制代码文件：.HEX</p>
 <p>库文件：.LIB</p>
-<p>链接/定位后的映像文件：.M51、MAP</p>
+<p>链接/定位后的映像文件：.M51、.MAP</p>
 <p>链接器/定位器使用的文件：.LNK</p>
 <p>编译时加入到源文件中的头文件：.H</p>
 </blockquote>
@@ -2729,7 +2729,7 @@
 <p><img src="assets/image-20250411181958328.png" alt="image-20250411181958328"></img></p>
 <h4 id="常用符号"><a name="常用符号" class="anchor-navigation-ex-anchor" href="#常用符号"><i class="fa fa-link" aria-hidden="true"></i></a>常用符号</h4>
 <ul>
-<li>Rn：工作寄存器中的寄存器R0、R1…R7之一，</li>
+<li>Rn：工作寄存器中的寄存器R0、R1…R7之一</li>
 <li>Ri：工作寄存器中的寄存器R0或R1</li>
 <li>#data：8位立即数</li>
 <li>#data16：16位立即数</li>
@@ -2746,7 +2746,7 @@
 </ul>
 <h3 id="指令格式"><a name="指令格式" class="anchor-navigation-ex-anchor" href="#指令格式"><i class="fa fa-link" aria-hidden="true"></i></a>指令格式</h3>
 <p><img src="assets/image-20250411182457446.png" alt="image-20250411182457446"></img></p>
-<p>例如：MOV A  #40H; //A=40H</p>
+<p>例如：MOV A, #40H; //A=40H</p>
 <ul>
 <li><p>操作数类型：</p>
 </li>
@@ -2780,7 +2780,7 @@ MOV DPTR,#1245H
 </li>
 <li><p>直接寻址</p>
 <blockquote>
-<p>直接使用数所在单元的<strong>地址</strong>找到了操作数，所以称这种方法为直接寻址。</p>
+<p>直接使用数所在单元的<strong>地址</strong>找到操作数，所以称这种方法为直接寻址。</p>
 <p>操作数在SFR、内部RAM、位地址空间。</p>
 <pre><code class="lang-assembly">MOV A，00H
 MOV C，60H
@@ -2870,7 +2870,7 @@ MOVX  @DPTR，A
 MOVC A，@A+PC
 </code></pre>
 <ul>
-<li>将ROM中的数送入A中。本组指令也被称为查表指令，常用此指令来查一个已做好在ROM中的表格</li>
+<li>将ROM中的数送入A中。本组指令也被称为查表指令，常用此指令来查一个预先存放在ROM中的表格</li>
 </ul>
 <h4 id="堆栈操作"><a name="堆栈操作" class="anchor-navigation-ex-anchor" href="#堆栈操作"><i class="fa fa-link" aria-hidden="true"></i></a>堆栈操作</h4>
 <pre><code class="lang-assembly">PUSH direct 
@@ -3000,7 +3000,7 @@ CLR  A     ；0→A
 </code></pre>
 <h3 id="控制转移指令"><a name="控制转移指令" class="anchor-navigation-ex-anchor" href="#控制转移指令"><i class="fa fa-link" aria-hidden="true"></i></a>控制转移指令</h3>
 <ul>
-<li>共有控制程序转移类指令(不包括位操作类的转移指令)。此类指令一般不影响PSW。</li>
+<li>共有17条控制程序转移类指令(不包括位操作类的转移指令)。此类指令一般不影响PSW。</li>
 <li>包括以下类型：<ul>
 <li>无条件转移和条件转移</li>
 <li>相对转移和绝对转移</li>
@@ -3097,18 +3097,18 @@ BIT     #给位寻址单元一个名字
 <ul>
 <li>有一个位处理器（又称布尔处理器），它有一套位变量处理的指令集，包括位变量传送、逻辑运算、控制程序转移</li>
 <li>共有256个可位寻址地址<ul>
-<li><strong>位操作区</strong>：内部RAM的20H-2FH这16个字节单元，即128个位单元(位地址空间位00～7FH)</li>
-<li>可以位寻址的<strong>特殊功能寄存器</strong>(字节地址均可被8整除</li>
+<li><strong>位操作区</strong>：内部RAM的20H-2FH这16个字节单元，即128个位单元(位地址空间为00H～7FH)</li>
+<li>可以位寻址的<strong>特殊功能寄存器</strong>(字节地址均可被8整除)</li>
 </ul>
 </li>
-<li>位处理时， CY用作“位累加器</li>
+<li>位处理时， CY用作“位累加器”</li>
 </ul>
 <h4 id="位地址表达方式"><a name="位地址表达方式" class="anchor-navigation-ex-anchor" href="#位地址表达方式"><i class="fa fa-link" aria-hidden="true"></i></a>位地址表达方式</h4>
 <p><img src="assets/image-20250413122440889.png" alt="image-20250413122440889"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3159,7 +3159,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"03_51汇编语言","level":"1.11.3","depth":2,"next":{"title":"04_C51语言","level":"1.11.4","depth":2,"path":"docs/物联网控制技术/04_C51语言.md","ref":"docs/物联网控制技术/04_C51语言.md","articles":[]},"previous":{"title":"02_单片机","level":"1.11.2","depth":2,"path":"docs/物联网控制技术/02_单片机.md","ref":"docs/物联网控制技术/02_单片机.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/03_51汇编语言.md","mtime":"2026-06-25T14:57:49.245Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"03_51汇编语言","level":"1.11.3","depth":2,"next":{"title":"04_C51语言","level":"1.11.4","depth":2,"path":"docs/物联网控制技术/04_C51语言.md","ref":"docs/物联网控制技术/04_C51语言.md","articles":[]},"previous":{"title":"02_单片机","level":"1.11.2","depth":2,"path":"docs/物联网控制技术/02_单片机.md","ref":"docs/物联网控制技术/02_单片机.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/03_51汇编语言.md","mtime":"2026-08-02T03:59:36.861Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

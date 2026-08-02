@@ -2699,7 +2699,7 @@
 }
 </code></pre>
 <ol>
-<li>折半插入排序：在直接插入排序的基础上优化"查找"即找到插入位置，，这个 “查找＂ 操作可利用 “<strong>折半查找</strong>” 来实现</li>
+<li>折半插入排序：在直接插入排序的基础上优化“查找”即找到插入位置，这个“查找”操作可利用“<strong>折半查找</strong>”来实现</li>
 </ol>
 <pre><code class="lang-cpp"><span class="hljs-comment">//折半插人排序，O(n^2)</span>
 <span class="hljs-comment">//在已经排序的有序数组里采用二分查找，提高找到插入位置的效率</span>
@@ -2747,7 +2747,7 @@
 <p>具体步骤</p>
 <blockquote>
 <ol>
-<li>将待排序序列分为若干子序列（每个子序列的元素在原始数组中间距相同</li>
+<li>将待排序序列分为若干子序列（每个子序列的元素在原始数组中间距相同）</li>
 <li>对这些子序列进行插入排序</li>
 <li>减小每个子序列中元素之间的间距，重复上述过程直至间距减少为1。</li>
 </ol>
@@ -2930,16 +2930,16 @@
 <h4 id="快速排序"><a name="快速排序" class="anchor-navigation-ex-anchor" href="#快速排序"><i class="fa fa-link" aria-hidden="true"></i></a>快速排序</h4>
 <p>由冒泡排序改进而得的，能通过两个（不相邻） 记录的一次交换消除多个逆序，大大加快排序的速度。</p>
 <p>平均情况下，快速排序的时间复杂度为O(n*log2n)。</p>
-<p>快速排序是递归的，执行时需要有一个栈来存放相应的数据。最大递归调用次数与递归树的 深度一致，所以最好情况下的空间复杂度为O(log2n），最坏情况下为O(n)。</p>
+<p>快速排序是递归的，执行时需要有一个栈来存放相应的数据。最大递归调用次数与递归树的深度一致，所以最好情况下的空间复杂度为O(log2n)，最坏情况下为O(n)。</p>
 <ul>
 <li><p>具体步骤：</p>
 <blockquote>
-<p>待排序的n个记录中任取一个记录（通常取第一个记录）作为枢轴（或支点），又称为基准，经过一趟排序后，将枢轴放置在排序好的的位置，即左边比基准小，右边比基准大，结果将待排序记录分成两个子表，分别 对左、右子表重复上述过程，直至每一子表只有一个记录时</p>
+<p>待排序的n个记录中任取一个记录（通常取第一个记录）作为枢轴（或支点），又称为基准，经过一趟排序后，将枢轴放置在排序好的位置，即左边比基准小，右边比基准大，结果将待排序记录分成两个子表，分别对左、右子表重复上述过程，直至每一子表只有一个记录时为止</p>
 </blockquote>
 </li>
 <li><p>对于快速排序有多个版本，其中取基准的办法也有多种，单趟排序也有不同。</p>
 </li>
-<li><p>严蔚敏《数据结构》标准分割函数，<strong>取待排序的表中第一个记录作为基准</strong>，但这样的话，如果待排序的表基本有序或者已经有序，会导致快速排序进入”陷阱“，重新使得记录无序化，时间复杂度变为最坏<code>O(n^2)</code></p>
+<li><p>严蔚敏《数据结构》标准分割函数，<strong>取待排序的表中第一个记录作为基准</strong>，但这样的话，如果待排序的表基本有序或者已经有序，会导致快速排序进入“陷阱”，重新使得记录无序化，时间复杂度变为最坏<code>O(n^2)</code></p>
 </li>
 <li><pre><code class="lang-cpp"><span class="hljs-comment">//严蔚敏《数据结构》标准分割函数</span>
 <span class="hljs-function"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">class</span> T</span>=<span class="hljs-type">int</span>&gt;
@@ -3261,7 +3261,7 @@
 <blockquote>
 <ol>
 <li>三路划分法:<ol>
-<li>为了解决当数组中存在大量重复元素时，传统的快速排序算法会导致不必要的比较和交换操作数组中存在大量重复元素问题</li>
+<li>为了解决当数组中存在大量重复元素时，传统的快速排序算法会导致不必要的比较和交换操作的问题</li>
 <li>小的甩到左边，大的甩到右边，与 key 值相等的值则推到中间</li>
 <li>最后记录表变为[ begin , left-1 ] [ left , right ] [ right + 1 , end ]</li>
 </ol>
@@ -3677,14 +3677,14 @@ void Merge_Sort(T* a, int l, int r)
 <h3 id="基于关键词比较的排序算法分析"><a name="基于关键词比较的排序算法分析" class="anchor-navigation-ex-anchor" href="#基于关键词比较的排序算法分析"><i class="fa fa-link" aria-hidden="true"></i></a>基于关键词比较的排序算法分析</h3>
 <p>以上的排序算法是建立在记录关键词比较的基础上，即根据关键词比较结果，变换记录位置实现排序。</p>
 <h4 id="平方阶排序算法及改进算法"><a name="平方阶排序算法及改进算法" class="anchor-navigation-ex-anchor" href="#平方阶排序算法及改进算法"><i class="fa fa-link" aria-hidden="true"></i></a>平方阶排序算法及改进算法</h4>
-<p>最坏情况下时间复杂度为平方阶的排序算法称为简单排序算法，包括直接插入、冒泡、交替冒泡、直接选择、对半插入 希尔(Shell)等排序算法</p>
+<p>最坏情况下时间复杂度为平方阶的排序算法称为简单排序算法，包括直接插入、冒泡、交替冒泡、直接选择、对半插入、希尔(Shell)等排序算法</p>
 <p>简单排序算法都是通过<strong>两层循环</strong>实现的。</p>
 <p><img src="assets/image-20250117225538474-1737125743810-1.png" alt="image-20250117225538474"></img></p>
 <h4 id="线性对数阶排序算法"><a name="线性对数阶排序算法" class="anchor-navigation-ex-anchor" href="#线性对数阶排序算法"><i class="fa fa-link" aria-hidden="true"></i></a>线性对数阶排序算法</h4>
 <p>合并排序、快速排序和堆排序算法</p>
 <p><img src="assets/image-20250117225708365-1737125829809-3.png" alt="image-20250117225708365"></img></p>
 <ul>
-<li>结论：基于关键词比较的排序算法下界：O(nlog2n)。即任何基于关键词比较的排序算法在最坏情况下的比较次数都大于等于<code>nlog2n</code>.</li>
+<li>结论：基于关键词比较的排序算法下界：O(nlog2n)。即任何基于关键词比较的排序算法在最坏情况下的比较次数都大于等于<code>nlog2n</code>。</li>
 </ul>
 <h3 id="分布排序"><a name="分布排序" class="anchor-navigation-ex-anchor" href="#分布排序"><i class="fa fa-link" aria-hidden="true"></i></a>分布排序</h3>
 <p>非基于关键词比较的排序算法，而是基于分配、收集的排序算法，其中分配排序的基本思想为：排序过程无须比较关键字，而是通过"分配"和"收集"过程来实现排序</p>
@@ -3833,9 +3833,9 @@ void Merge_Sort(T* a, int l, int r)
 </ul>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3886,7 +3886,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"08_Sort","level":"1.3.1.8","depth":3,"next":{"title":"09_Search","level":"1.3.1.9","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","articles":[]},"previous":{"title":"07_Graph","level":"1.3.1.7","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/07_Graph.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/07_Graph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","mtime":"2026-06-25T14:57:48.873Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"08_Sort","level":"1.3.1.8","depth":3,"next":{"title":"09_Search","level":"1.3.1.9","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","articles":[]},"previous":{"title":"07_Graph","level":"1.3.1.7","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/07_Graph.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/07_Graph.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","mtime":"2026-08-02T03:59:36.374Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

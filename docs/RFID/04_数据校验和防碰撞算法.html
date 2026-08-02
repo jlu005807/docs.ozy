@@ -2733,11 +2733,11 @@
 <h3 id="循环冗余码校验"><a name="循环冗余码校验" class="anchor-navigation-ex-anchor" href="#循环冗余码校验"><i class="fa fa-link" aria-hidden="true"></i></a>循环冗余码校验</h3>
 <p><strong>CRC</strong>码</p>
 <ol>
-<li>将k位信息写成M(x)阶多项式   </li>
+<li>将k位信息写成多项式M(x)   </li>
 <li>设生成多项式G(x)的阶为 r</li>
 <li>用模2除法计算<code>x^r*M(x)/G(x)</code>，获得余数多项式 R(x)</li>
 <li>用模2减法求得传送多项式<code>T(x)= x^r*M(x)-R(x)</code>则T(x)多项式系数序列的前 k位为信息位，后r位为校验位，传输位数为n=k+r</li>
-<li><p>接收方解码方法：将T(x) 除以 G(x)，得到一个数，如果这个余数为0，则说明传输中无错误发生，否则说明传输有误</p>
+<li><p>接收方解码方法：将T(x) 除以 G(x)，得到一个余数，如果这个余数为0，则说明传输中无错误发生，否则说明传输有误</p>
 </li>
 <li><p>具体看 M(x)=1001,G(x)=1011</p>
 </li>
@@ -2757,7 +2757,7 @@
 <ol>
 <li>检测接收到的<strong>电信号参数</strong>的非正常变化</li>
 <li>通过差错检测方法检查有无<strong>错码</strong></li>
-<li>利用某些编码的性能，检查是否出现<strong>非正常码</strong>来判断是否电生数据碰撞</li>
+<li>利用某些编码的性能，检查是否出现<strong>非正常码</strong>来判断是否发生数据碰撞</li>
 </ol>
 <h3 id="多路存取法"><a name="多路存取法" class="anchor-navigation-ex-anchor" href="#多路存取法"><i class="fa fa-link" aria-hidden="true"></i></a>多路存取法</h3>
 <blockquote>
@@ -2772,7 +2772,7 @@
 <ul>
 <li><p>对于多路存取的四种解决办法</p>
 </li>
-<li><p>空分多路法（SDMA）：分离的空间范围内重新使用确定资源技术：</p>
+<li><p>空分多路法（SDMA）：在分离的空间范围内重新使用确定资源的技术</p>
 </li>
 <li><p>频分多路法（FDMA）: 使用多个频率</p>
 </li>
@@ -2851,7 +2851,7 @@
 </ul>
 </li>
 </ul>
-<p>ÌISO/IEC 14443-3标准中提供了两种不同的防碰撞协议</p>
+<p>ISO/IEC 14443-3标准中提供了两种不同的防碰撞协议</p>
 <p>A型(TYPE A)：<strong>采用位检测防碰撞协议</strong></p>
 <p>B型(TYPE B)：<strong>通过一组命令来管理防碰撞过程</strong></p>
 <h3 id="type-a-防碰撞协议"><a name="type-a-防碰撞协议" class="anchor-navigation-ex-anchor" href="#type-a-防碰撞协议"><i class="fa fa-link" aria-hidden="true"></i></a>TYPE A 防碰撞协议</h3>
@@ -2860,7 +2860,7 @@
 <ul>
 <li><p><strong>短帧</strong>：由起始位S、7位数据位和通信结束位E构成</p>
 </li>
-<li><p><strong>标准帧</strong>: 帧中每一个数据字节后有一个<strong>奇检验位P</strong></p>
+<li><p><strong>标准帧</strong>: 帧中每一个数据字节后有一个<strong>奇校验位P</strong></p>
 </li>
 <li><p><strong>面向比特的防碰撞帧：</strong>仅用于防碰撞循环，由<strong>7个字节(56位)</strong>组成的标准帧，分裂为两部分:</p>
 <ul>
@@ -2888,9 +2888,9 @@
 </ul>
 <p><img src="assets/image-20250411174139605.png" alt="image-20250411174139605"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2941,7 +2941,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"04_数据校验和防碰撞算法","level":"1.12.4","depth":2,"next":{"title":"05_RFID系统数据传输的安全性","level":"1.12.5","depth":2,"path":"docs/RFID/05_RFID系统数据传输的安全性.md","ref":"docs/RFID/05_RFID系统数据传输的安全性.md","articles":[]},"previous":{"title":"03_编码和调制","level":"1.12.3","depth":2,"path":"docs/RFID/03_编码和调制.md","ref":"docs/RFID/03_编码和调制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/04_数据校验和防碰撞算法.md","mtime":"2026-06-25T14:57:48.965Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"04_数据校验和防碰撞算法","level":"1.12.4","depth":2,"next":{"title":"05_RFID系统数据传输的安全性","level":"1.12.5","depth":2,"path":"docs/RFID/05_RFID系统数据传输的安全性.md","ref":"docs/RFID/05_RFID系统数据传输的安全性.md","articles":[]},"previous":{"title":"03_编码和调制","level":"1.12.3","depth":2,"path":"docs/RFID/03_编码和调制.md","ref":"docs/RFID/03_编码和调制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/04_数据校验和防碰撞算法.md","mtime":"2026-08-02T03:59:36.490Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

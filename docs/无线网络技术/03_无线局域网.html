@@ -2711,7 +2711,7 @@
 <li><strong>核心组件：</strong> 站 (STA)、无线接入点 (AP)、分布式系统 (DS)、无线介质 (WM)。</li>
 <li>STA即终端，AP则是基站</li>
 </ul>
-<p>此外<strong>覆盖区域范围称服务区(SA)</strong>，移动站无线收发信机及地理环境确定的通信覆盖区域称<strong>基本服务区 (BSA)或小区(Cell)，是网络最小单元</strong>。一个BSA 内相互联系、相互通信一组主机组成基本服务集 (BSS)。 </p>
+<p>此外<strong>覆盖区域范围称服务区(SA)</strong>，移动站无线收发信机及地理环境确定的通信覆盖区域称<strong>基本服务区 (BSA)或小区(Cell)，是网络最小单元</strong>。一个BSA内相互联系、相互通信的一组主机组成基本服务集 (BSS)。</p>
 <p><strong>服务集架构对比：</strong></p>
 <table>
 <thead>
@@ -2759,8 +2759,8 @@
 </li>
 </ul>
 <h2 id="ieee-80211mac层"><a name="ieee-80211mac层" class="anchor-navigation-ex-anchor" href="#ieee-80211mac层"><i class="fa fa-link" aria-hidden="true"></i></a>IEEE 802.11MAC层</h2>
-<p>提供可靠数据传输。MAC帧交换协议保障无线 介质上的数据传输可靠性。</p>
-<p>共享介质访问的公平控制，通过两种访问机来实现：</p>
+<p>提供可靠数据传输。MAC帧交换协议保障无线介质上的数据传输可靠性。</p>
+<p>共享介质访问的公平控制，通过两种访问机制来实现：</p>
 <ul>
 <li>基本访问机制，即分布式协调功能 (DCF)；</li>
 <li>集中控制访问机制，即点协调功能 (PCF)。</li>
@@ -2810,7 +2810,7 @@
 <p><strong>动作</strong>：B 完整接收数据后，向周围广播 ACK 确认帧</p>
 </li>
 </ol>
-<p><strong>RTS与CTS的帧结构小</strong>避免大量额外开销</p>
+<p><strong>RTS与CTS的帧结构小</strong>，避免了大量额外开销</p>
 <blockquote>
 <p>[!note]</p>
 <p>RTS/CTS 的适用场景与“阈值”概念（防坑指南）<strong>是不是所有通信都要用四次握手？</strong></p>
@@ -2837,7 +2837,7 @@
 <p>在 EDCA 中，发包前等待的时间改成了 <strong>AIFS（仲裁帧间间隔，Arbitration IFS）</strong>。<strong>特权体现</strong>：AIFS 的值是根据业务类型动态变化的。<strong>高优先级业务（如实时多媒体）的 AIFS 值非常小，而低优先级业务的 AIFS 值大</strong></p>
 </li>
 <li><p><strong>差异化的竞争窗口 CW (作弊骰子)</strong></p>
-<p>高优先级业务被分配的<strong>起始竞争窗口（CWmin）和最大竞争窗口（CWmax）都要比普通业务小得多</strong>,。</p>
+<p>高优先级业务被分配的<strong>起始竞争窗口（CWmin）和最大竞争窗口（CWmax）都要比普通业务小得多</strong>。</p>
 </li>
 </ol>
 </blockquote>
@@ -2851,7 +2851,7 @@
 </ol>
 <p>在 AP 控制了信道（进入 CFP 时段）之后就可以点名轮询即挨个<strong>轮询</strong>各个站点，询问“你有没有数据要发送？”。</p>
 <p>站点只有在被 AP “点到名”的时候，才允许把自己的数据发出去，这就从根本上杜绝了数据在空中撞车的情况。</p>
-<p>所以存在一些问题：<strong>死板的等待机制</strong>错过需等待，高延迟，<strong>非常不利于时延敏感类型通信</strong></p>
+<p>所以存在一些问题：<strong>死板的等待机制</strong>，站点错过轮询后只能等待下一轮，延迟较高，<strong>非常不利于时延敏感类型通信</strong></p>
 <h2 id="ieee-80211-协议标准与演进"><a name="ieee-80211-协议标准与演进" class="anchor-navigation-ex-anchor" href="#ieee-80211-协议标准与演进"><i class="fa fa-link" aria-hidden="true"></i></a>IEEE 802.11 协议标准与演进</h2>
 <ul>
 <li><p><strong>微波频段背诵区：</strong> <strong>300MHz - 300GHz</strong>。对应分米波、厘米波、毫米波。</p>
@@ -2888,9 +2888,9 @@
 <p><strong>结论</strong>：因为 802.11a 抽取的随机数基数更小，且每倒数一步的时间更短，这使得设备发包前的<strong>盲等时间大幅减少，倒数更容易快速归零</strong>，从而发包效率和整体网速远高于 802.11b。</p>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2941,7 +2941,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"03_无线局域网","level":"1.15.3","depth":2,"next":{"title":"04_无线城域网广域网","level":"1.15.4","depth":2,"path":"docs/无线网络技术/04_无线城域网广域网.md","ref":"docs/无线网络技术/04_无线城域网广域网.md","articles":[]},"previous":{"title":"02_无线通信和网络仿真基础","level":"1.15.2","depth":2,"path":"docs/无线网络技术/02_无线通信和网络仿真基础.md","ref":"docs/无线网络技术/02_无线通信和网络仿真基础.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线网络技术/03_无线局域网.md","mtime":"2026-06-25T14:57:49.221Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"03_无线局域网","level":"1.15.3","depth":2,"next":{"title":"04_无线城域网广域网","level":"1.15.4","depth":2,"path":"docs/无线网络技术/04_无线城域网广域网.md","ref":"docs/无线网络技术/04_无线城域网广域网.md","articles":[]},"previous":{"title":"02_无线通信和网络仿真基础","level":"1.15.2","depth":2,"path":"docs/无线网络技术/02_无线通信和网络仿真基础.md","ref":"docs/无线网络技术/02_无线通信和网络仿真基础.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线网络技术/03_无线局域网.md","mtime":"2026-08-02T03:59:36.832Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2650,7 +2650,7 @@
 
 <h1 id="11-操作系统概念"><a name="11-操作系统概念" class="anchor-navigation-ex-anchor" href="#11-操作系统概念"><i class="fa fa-link" aria-hidden="true"></i></a>1.1 操作系统概念</h1>
 <ol>
-<li><p>操作系统地位</p>
+<li><p>操作系统的地位</p>
 <blockquote>
 <ul>
 <li><p>硬件抽象层（HAL）之上</p>
@@ -2675,7 +2675,7 @@
 </ul>
 </li>
 <li>为用户(应用程序)提供良好的服务(界面)<ul>
-<li>命令接口（联机和脱机），程序接口(系统调用），GUI</li>
+<li>命令接口（联机和脱机），程序接口(系统调用)，GUI</li>
 </ul>
 </li>
 </ol>
@@ -2684,7 +2684,7 @@
 <li><p><strong>操作系统定义</strong></p>
 <blockquote>
 <p>[!important]</p>
-<p>操作系统是位于硬件层(HAL)之上，所有其它软件层之下的一个<strong>系统软件</strong>，通过它管理系统中各种<strong>软硬件资源</strong>（计算机资源），使它们被充分利用，方便用户使用计算机系统（向上层提供和简便易用的接口）。</p>
+<p>操作系统是位于硬件层(HAL)之上，所有其它软件层之下的一个<strong>系统软件</strong>，通过它管理系统中各种<strong>软硬件资源</strong>（计算机资源），使它们被充分利用，方便用户使用计算机系统（向上层提供简便易用的接口）。</p>
 <ol>
 <li>系统软件</li>
 <li>管理资源</li>
@@ -2716,7 +2716,7 @@
 <blockquote>
 <ol>
 <li>多道批处理系统：<strong>多道批处理</strong>:<strong>主机中同时放多个作业</strong>,<strong>最大限度提高资源利用率</strong>，标志操作系统走向成熟(在作业执行时用户不能直接干预，交互性差)</li>
-<li>分时系统：时间片轮换（用于多用户，交互性好）</li>
+<li>分时系统：时间片轮转（用于多用户，交互性好）</li>
 <li>实时系统：时间约束（硬实时：严格时间约束）（软实时：时间约束宽松）：及时响应特性</li>
 <li>通用操作系统：<strong>通用操作系统可以同时</strong>处理实时任务、接受终端请求、运行成批作业。</li>
 </ol>
@@ -2742,7 +2742,7 @@
 <blockquote>
 <ul>
 <li><strong>多个程序在宏观上同时向前推进</strong>，微观上依旧是交替进行</li>
-<li>例如OS与OS并发，用户程序与OS,用户程序与用户程序</li>
+<li>例如OS与OS并发，用户程序与OS，用户程序与用户程序</li>
 <li>不同于<strong>并行，即多个程序同时进行</strong></li>
 </ul>
 </blockquote>
@@ -2779,7 +2779,7 @@
 <li><p><strong>虚拟性</strong></p>
 <blockquote>
 <p>所谓虚拟就是利用某种技术把一个物理实体变为<strong>若干个逻辑实体</strong></p>
-<p>空时复用（虚拟存储），时分复用（虚拟处理器）</p>
+<p>空分复用（虚拟存储），时分复用（虚拟处理器）</p>
 </blockquote>
 </li>
 </ol>
@@ -2794,9 +2794,9 @@
 <ol>
 <li><p>绝对时钟</p>
 <blockquote>
-<p><strong>记载实际实践，不发生中断</strong></p>
+<p><strong>记载实际时间，不发生中断</strong></p>
 <ul>
-<li><p>系统操作员可以修改，一般用户使用</p>
+<li><p>系统操作员可以修改，一般用户只能读取使用</p>
 </li>
 <li><p>绝对时钟的值保存于硬件寄存器中</p>
 </li>
@@ -2821,7 +2821,7 @@
 </ol>
 <h2 id="堆和栈"><a name="堆和栈" class="anchor-navigation-ex-anchor" href="#堆和栈"><i class="fa fa-link" aria-hidden="true"></i></a>堆和栈</h2>
 <ul>
-<li><p>尽管用户进程的“堆”和“栈”在物理上通常是相邻的。每个运行程序都有一个堆和两个栈（一个用户栈，一个系统栈）</p>
+<li><p>用户进程的“堆”和“栈”在物理上通常是相邻的。每个运行程序都有一个堆和两个栈（一个用户栈，一个系统栈）</p>
 </li>
 <li><p>堆属于用户空间，用于保存程序中的<strong>动态变量</strong></p>
 <blockquote>
@@ -2884,12 +2884,12 @@
 <ol>
 <li><p><strong>处理机状态</strong></p>
 <p>系统态（system mode）(管态，核态)</p>
-<p>用户态（user mode) (目态，常态)</p>
+<p>用户态（user mode）(目态，常态)</p>
 </li>
 <li><p>状态转换</p>
 <ol>
-<li>管态 -&gt;目态(中断返回，置程序状态字）</li>
-<li>目态  -&gt; 管态(中断，<strong>trap</strong>又称为陷入指令)</li>
+<li>管态 -&gt; 目态(中断返回，置程序状态字)</li>
+<li>目态 -&gt; 管态(中断，<strong>trap</strong>又称为陷入指令)</li>
 </ol>
 </li>
 </ol>
@@ -2905,7 +2905,7 @@
 <ol>
 <li>防止应用程序<ol>
 <li>侵犯操作系统空间</li>
-<li>侵犯其它用戶空间</li>
+<li>侵犯其它用户空间</li>
 <li>对共享区域的非法访问</li>
 </ol>
 </li>
@@ -2926,14 +2926,14 @@
 <h2 id="通道与dma"><a name="通道与dma" class="anchor-navigation-ex-anchor" href="#通道与dma"><i class="fa fa-link" aria-hidden="true"></i></a>通道与DMA</h2>
 <ol>
 <li>通道：接受CPU委托完成输入输出操作任务，即负责IO操作的<strong>处理机</strong></li>
-<li>DMA<strong>：</strong>接受CPU委托直接依靠<strong>硬件</strong>完成数据在主存和块设备之间的传输</li>
+<li>DMA：接受CPU委托直接依靠<strong>硬件</strong>完成数据在主存和块设备之间的传输</li>
 </ol>
 <blockquote>
 <p>相同点：实现IO设备和内存之间建立<strong>数据直传通路</strong></p>
 <p>不同点</p>
 <ul>
 <li>DMA只能实现固定的数据传送控制，而通道有自己的指令和程序</li>
-<li>DMA只能控制一台或者少数几台同类设备，而一个通道可以控制多台同类或者不同的设备</li>
+<li>DMA只能控制一台或者少数几台同类设备，而一个通道可以控制多台同类或者不同类型的设备</li>
 </ul>
 </blockquote>
 <h2 id="io保护"><a name="io保护" class="anchor-navigation-ex-anchor" href="#io保护"><i class="fa fa-link" aria-hidden="true"></i></a>I/O保护</h2>
@@ -2944,9 +2944,9 @@
 </ul>
 <hr></hr>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2997,7 +2997,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"01_概论","level":"1.6.1","depth":2,"next":{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},"previous":{"title":"操作系统","level":"1.6","depth":1,"path":"docs/Operating_System/README.md","ref":"docs/Operating_System/README.md","articles":[{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"path":"docs/Operating_System/07_虚拟存储器管理.md","ref":"docs/Operating_System/07_虚拟存储器管理.md","articles":[]},{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},{"title":"09_设备与IO管理","level":"1.6.9","depth":2,"path":"docs/Operating_System/09_设备与IO管理.md","ref":"docs/Operating_System/09_设备与IO管理.md","articles":[]},{"title":"review","level":"1.6.10","depth":2,"path":"docs/Operating_System/review.md","ref":"docs/Operating_System/review.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/01_概论.md","mtime":"2026-06-25T14:57:48.923Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"01_概论","level":"1.6.1","depth":2,"next":{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},"previous":{"title":"操作系统","level":"1.6","depth":1,"path":"docs/Operating_System/README.md","ref":"docs/Operating_System/README.md","articles":[{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"path":"docs/Operating_System/07_虚拟存储器管理.md","ref":"docs/Operating_System/07_虚拟存储器管理.md","articles":[]},{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},{"title":"09_设备与IO管理","level":"1.6.9","depth":2,"path":"docs/Operating_System/09_设备与IO管理.md","ref":"docs/Operating_System/09_设备与IO管理.md","articles":[]},{"title":"review","level":"1.6.10","depth":2,"path":"docs/Operating_System/review.md","ref":"docs/Operating_System/review.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/01_概论.md","mtime":"2026-08-02T03:59:36.438Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

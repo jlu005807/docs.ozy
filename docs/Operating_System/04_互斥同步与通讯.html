@@ -2649,7 +2649,7 @@
 <ul>
 <li><div><a href="#dekker算法">Dekker算法</a><i></i></div></li>
 <li><div><a href="#peterson算法">Peterson算法</a><i></i></div></li>
-<li><div><a href="#lamport面包点算法">Lamport面包点算法</a><i></i></div></li>
+<li><div><a href="#lamport面包店算法">Lamport面包店算法</a><i></i></div></li>
 <li><div><a href="#eisenbergmcguire算法">Eisenberg/Mcguire算法</a><i></i></div></li>
 </ul></li>
 </ul></li>
@@ -2716,9 +2716,9 @@
 <h2 id="并发进程"><a name="并发进程" class="anchor-navigation-ex-anchor" href="#并发进程"><i class="fa fa-link" aria-hidden="true"></i></a>并发进程</h2>
 <h3 id="前驱图"><a name="前驱图" class="anchor-navigation-ex-anchor" href="#前驱图"><i class="fa fa-link" aria-hidden="true"></i></a>前驱图</h3>
 <ul>
-<li>有向无环图，图中每个结点表示一个语句、一个计算步骤、或一个进程</li>
-<li>结点间的有向边表示偏序或前趋(precedence relation)关系</li>
-<li>在前趋图中，没有前趋的结点称为初始结点，没有后继的结点称为终止结点</li>
+<li>有向无环图，图中每个结点表示一个语句、一个计算步骤或一个进程</li>
+<li>结点间的有向边表示偏序或前驱(precedence relation)关系</li>
+<li>在前驱图中，没有前驱的结点称为初始结点，没有后继的结点称为终止结点</li>
 <li>每个结点可以有一个权重(weight)，它可以表示该结点所包含的程序量或计算时间</li>
 <li>类似于图论里的AOE网</li>
 </ul>
@@ -2789,7 +2789,7 @@
 <li><p>关于就绪队列的整队问题</p>
 <blockquote>
 <p><img src="assets/image-20250319083059910.png" alt="image-20250319083059910"></img></p>
-<p>结论:该错误因<strong>共享就绪队列</strong>引起,对就绪队列操作不当,也是与时间相关的错误导致结果不唯一.</p>
+<p>结论：该错误因<strong>共享就绪队列</strong>引起，对就绪队列操作不当，也是与时间相关的错误，导致结果不唯一。</p>
 </blockquote>
 </li>
 <li><p>两进程申请两个独占性资源</p>
@@ -2906,7 +2906,7 @@
 <li>Peterson算法用软件方法解决了<strong>进程互斥问题，遵循了空闲让进、忙则等待、有限等待</strong>三个原则，但是依然未遵循让权等待的原则。</li>
 </ul>
 <p><img src="assets/7d9b763ad513db5e04ea24f34c877c0c.png" alt="img"></img></p>
-<h5 id="lamport面包点算法"><a name="lamport面包点算法" class="anchor-navigation-ex-anchor" href="#lamport面包点算法"><i class="fa fa-link" aria-hidden="true"></i></a>Lamport面包点算法</h5>
+<h5 id="lamport面包店算法"><a name="lamport面包店算法" class="anchor-navigation-ex-anchor" href="#lamport面包店算法"><i class="fa fa-link" aria-hidden="true"></i></a>Lamport面包店算法</h5>
 <ul>
 <li>想进入临界区的进程抓号，抓到号之后按<strong>由小到大</strong>的次序依次进入。</li>
 <li>若抓到相同的号，按<strong>进程编号</strong>依次进入。这样可以把要进入临界区的进程排一个全序,<code>Definition: (a,b)&lt;(c,d) if (a&lt;c)or(a==c and b&lt;d)</code></li>
@@ -2933,7 +2933,7 @@
 <li>如果Pi想要进入临界区，将状态置为<code>want_in</code>，还需要看从turn开始到i-1是否有想要进入临界区的进程。</li>
 <li>如果从turn开始到i-1，这些进程都不想进入临界区(<code>idle</code>)，则Pi有机会进入临界区，将状态置为<code>in_cs</code></li>
 <li>一个进程将自己状态置为in_cs后，要检测其它进程状态是否为in_cs，如果都不是in_cs，则可以进入临界区。</li>
-<li>如果除了自己外，还有其它进程状态为In_cs，则从头来。</li>
+<li>如果除了自己外，还有其它进程状态为in_cs，则从头来。</li>
 </ol>
 <p><img src="assets/image-20250324083001300.png" alt="image-20250324083001300"></img></p>
 <blockquote>
@@ -2948,7 +2948,7 @@
 <h3 id="进程互斥的硬件实现"><a name="进程互斥的硬件实现" class="anchor-navigation-ex-anchor" href="#进程互斥的硬件实现"><i class="fa fa-link" aria-hidden="true"></i></a>进程互斥的硬件实现</h3>
 <blockquote>
 <p>[!warning]</p>
-<p>软件互斥算法一般适用于<strong>单处理机系统</strong>，多机环境下可并行执行的指令的效果可能是<strong>重排序执行</strong>的结果，会不满足互斥性</p>
+<p>软件互斥算法一般适用于<strong>单处理机系统</strong>，多机环境下可并行执行的指令的效果可能是<strong>重排序执行</strong>的结果，从而可能不满足互斥性</p>
 </blockquote>
 <h4 id="硬件提供存储障碍语句"><a name="硬件提供存储障碍语句" class="anchor-navigation-ex-anchor" href="#硬件提供存储障碍语句"><i class="fa fa-link" aria-hidden="true"></i></a>硬件提供存储障碍语句</h4>
 <ul>
@@ -2965,7 +2965,7 @@ turn=<span class="hljs-number">1</span>;
 </ul>
 <h3 id="硬件提供原子变量"><a name="硬件提供原子变量" class="anchor-navigation-ex-anchor" href="#硬件提供原子变量"><i class="fa fa-link" aria-hidden="true"></i></a>硬件提供原子变量</h3>
 <ul>
-<li><strong>原子变量</strong>（atomic variable)：对一个基本变量的访问与修改不被分割的变量</li>
+<li><strong>原子变量</strong>(atomic variable)：对一个基本变量的访问与修改不被分割的变量</li>
 <li>在现代计算机系统中都支持原子变量，若上例中count被说明为原子变量，则对<code>count++</code> 的上述三条汇编指令就不会被打断。</li>
 <li>原子变量并没有完全解决竞争条件的问题</li>
 </ul>
@@ -3095,8 +3095,8 @@ End
 <ol>
 <li>当s.value&gt;=0时，s.queue为空</li>
 <li>当s.value&lt;0时，|s.value|为队列s.queue的长度</li>
-<li>当s.value初=1时，可以实现进程互斥</li>
-<li>当s.value初=0时，可以实现进程同步（不一定为0）</li>
+<li>当s.value初值为1时，可以实现进程互斥</li>
+<li>当s.value初值为0时，可以实现进程同步（不一定为0）</li>
 <li>当s.value的初值为非1的正整数时，可以用来管理同种组合资源，申请时执行一次P操作，归还时执行一次V操作</li>
 </ol>
 </blockquote>
@@ -3108,7 +3108,7 @@ End
 </ul>
 <p><img src="assets/image-20250324093405952.png" alt="image-20250324093405952"></img></p>
 <h4 id="用信号量实现进程同步"><a name="用信号量实现进程同步" class="anchor-navigation-ex-anchor" href="#用信号量实现进程同步"><i class="fa fa-link" aria-hidden="true"></i></a>用信号量实现进程同步</h4>
-<p>V操作作为唤醒操作，P操作被唤醒</p>
+<p>V操作作为唤醒操作，执行P操作的进程等待被唤醒</p>
 <p><img src="assets/image-20250324093613252.png" alt="image-20250324093613252"></img></p>
 <h4 id="用信号量实现资源管理"><a name="用信号量实现资源管理" class="anchor-navigation-ex-anchor" href="#用信号量实现资源管理"><i class="fa fa-link" aria-hidden="true"></i></a>用信号量实现资源管理</h4>
 <ul>
@@ -3121,7 +3121,7 @@ End
 <p>[!note]</p>
 <ul>
 <li>P操作相当于<strong>申请</strong>资源，V操作相当于<strong>释放</strong>资源。</li>
-<li>P操作和V操作在系统中总是<strong>成对出现</strong>的，它们即可以出现在同一进程中，也可以出现在不同的进程中</li>
+<li>P操作和V操作在系统中总是<strong>成对出现</strong>的，它们既可以出现在同一进程中，也可以出现在不同的进程中</li>
 <li>同步进程之间具有某种合作关系，如在执行时间上必须按一定的顺序协调进行，或者共享某种资源</li>
 <li>互斥进程彼此在逻辑上完全无关，它们的运行不具有次序的特征</li>
 </ul>
@@ -3132,7 +3132,7 @@ End
 <p>[!note]</p>
 <p>缓冲区B:Array[0..k-1] Of item</p>
 <p>生产者生产物品放入B中，消费者从B中取物品消费</p>
-<p>  箱子可以看做是一个缓冲区，且这个缓冲区是有限的，编号从0到k-1，容量是k。所以生产消费问题也叫<strong>有界缓冲区问题</strong>。</p>
+<p>  箱子可以看做是一个缓冲区，且这个缓冲区是有限的，编号从0到k-1，容量是k。所以生产者与消费者问题也叫<strong>有界缓冲区问题</strong>。</p>
 <p>[!tip]</p>
 <p>为了方便编程，将缓冲区设置为环形。In：放入指针，out：取出指针</p>
 </blockquote>
@@ -3141,7 +3141,7 @@ End
 </ul>
 <p><img src="assets/image-20250326082811498.png" alt="image-20250326082811498"></img></p>
 <ul>
-<li>其中生产者和消费者在加工和消耗没有直接关系</li>
+<li>其中生产者和消费者在加工和消耗上没有直接关系</li>
 <li><p>在这里P操作可以看作申请资源或者被唤醒，V则是释放资源或者唤醒进程</p>
 </li>
 <li><p>具体</p>
@@ -3151,7 +3151,7 @@ End
 <p>其中P(mutex)和V(mutex)实现<strong>进程的互斥</strong></p>
 <h4 id="并发性提升策略"><a name="并发性提升策略" class="anchor-navigation-ex-anchor" href="#并发性提升策略"><i class="fa fa-link" aria-hidden="true"></i></a>并发性提升策略</h4>
 <p>生产者和消费者：<strong>不操作B的相同分量</strong>(还没生产，消费者取)。</p>
-<p>两个共享相同缓冲区B,但是有不同信号量实现互斥</p>
+<p>两者共享相同的缓冲区B，但是用不同的信号量实现互斥</p>
 <p><img src="assets/image-20250326083318181.png" alt="image-20250326083318181"></img></p>
 <hr></hr>
 <h3 id="读者与写者问题"><a name="读者与写者问题" class="anchor-navigation-ex-anchor" href="#读者与写者问题"><i class="fa fa-link" aria-hidden="true"></i></a>读者与写者问题</h3>
@@ -3173,7 +3173,7 @@ End
 <ul>
 <li>编写一个申请函数require和一个释放函数return。</li>
 <li>require当有打印机空闲时，返回分得的打印机的编号；当无打印机空闲时则等待，被唤醒后返回分得的打印机的编号。</li>
-<li>Return用于释放指定编号的空闲打印机，当有申请者等待时就将其一唤醒</li>
+<li>return用于释放指定编号的打印机，当有申请者等待时就将其中一个唤醒</li>
 </ul>
 <p><img src="assets/image-20250326091732304.png" alt="image-20250326091732304"></img></p>
 <h3 id="吸烟者问题"><a name="吸烟者问题" class="anchor-navigation-ex-anchor" href="#吸烟者问题"><i class="fa fa-link" aria-hidden="true"></i></a>吸烟者问题</h3>
@@ -3192,7 +3192,7 @@ End
 <span class="hljs-keyword">else</span>
 </code></pre>
 <ul>
-<li>将运行进程的PCB连到第一个 Si&lt; t1的队列中</li>
+<li>将运行进程的PCB连到第一个 Si&lt;ti 的队列中</li>
 <li>将该进程的指令计数器内容设置为SP操作的起始位置，使得当该进程重新执行时可以对所有等待条件重新进行评估</li>
 </ul>
 <pre><code class="lang-cpp"><span class="hljs-built_in">SV</span>(S1,d1;…;Sn,dn)
@@ -3242,9 +3242,9 @@ End
 </li>
 </ul>
 <p><img src="assets/image-20250331084207819.png" alt="image-20250331084207819"></img></p>
-<p>注意先申请empty，在申请bucket，这样避免死锁，即所有桶都在老和尚手里等待取水</p>
+<p>注意先申请empty，再申请bucket，这样可以避免死锁，即避免所有桶都在老和尚手里等待取水的情况</p>
 <blockquote>
-<p>若在上述解法中存在多个小和尚、老和尚时，P操作的不当顺序会引起死锁。假设先<strong>P(bucket)**</strong>然后再<strong>**P(empty)</strong>就会出现死锁</p>
+<p>若在上述解法中存在多个小和尚、老和尚时，P操作的不当顺序会引起死锁。假设先<strong>P(bucket)</strong>然后再<strong>P(empty)</strong>就会出现死锁</p>
 <p>死锁一般都是在极限状态的时候判断</p>
 </blockquote>
 <ul>
@@ -3266,7 +3266,7 @@ End
 <h2 id="条件临界区"><a name="条件临界区" class="anchor-navigation-ex-anchor" href="#条件临界区"><i class="fa fa-link" aria-hidden="true"></i></a>条件临界区</h2>
 <ul>
 <li>形式：</li>
-<li><p><code>regionr when b do s</code></p>
+<li><p><code>region r when b do s</code></p>
 <ul>
 <li>执行s的条件：</li>
 <li>没有其它进程处于与r相关的条件临界区中</li>
@@ -3290,7 +3290,7 @@ End
 <p>基本思想：将共享变量及其所有操作集中在一个<strong>模块</strong>中。</p>
 <ol>
 <li>把分散在各进程中的<strong>临界区</strong>集中起来进行管理;</li>
-<li>防止进程有意或无意的违法同步操作;</li>
+<li>防止进程有意或无意的非法同步操作;</li>
 <li>便于用高级语言来书写程序, 也便于程序正确性验证;</li>
 <li>共享性、安全性、互斥性。</li>
 </ol>
@@ -3415,7 +3415,7 @@ END;
 </li>
 <li><p>允许嵌套，等待时释放所有管程互斥权。</p>
 <blockquote>
-<p>并发性好，但是一旦等待结束，需要重新获得路经管程的互斥权，实 现困难，很难保证语义上的正确性;</p>
+<p>并发性好，但是一旦等待结束，需要重新获得路径管程的互斥权，实现困难，很难保证语义上的正确性;</p>
 </blockquote>
 </li>
 <li><p>允许嵌套，调用时释放路径管程互斥权。并发性好，但保证语义上的正确性更加困难</p>
@@ -3463,7 +3463,7 @@ END;
 <p><img src="assets/image-20250402092456681.png" alt="image-20250402092456681"></img></p>
 <h5 id="实现方式"><a name="实现方式" class="anchor-navigation-ex-anchor" href="#实现方式"><i class="fa fa-link" aria-hidden="true"></i></a>实现方式</h5>
 <ul>
-<li><p>有缓冲途径（(消息传递模式,直接方式,非对称形式)</p>
+<li><p>有缓冲途径(消息传递模式,直接方式,非对称形式)</p>
 <blockquote>
 <p><img src="assets/image-20250402093406477.png" alt="image-20250402093406477"></img></p>
 <p>消息在发送者和接收者的传输经过一次缓冲，提高了系统的并发性。</p>
@@ -3619,9 +3619,9 @@ Var mb:mailbox; <span class="hljs-comment">//定义信箱类型的变量</span>
     end;
 </code></pre>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3672,7 +3672,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"next":{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},"previous":{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/04_互斥同步与通讯.md","mtime":"2026-06-25T14:57:48.924Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"next":{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},"previous":{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/04_互斥同步与通讯.md","mtime":"2026-08-02T03:59:36.439Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2670,8 +2670,8 @@
 <h1 id="1-重载运算"><a name="1-重载运算" class="anchor-navigation-ex-anchor" href="#1-重载运算"><i class="fa fa-link" aria-hidden="true"></i></a>1. 重载运算</h1>
 <h2 id="本节要点"><a name="本节要点" class="anchor-navigation-ex-anchor" href="#本节要点"><i class="fa fa-link" aria-hidden="true"></i></a>本节要点</h2>
 <ul>
-<li>什么时候定义成员运算符，什么时候定义非成员运算符（对称性与访问权限）;</li>
-<li>常见运算符的推荐签名（例如前置/后置++、operator[]、operator-&gt;等）;</li>
+<li>什么时候定义成员运算符，什么时候定义非成员运算符（对称性与访问权限）；</li>
+<li>常见运算符的推荐签名（例如前置/后置++、operator[]、operator-&gt;等）；</li>
 <li>对于等价性，优先实现 <code>operator==</code> 并用它实现 <code>operator!=</code>；对于二元算术运算，优先提供非成员 <code>operator+</code> 以支持隐式类型转换。</li>
 <li>谨慎定义类型转换运算符以避免二义性，必要时使用 <code>explicit</code>。</li>
 </ul>
@@ -2769,7 +2769,7 @@ p.<span class="hljs-keyword">operator</span>++();  <span class="hljs-comment">//
 </blockquote>
 <h4 id="141-lambda是函数对象"><a name="141-lambda是函数对象" class="anchor-navigation-ex-anchor" href="#141-lambda是函数对象"><i class="fa fa-link" aria-hidden="true"></i></a>1.4.1 lambda是函数对象</h4>
 <ol>
-<li>lambda表达式被翻译为一个匿名类的匿名对象、该类含有一个重载的函数调用运算符。</li>
+<li>lambda表达式被翻译为一个匿名类的匿名对象，该类含有一个重载的函数调用运算符。</li>
 <li>默认情况下lambda不能改变它捕获的变量，因此默认情况下函数调用运算符是一个<strong>const成员函数</strong>，除非它被声明为可变的。</li>
 <li>引用捕获的变量被lambda直接使用</li>
 <li>值捕获的变量被lambda<strong>拷贝</strong>到类内对应的数据成员中</li>
@@ -2815,7 +2815,7 @@ p.<span class="hljs-keyword">operator</span>++();  <span class="hljs-comment">//
 <p>虽然重载函数的调用形式不同，但是function无法确定使用者想使用形式匹配的函数还是错误地想使用形式不匹配的重载函数，所以function不能<strong>直接</strong>存入重载函数的名字，解决方法：</p>
 <ol>
 <li>传入函数指针<code>int (*fp)(int, int) = add;</code></li>
-<li>使用lambda表达式<code>[] (int a, int b) {return add(a, b) };</code></li>
+<li>使用lambda表达式<code>[] (int a, int b) { return add(a, b); };</code></li>
 </ol>
 </blockquote>
 <h1 id="2-类型转换"><a name="2-类型转换" class="anchor-navigation-ex-anchor" href="#2-类型转换"><i class="fa fa-link" aria-hidden="true"></i></a>2. 类型转换</h1>
@@ -2850,7 +2850,7 @@ p.<span class="hljs-keyword">operator</span>++();  <span class="hljs-comment">//
 <p>[!NOTE]</p>
 <p>这是一个设计决定，而不是错误，在<strong>上下文明确</strong>时，设计者允许为了<strong>代码的简洁性</strong>而隐式调用显式的类型转换运算符。</p>
 </blockquote>
-<p>比如，标准库的io类型可以使用<code>while (std::cin &gt;&gt; value)</code>来读入数据直到发生异常或EOF，原因是std定义了istream向bool的<strong>显式</strong>类型转换，只有在这种特定情况下会隐式调用。</p>
+<p>比如，标准库的io类型可以使用<code>while (std::cin &gt;&gt; value)</code>来读入数据直到输入失败或遇到文件结束（EOF），原因是标准库定义了istream向bool的<strong>显式</strong>类型转换，只有在这种特定情况下才会隐式调用。</p>
 <hr></hr>
 <h3 id="23-避免类型转换二义性"><a name="23-避免类型转换二义性" class="anchor-navigation-ex-anchor" href="#23-避免类型转换二义性"><i class="fa fa-link" aria-hidden="true"></i></a>2.3 避免类型转换二义性</h3>
 <ol>
@@ -2894,9 +2894,9 @@ A a;
 <p><img src="assets/image-20240713135132777.png" alt="image-20240713135132777"></img></p>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2947,7 +2947,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"05_重载运算与类型转换","level":"1.4.1.5","depth":3,"next":{"title":"06_面向对象程序设计","level":"1.4.1.6","depth":3,"path":"docs/Cpp/C++-Primer/06_面向对象程序设计.md","ref":"docs/Cpp/C++-Primer/06_面向对象程序设计.md","articles":[]},"previous":{"title":"04_拷贝控制","level":"1.4.1.4","depth":3,"path":"docs/Cpp/C++-Primer/04_拷贝控制.md","ref":"docs/Cpp/C++-Primer/04_拷贝控制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/C++-Primer/05_重载运算与类型转换.md","mtime":"2026-06-25T14:57:48.604Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"05_重载运算与类型转换","level":"1.4.1.5","depth":3,"next":{"title":"06_面向对象程序设计","level":"1.4.1.6","depth":3,"path":"docs/Cpp/C++-Primer/06_面向对象程序设计.md","ref":"docs/Cpp/C++-Primer/06_面向对象程序设计.md","articles":[]},"previous":{"title":"04_拷贝控制","level":"1.4.1.4","depth":3,"path":"docs/Cpp/C++-Primer/04_拷贝控制.md","ref":"docs/Cpp/C++-Primer/04_拷贝控制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/C++-Primer/05_重载运算与类型转换.md","mtime":"2026-08-02T03:59:36.013Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2803,7 +2803,7 @@ tuple&lt;<span class="hljs-type">size_t</span>, <span class="hljs-type">size_t</
 </code></pre>
 <blockquote>
 <p>[!NOTE]</p>
-<p>尖括号内的值必须是<strong>整形常量表达式</strong></p>
+<p>尖括号内的值必须是<strong>整型常量表达式</strong></p>
 <p>两个类模板：tuple_size<tuple>, tuple_element<index, tuple="">.</index,></tuple></p>
 </blockquote>
 <pre><code class="lang-cpp"><span class="hljs-keyword">auto</span> item = <span class="hljs-built_in">make_tuple</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2.0</span>, <span class="hljs-string">'c'</span>);
@@ -2911,7 +2911,7 @@ tuple_element&lt;<span class="hljs-number">1</span>, trans&gt;::type ele = <span
 <p>[!NOTE]</p>
 <p><img src="assets/image-20240720203437832.png" alt="image-20240720203437832"></img></p>
 </blockquote>
-<p>所以如果正则表达式存在错误，则会在运行时抛出错误<code>std::regex_error</code>，</p>
+<p>所以如果正则表达式存在错误，则会在运行时抛出错误<code>std::regex_error</code>。</p>
 <p>它有一个<code>what</code>操作来描述错误，一个名为<code>code</code>的成员用来返回错误代码，<code>code</code>返回的值是由具体实现定义的。</p>
 <p><img src="assets/image-20240720203648451.png" alt="image-20240720203648451"></img></p>
 <p><img src="assets/image-20240720203751222.png" alt="image-20240720203751222"></img></p>
@@ -2942,7 +2942,7 @@ tuple_element&lt;<span class="hljs-number">1</span>, trans&gt;::type ele = <span
 </ul>
 </blockquote>
 <h6 id="使用匹配数据"><a name="使用匹配数据" class="anchor-navigation-ex-anchor" href="#使用匹配数据"><i class="fa fa-link" aria-hidden="true"></i></a>使用匹配数据</h6>
-<p>匹配类型有两个名为<code>prefix</code>和<code>suffix</code>的成员，分别返回表示输入序列中当前匹配之前和之后部分的<code>ssub_match</code>对象。的成员，一个<code>ssub_match</code>对象有两个名为<code>str</code>和<code>length</code>的成员，分别返回匹配的<code>string</code>和该<code>string</code>的大小。我们可以用这些操作重写语法程序的循环。</p>
+<p>匹配类型有两个名为<code>prefix</code>和<code>suffix</code>的成员，分别返回表示输入序列中当前匹配之前和之后部分的<code>ssub_match</code>对象。一个<code>ssub_match</code>对象有两个名为<code>str</code>和<code>length</code>的成员，分别返回匹配的<code>string</code>和该<code>string</code>的大小。我们可以用这些操作重写语法程序的循环。</p>
 <pre><code class="lang-cpp"><span class="hljs-keyword">while</span> (it != end_it) {
     <span class="hljs-built_in">println</span>(<span class="hljs-string">"{}"</span>, it-&gt;<span class="hljs-built_in">prefix</span>().<span class="hljs-built_in">str</span>());
     <span class="hljs-built_in">println</span>(<span class="hljs-string">"&gt;&gt;&gt;{}&lt;&lt;&lt;"</span>, it-&gt;<span class="hljs-built_in">str</span>());
@@ -2950,7 +2950,7 @@ tuple_element&lt;<span class="hljs-number">1</span>, trans&gt;::type ele = <span
     ++it;
   }
 </code></pre>
-<p>这样程序就打印了匹配结果的上下文，还可以用<code>substr()</code>对上下文进行裁剪.</p>
+<p>这样程序就打印了匹配结果的上下文，还可以用<code>substr()</code>对上下文进行裁剪。</p>
 <p>以下是更多有关<code>smatch</code>的操作：</p>
 <p><img src="assets/image-20240720211037495.png" alt="image-20240720211037495"></img></p>
 <hr></hr>
@@ -3113,7 +3113,7 @@ string fmt = <span class="hljs-string">"$2.$5.$7\n"</span>;<span class="hljs-com
 </blockquote>
 <hr></hr>
 <h4 id="41-随机数引擎和分布"><a name="41-随机数引擎和分布" class="anchor-navigation-ex-anchor" href="#41-随机数引擎和分布"><i class="fa fa-link" aria-hidden="true"></i></a>4.1 随机数引擎和分布</h4>
-<p>随机数引擎是<strong>函数对象类</strong>，”调用“它返回一个随机<code>unsigned</code>整数</p>
+<p>随机数引擎是<strong>函数对象类</strong>，“调用”它返回一个随机<code>unsigned</code>整数</p>
 <p><code>default_random_engine</code>实际上是一个类型别名，它一般是最通用的随机数引擎，在<code>gcc-std</code>中它实际是:<code>linear_congruential_engine</code></p>
 <pre><code class="lang-cpp">default_random_engine e;
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"{}"</span>,<span class="hljs-built_in">e</span>());
@@ -3299,9 +3299,9 @@ normal_distribution&lt;&gt; <span class="hljs-built_in">u</span>(<span class="hl
 <h4 id="62-随机数引擎"><a name="62-随机数引擎" class="anchor-navigation-ex-anchor" href="#62-随机数引擎"><i class="fa fa-link" aria-hidden="true"></i></a>6.2 随机数引擎</h4>
 <p><img src="assets/image-20240721181543761.png" alt="image-20240721181543761"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3352,7 +3352,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"08_标准库特殊设施","level":"1.4.1.8","depth":3,"next":{"title":"09_用于大型程序的工具","level":"1.4.1.9","depth":3,"path":"docs/Cpp/C++-Primer/09_用于大型程序的工具.md","ref":"docs/Cpp/C++-Primer/09_用于大型程序的工具.md","articles":[]},"previous":{"title":"07_模板与泛型编程","level":"1.4.1.7","depth":3,"path":"docs/Cpp/C++-Primer/07_模板与泛型编程.md","ref":"docs/Cpp/C++-Primer/07_模板与泛型编程.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/C++-Primer/08_标准库特殊设施.md","mtime":"2026-06-25T14:57:48.604Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"08_标准库特殊设施","level":"1.4.1.8","depth":3,"next":{"title":"09_用于大型程序的工具","level":"1.4.1.9","depth":3,"path":"docs/Cpp/C++-Primer/09_用于大型程序的工具.md","ref":"docs/Cpp/C++-Primer/09_用于大型程序的工具.md","articles":[]},"previous":{"title":"07_模板与泛型编程","level":"1.4.1.7","depth":3,"path":"docs/Cpp/C++-Primer/07_模板与泛型编程.md","ref":"docs/Cpp/C++-Primer/07_模板与泛型编程.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/C++-Primer/08_标准库特殊设施.md","mtime":"2026-08-02T03:59:36.013Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

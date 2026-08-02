@@ -2730,7 +2730,7 @@
 <ul>
 <li>网络层（比如 IP 层）的视角：只管 “谁要发给谁”—— 直连的设备直接发，不直连的就找中间设备（路由器、交换机）转发，最终总能传到目标。</li>
 <li>物理层的视角：不管上层数据是什么，都只以 “0/1 比特流” 的形式在物理线路（网线、光纤、Wi-Fi）上传输</li>
-<li>关键矛盾：网络层需要 “完整无错的数据包”，物理层只给 “可能出错的比特流”，而且相邻设备（比如电脑和交换机、交换机和路由器）之间，必须准确交接数据 —— 这就需要数据链路层来 “搭桥”即保证没有错误的帧数据。</li>
+<li>关键矛盾：网络层需要 “完整无错的数据包”，物理层只给 “可能出错的比特流”，而且相邻设备（比如电脑和交换机、交换机和路由器）之间，必须准确交接数据 —— 这就需要数据链路层来 “搭桥”，即保证交付没有错误的帧数据。</li>
 </ul>
 <blockquote>
 <p>[!note]</p>
@@ -2746,7 +2746,7 @@
 <p>数据链路层的任务：</p>
 <p>核心任务是提供<strong>相邻</strong>结点之间的<strong>可靠通信</strong>，即<strong>无差错的传输数据</strong></p>
 <ul>
-<li>结点：结点可以是路由器等网络设备，也可以是用户主机或其它业务终端，但是需要“相邻”—— 就是直接连接的两个设备</li>
+<li>结点：结点可以是路由器等网络设备，也可以是用户主机或其它业务终端，但是需要“相邻”—— 即直接连接的两个设备</li>
 <li>场合：处理相邻节点间的数据传输，只处理相连节点的数据传输</li>
 <li>对象：传输的数据单元是帧（Frame）</li>
 <li>目的：将不可靠的物理链路变为<strong>可靠的逻辑链路</strong></li>
@@ -2755,17 +2755,17 @@
 <hr></hr>
 <p>数据链路层的主要功能</p>
 <ol>
-<li><strong>为网络层提供服务</strong>，并且分为无确认无连接､有确认无连接､有确认面向连接</li>
+<li><strong>为网络层提供服务</strong>，并且分为无确认无连接、有确认无连接、有确认面向连接</li>
 <li><strong>链路管理</strong>：介质访问控制（如多设备共享信道）； 链路建立、链路维持、链路释放</li>
-<li><strong>成帧</strong>：根据传输协议记忆传输介质，确认帧格式，将数据封装成适合在链路上传送的基本单元（加上帧头帧尾）</li>
-<li><strong>差错控制</strong>：通过校验码或者纠错码处理数据帧的损坏､丢失､重复和乱序，为网络层提供可靠的数据传送服务</li>
+<li><strong>成帧</strong>：根据传输协议以及传输介质，确认帧格式，将数据封装成适合在链路上传送的基本单元（加上帧头帧尾）</li>
+<li><strong>差错控制</strong>：通过校验码或者纠错码处理数据帧的损坏、丢失、重复和乱序，为网络层提供可靠的数据传送服务</li>
 <li><strong>流量控制</strong>：接收方实时反馈 “处理进度”，发送端根据进度<strong>控制发送速率</strong>，避免信道拥挤、数据丢失</li>
 </ol>
 <hr></hr>
 <p>数据链路层在网络中的地位</p>
 <p>从 TCP/IP 协议栈来看，数据链路层夹在最底层的物理层和负责跨网络路由的网络层之间，是上层数据 “落地传输” 和底层比特流 “抽象为数据” 的关键衔接</p>
 <ul>
-<li>网络中的主机､交换机､路由器等都必须实现数据链路层接入网络</li>
+<li>网络中的主机、交换机、路由器等都必须实现数据链路层接入网络</li>
 <li>主机 A 到主机 B 的通信，不管经过多少中间设备，最终都要拆解成 数据链路层中“<strong>相邻结点间的帧传输</strong>”</li>
 </ul>
 <p><img src="assets/image-20251216173736649.png" alt="image-20251216173736649"></img></p>
@@ -2944,7 +2944,7 @@
 <ol>
 <li>静态信道分配——“分固定工位，各自用各自的”<ul>
 <li>用<strong>多路复用技术</strong>（比如时分复用、频分复用），把单个信道划分成多个固定的 “子信道”，每个设备分配一个专属子信道，只能在自己的子信道里传输数据。</li>
-<li>效率极低 —— 网络数据流量大多是 “突发性” 的，各个信道的负载或者工作量不均衡</li>
+<li>效率极低 —— 网络数据流量大多是 “突发性” 的，各个信道的负载或者工作量往往不均衡</li>
 </ul>
 </li>
 <li>动态信道分配 ——“先到先得 / 按规则排队，灵活用资源”<ul>
@@ -3329,7 +3329,7 @@
 <li>假设为信道的绝对理想状态，物理层比特流完全正确；同时<code>v_send &gt; v_receive</code>，导致接收方来不及接收</li>
 <li>协议逻辑：<ul>
 <li>发送方：发完一帧就暂停，不继续发，<strong>等待接收方的 “确认帧”</strong>（叫 “哑帧”，内容不重要，只当 “收到信号”），收到确认后再发下一帧。数据发完，发送方发送<strong>传输结束帧（EOT）</strong>，通信终止。</li>
-<li>接收方：收到一帧并处理完成后，立即<strong>回复一个确认帧</strong>，</li>
+<li>接收方：收到一帧并处理完成后，立即<strong>回复一个确认帧</strong>。</li>
 </ul>
 </li>
 </ul>
@@ -3540,7 +3540,7 @@
 </ol>
 <p><img src="assets/image-20251222220229918.png" alt="image-20251222220229918"></img></p>
 <p>对于回退N协议的窗口大小与编号范围的关系：</p>
-<p>BN 的帧编号采用<strong>模 n</strong>（比如 n=8，编号 0~7 循环），<strong>发送窗口大小必须 ≤ n-1</strong>：窗口大小≤n-1 时，发送窗口内的帧序号范围，与 “下一轮发送” 的帧序号范围不会重叠；</p>
+<p>GBN 的帧编号采用<strong>模 n</strong>（比如 n=8，编号 0~7 循环），<strong>发送窗口大小必须 ≤ n-1</strong>：窗口大小≤n-1 时，发送窗口内的帧序号范围，与 “下一轮发送” 的帧序号范围不会重叠；</p>
 <p>窗口大小=接收窗口大小+发送窗口大小</p>
 <table>
 <thead>
@@ -3574,11 +3574,11 @@
 </tbody>
 </table>
 <ol>
-<li><p>窗口尺寸等于n时,应答帧丢失时协议失败</p>
+<li><p>窗口尺寸等于n时，应答帧丢失时协议失败</p>
 <p>即接收方无法分别接收的帧是<strong>重发的旧的帧</strong>还是<strong>下一个滑动窗新的帧</strong></p>
 <p><img src="assets/image-20251222215746926.png" alt="image-20251222215746926" style="zoom:33%;"></img></p>
 </li>
-<li><p>窗口尺寸等于 n-1 时,协议成功</p>
+<li><p>窗口尺寸等于 n-1 时，协议成功</p>
 <p><img src="assets/image-20251222215838071.png" alt="image-20251222215838071" style="zoom:33%;"></img></p>
 </li>
 </ol>
@@ -3817,11 +3817,11 @@
 <h4 id="以太网拓扑结构"><a name="以太网拓扑结构" class="anchor-navigation-ex-anchor" href="#以太网拓扑结构"><i class="fa fa-link" aria-hidden="true"></i></a>以太网拓扑结构</h4>
 <p>以太网拓扑结构随技术发展从<strong>总线形</strong>演进为<strong>星形</strong>，核心围绕 “共享介质的广播信道” 本质，优化传输可靠性与可维护性</p>
 <ol>
-<li>1990年前的以太网,使用<strong>同轴电缆</strong>,采用<strong>总线形</strong>拓扑结构<ul>
+<li>1990年前的以太网，使用<strong>同轴电缆</strong>，采用<strong>总线形</strong>拓扑结构<ul>
 <li>比如对应 10Base5（粗同轴电缆）和 10Base2（细同轴电缆）标准，同时为典型的<strong>共享介质广播信道</strong></li>
 </ul>
 </li>
-<li>1990 年,IEEE 制定出802.3i标准,使用<strong>双绞线</strong>的<strong>星形</strong>拓扑（物理上是星形，但是逻辑上还是总线形，因为集线器是共享介质广播信道）<ul>
+<li>1990 年，IEEE 制定出802.3i标准，使用<strong>双绞线</strong>的<strong>星形</strong>拓扑（物理上是星形，但是逻辑上还是总线形，因为集线器是共享介质广播信道）<ul>
 <li>通过<strong>双绞线</strong>（常用两对线）连接到中心设备 “集线器（Hub）”，站点侧采用 RJ-45 接头连接网卡（NIC），形成 “中心辐射” 结构</li>
 <li>仍为<strong>共享介质广播信道</strong>—— 集线器不做数据筛选，会将一个站点的信号转发到所有端口，所有站点共享集线器总带宽</li>
 </ul>
@@ -3896,7 +3896,7 @@
 <p>发生冲突的站点停止发送数据,并发送完阻塞信号；为降低再次冲突概率，站点冲突后按以下规则等待重试：</p>
 <ul>
 <li>基本退避时间 = 争用期（2T）。</li>
-<li>第 k 次冲突时，从 [1, 2^k] 中随机取 r，退避时间 = t = r×2T。</li>
+<li>第 k 次冲突时，从 [0, 2^k-1] 中随机取 r，退避时间 = t = r×2T。</li>
 <li>k=Min (重传次数，10)：重传≤10 次时，k = 重传次数；重传达 <strong>16 次</strong>仍失败，丢弃帧并向上层报错。</li>
 </ul>
 <p><img src="assets/image-20251222231939651.png" alt="image-20251222231939651" style="zoom:33%;"></img></p>
@@ -3926,7 +3926,7 @@
 <p>前 3 字节为 “组织唯一标识符（OUI）”（IEEE 分配给厂商），后 3 字节为 “扩展唯一标识符”（厂商自行分配，确保无重复）</p>
 <p><img src="assets/image-20251222232537701.png" alt="image-20251222232537701"></img></p>
 </li>
-<li><p>MAC地址分三种:单播地址､组播地址和广播地址：规定<strong>地址字段的第一字节的最低位</strong>用于标识单播还是组播地址</p>
+<li><p>MAC地址分三种:单播地址、组播地址和广播地址：规定<strong>地址字段的第一字节的最低位</strong>用于标识单播还是组播地址</p>
 <p><img src="assets/image-20251222232558333.png" alt="image-20251222232558333" style="zoom: 33%;"></img></p>
 </li>
 <li><p>类型字段（2 字节）：指明上层协议，让接收方将数据交给正确的网络层协议。</p>
@@ -3957,7 +3957,7 @@
 <p><img src="assets/image-20251222232907565.png" alt="image-20251222232907565"></img></p>
 <hr></hr>
 <h3 id="无线局域网"><a name="无线局域网" class="anchor-navigation-ex-anchor" href="#无线局域网"><i class="fa fa-link" aria-hidden="true"></i></a>无线局域网</h3>
-<p>无线局域网（WLAN）是采用无线通信技术覆盖局部地理范围的网络，核心基于 IEEE 802.11 协议簇，<strong>Wi-Fi 是其通俗统称</strong>（二者意义等同），核心特点是无物理线缆、支持移动接入，半双工通信，同一时刻仅一台设备可发送需排队等待</p>
+<p>无线局域网（WLAN）是采用无线通信技术覆盖局部地理范围的网络，核心基于 IEEE 802.11 协议簇，<strong>Wi-Fi 是其通俗统称</strong>（二者意义等同），核心特点是无物理线缆、支持移动接入，半双工通信，同一时刻仅一台设备可发送，其余设备需排队等待</p>
 <p>WLAN 可分为两大类： 有固定基站的 WLAN；无固定基站的 WLAN</p>
 <h4 id="无线局域网标准"><a name="无线局域网标准" class="anchor-navigation-ex-anchor" href="#无线局域网标准"><i class="fa fa-link" aria-hidden="true"></i></a>无线局域网标准</h4>
 <p>IEEE 802.11 标准定义了 3 种物理层介质，适配不同传输场景：</p>
@@ -3967,7 +3967,7 @@
 <li><strong>红外线（IR）</strong>：利用红外光传输，受遮挡影响大，适用短距离无遮挡场景。</li>
 </ol>
 <p><strong>正交频分复用（OFDM）</strong>，从 802.11a/g 开始普及，通过将信道划分为多个子信道并行传输，提升抗干扰能力与传输速率</p>
-<p>很多无线局域网适配器做成双模（802.11a/g)或三模(802.11a/b/g或802.11b/g/n)</p>
+<p>很多无线局域网适配器做成双模（802.11a/g）或三模（802.11a/b/g 或 802.11b/g/n）</p>
 <p>对于802.11b；802.11g；802.11a三类主流标准</p>
 <table>
 <thead>
@@ -4137,7 +4137,7 @@
 </li>
 </ul>
 <h4 id="csmaca协议"><a name="csmaca协议" class="anchor-navigation-ex-anchor" href="#csmaca协议"><i class="fa fa-link" aria-hidden="true"></i></a>CSMA/CA协议</h4>
-<p>为什么不采用有限以太网的CSMA/CD协议？</p>
+<p>为什么不采用有线以太网的CSMA/CD协议？</p>
 <blockquote>
 <ul>
 <li><p>无线设备难以同时收发信号；CSMA/CD 的核心逻辑是 “发送数据的同时检测冲突”；</p>
@@ -4363,7 +4363,7 @@
 <td>直通式</td>
 <td>读取目的 MAC 即转发</td>
 <td>延迟最小，速度最快</td>
-<td>无 CRC 校验，可能转发错误帧；没有缓存不支持速率适配</td>
+<td>无 CRC 校验，可能转发错误帧；没有缓存，不支持速率适配</td>
 </tr>
 <tr>
 <td>存储转发</td>
@@ -4465,9 +4465,9 @@
 <p>传统以太网帧无 VLAN 标识，交换机通过<strong>插入 4 字节 VLAN Tag</strong>实现 VLAN 识别，遵循 <strong>IEEE 802.3ac</strong> 标准</p>
 <p><img src="assets/image-20251223225129319.png" alt="image-20251223225129319"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:35
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -4518,7 +4518,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"04_数据链路层","level":"1.7.4","depth":2,"next":{"title":"05_网络层","level":"1.7.5","depth":2,"path":"docs/Computer_Networking/05_网络层.md","ref":"docs/Computer_Networking/05_网络层.md","articles":[]},"previous":{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/04_数据链路层.md","mtime":"2026-06-25T14:57:48.427Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"04_数据链路层","level":"1.7.4","depth":2,"next":{"title":"05_网络层","level":"1.7.5","depth":2,"path":"docs/Computer_Networking/05_网络层.md","ref":"docs/Computer_Networking/05_网络层.md","articles":[]},"previous":{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/04_数据链路层.md","mtime":"2026-08-02T03:59:35.774Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

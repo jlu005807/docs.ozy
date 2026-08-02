@@ -2687,7 +2687,7 @@
 <p>RFID（射频识别）技术通过非接触式电磁耦合实现自动识别，是感知层实现“万物互联”的基础</p>
 <p>RFID系统一般由3大部分构成：标签、读写器以及后台数据库</p>
 <ul>
-<li><strong>标签（Tag）</strong>：物体“电子身份证”携带目标识别数据。是RFID 系统真正的数据载体，但是计算能力极弱，通常只包含一个微电子芯片和一根天线</li>
+<li><strong>标签（Tag）</strong>：物体的“电子身份证”，携带目标识别数据。是RFID 系统真正的数据载体，但是计算能力极弱，通常只包含一个微电子芯片和一根天线</li>
 </ul>
 <p><strong>“信道非对称性”</strong>：</p>
 <ul>
@@ -2715,14 +2715,14 @@
 </ul>
 </li>
 <li>可审计性 (防假冒、可追踪)：要求电子标签及其数据是真实的</li>
-<li>隐私性 (防跟踪)：信息隐私，位置隐私，交易隐私</li>
+<li>隐私性 (防跟踪)：信息隐私、位置隐私、交易隐私</li>
 </ol>
 <h4 id="针对rfid系统的常见攻击方法"><a name="针对rfid系统的常见攻击方法" class="anchor-navigation-ex-anchor" href="#针对rfid系统的常见攻击方法"><i class="fa fa-link" aria-hidden="true"></i></a><strong>针对RFID系统的常见攻击方法</strong></h4>
 <ol>
 <li><strong>窃听（Eavesdropping）</strong>：攻击者可以在设定通信距离内使用相关设备偷听信息。窃听是一个隐藏的行为，它不会产生任何信号</li>
 <li><strong>中间人攻击（MITM）</strong>：“敌意读写器”插在真实的标签和读写器之间去做<strong>会话劫持</strong>，即“拦截数据 ➔ 修改数据 ➔ 重新发送数据”</li>
 <li><strong>欺骗、重放与克隆</strong><ul>
-<li>欺骗(spoofing)：基于已掌握的标签数据通过阅读器 </li>
+<li>欺骗(spoofing)：基于已掌握的标签数据，冒充合法标签通过阅读器的验证</li>
 <li>重放(replaying)：将标签的回复记录并回放</li>
 <li>克隆(cloning)：形成原来标签的一个副本</li>
 </ul>
@@ -2736,7 +2736,7 @@
 </li>
 </ol>
 <h3 id="rfid安全的物理机制"><a name="rfid安全的物理机制" class="anchor-navigation-ex-anchor" href="#rfid安全的物理机制"><i class="fa fa-link" aria-hidden="true"></i></a>RFID安全的物理机制</h3>
-<p>实现RFID安全性机制所采用的方法主要有三大类：物理机制、密码机制，以及 二者相结合的方法</p>
+<p>实现RFID安全性机制所采用的方法主要有三大类：物理机制、密码机制，以及二者相结合的方法</p>
 <p>其中物理机制通常用于一些<strong>低成本的标签</strong>中，因为这些标签难以采用复杂的密码机制来实现与标签读写器之间的安全通信</p>
 <ol>
 <li><strong>静电屏蔽（法拉第笼）</strong>：把标签装进金属网罩里，直接物理屏蔽无线电波，安全但是不方便</li>
@@ -2752,7 +2752,7 @@
 <ol>
 <li><strong>Kill 命令机制（“自杀”机制）</strong>：超市结账时，读写器发一条指令，直接从物理上永久烧毁标签，简单但是不可逆</li>
 <li><strong>休眠（Sleeping）机制（“装死”机制）</strong>：不摧毁标签，而是让它“睡着”，以后用特定的唤醒口令叫醒它</li>
-<li><strong>隐私比特/阻塞机制（“公私分明”开关）</strong>：标签里设置一个状态位。判断是否标签接受无限制的公共扫描</li>
+<li><strong>隐私比特/阻塞机制（“公私分明”开关）</strong>：标签里设置一个状态位。判断标签是否接受无限制的公共扫描</li>
 </ol>
 <h3 id="rfid安全密码协议（重点-）"><a name="rfid安全密码协议（重点-）" class="anchor-navigation-ex-anchor" href="#rfid安全密码协议（重点-）"><i class="fa fa-link" aria-hidden="true"></i></a>RFID安全密码协议（重点 &amp;&amp;&amp;）</h3>
 <p>标签分为了三类：<strong>基本标签、对称密码标签、公钥密码标签</strong></p>
@@ -2767,14 +2767,14 @@
 <p>该协议旨在防止攻击者直接读取标签的真实ID，其认证流程如下：</p>
 <p>首先开始时读写器生成一个随机钥匙 <code>key</code>，算出 <code>metaID = H(key)</code>，把 <code>metaID</code> 写进标签，标签落锁。数据库里存好 <code>(metaID, key, 真实ID)</code>，然后就是双向认证过程：</p>
 <ol>
-<li><strong>初始化：</strong> 读写器后台存储标签的 ID 及其对应的散列值 metaID = H(ID)。</li>
+<li><strong>初始化：</strong> 读写器后台存储标签的 ID 及其对应的散列值 metaID = H(key)。</li>
 <li><strong>标签响应：</strong> 当读写器查询时，标签向其发送 metaID。</li>
 <li><strong>查询与验证：</strong> 读写器通过后台查找对应的 ID。</li>
 <li><strong>解锁：</strong> 读写器将<code>key</code>发送给标签。标签对收到的 key 进行 Hash 运算，若结果等于其 metaID，则解锁并传输真实的ID。</li>
-<li><strong>认证：</strong>读写器比较接收到的ID与后端数据库的ID一致，若一致，则对标签的认证通过；否则认证失败</li>
+<li><strong>认证：</strong>读写器比较接收到的ID与后端数据库的ID是否一致，若一致，则对标签的认证通过；否则认证失败</li>
 </ol>
 <p><img src="assets/image-20260529173648080.png" alt="image-20260529173648080"></img></p>
-<p>没有ID动态刷新机制，认证通过后的标签标识 ID 仍以明文的形式在不安全信道传送，因此攻击者还是可以对标签进行有效地追踪。</p>
+<p>没有ID动态刷新机制，认证通过后的标签标识 ID 仍以明文的形式在不安全信道传送，因此攻击者还是可以对标签进行有效的追踪。</p>
 <p><strong>静态假名被追踪</strong>后<strong>极易被假冒和重传</strong></p>
 <p><strong>随机化 Hash 锁协议 —— “动态数学题”</strong></p>
 <ul>
@@ -2794,7 +2794,7 @@
 <h4 id="hash链协议（hash-chain）--动态更新与hash链条"><a name="hash链协议（hash-chain）--动态更新与hash链条" class="anchor-navigation-ex-anchor" href="#hash链协议（hash-chain）--动态更新与hash链条"><i class="fa fa-link" aria-hidden="true"></i></a><strong>Hash链协议（Hash Chain）--</strong>动态更新与Hash链条<em>**</em></h4>
 <p><strong>Hash链协议（Hash Chain）</strong> 为实现前向安全性（Forward Security），即攻击者即便获得当前密钥也无法推算历史通信，Hash 链协议利用了单向函数的动态演进：</p>
 <ul>
-<li>Hash链协议是基于<strong>共享秘密的“挑战——应答”协议</strong>。当不同读写器发起认证请求时，若两个标签中的hash函数不同， 则标签的应答就是不同的，</li>
+<li>Hash链协议是基于<strong>共享秘密的“挑战——应答”协议</strong>。当不同读写器发起认证请求时，若两个标签中的hash函数不同， 则标签的应答就是不同的。</li>
 <li>标签每次响应读写器后，其存储的随机标识符 s<em>i 会自动演进为 s</em>{i+1} = H(s_i)。</li>
 </ul>
 <p>在出厂前，标签和后台数据库先偷偷约定好一个“初始秘密值”（<em>st</em>,1）。 当读写器第 <em>j</em> 次扫描标签时</p>
@@ -2809,7 +2809,7 @@
 <li><strong>数据库疯狂解方程</strong>：数据库里存着所有标签的初始密码，它必须顺着链条 <em>Hj</em>−1(<em>st</em>,1) 一步步往下算，看看全库成千上万个标签里，到底谁能算出这个 <em>at</em>,<em>j</em>。如果算对了，就把真实 <em>ID</em> 发给读写器，相认成功！</li>
 </ol>
 <p><img src="assets/image-20260529175107871.png" alt="image-20260529175107871"></img></p>
-<p>该协议满<strong>彻底不可追踪（防位置泄露）</strong>：，因为G是单向函数，攻击者观察到的at,j和at,j+1是 不可关联的。</p>
+<p>该协议满足<strong>彻底不可追踪（防位置泄露）</strong>，因为G是单向函数，攻击者观察到的at,j和at,j+1是不可关联的。</p>
 <p>同时具有<strong>前向安全性（Forward Secrecy）</strong>：因为 <em>H</em> 算法是<strong>单向不可逆</strong>的，知道今天的秘密值也绝不可能倒推出昨天的秘密值 <em>st</em>,<em>j</em>−1</p>
 <p><strong>三大缺点</strong>：</p>
 <ul>
@@ -2824,19 +2824,19 @@
 <li><strong>读写器询问</strong>：读写器发起“Query”请求，试图唤醒标签</li>
 <li><strong>标签回应</strong>：标签生成了一个<strong>随机数</strong> <em>k</em> 发给读写器，同时用存好的读写器ID默默算出了标准答案：<em>a</em>(<em>k</em>)=<em>H</em>(<em>ReaderID</em>∣∣<em>k</em>)</li>
 <li><strong>数据库验证：</strong>读写器拿到随机数 <em>k</em> 后，传给后台数据库。数据库用自己真实的 <code>ReaderID</code> 和 <em>k</em> 组合，也算出一个 Hash 值 <em>a</em>(<em>k</em>)=<em>H</em>(<em>ReaderID</em>∣∣<em>k</em>)</li>
-<li>读写器返回：写器把算好的答案 <em>a</em>(<em>k</em>) 发给标签</li>
+<li>读写器返回：读写器把算好的答案 <em>a</em>(<em>k</em>) 发给标签</li>
 <li>标签验证：标签把自己悄悄算的 <em>a</em>(<em>k</em>) 与读写器发来的 <em>a</em>(<em>k</em>) 进行对比认证</li>
 </ul>
 <p>在这个协议里，数据库<strong>只需进行 1 次 Hash 运算</strong>（算出自己的 <em>a</em>(<em>k</em>) 即可），极大地缩短了运算时间</p>
 <p><strong>防追踪</strong>：标签每次面对问询，吐出的只有随机数 <em>k</em>，不会输出固定的 ID</p>
 <p>但是<strong>读写器依然不知道标签到底是谁</strong>，根本没有完成双向身份识别，并且<strong>极度违背 RFID 硬件限制（成本太高）</strong>，需要<strong>在标签里存储全网所有合法读写器的</strong> <strong>ReaderID</strong></p>
 <h3 id="david-数字图书馆协议-——-完美的双盲特工接头"><a name="david-数字图书馆协议-——-完美的双盲特工接头" class="anchor-navigation-ex-anchor" href="#david-数字图书馆协议-——-完美的双盲特工接头"><i class="fa fa-link" aria-hidden="true"></i></a>David 数字图书馆协议 —— “完美的双盲特工接头”</h3>
-<p>** 在认证过程中引入两个随机数（Nonce），实现读写器与标签的双向认证，主要针对隐私敏感场景设计，确保存取记录不可关联。</p>
+<p>在认证过程中引入两个随机数（Nonce），实现读写器与标签的双向认证，主要针对隐私敏感场景设计，确保存取记录不可关联。</p>
 <p>系统运行前，后台数据库和每一个标签之间，都偷偷预先约定好了一个<strong>绝密的专属密码（秘密值</strong> s）</p>
 <p>首先<strong>读写器发起询问</strong>：读写器现场生成了一个<strong>随机数</strong> <em>RR</em> 扔给标签</p>
 <p>然后就是<strong>标签</strong></p>
 <ul>
-<li>标签收到 <em>RR</em> 后，，也生成了一个自己的<strong>随机数</strong> <em>RT</em></li>
+<li>标签收到 <em>RR</em> 后，也生成了一个自己的<strong>随机数</strong> <em>RT</em></li>
 <li>根据秘密值 <em>s</em>，结合两个随机数 <em>RR</em> 和 <em>RT</em>，放进一个强大的伪随机函数 <em>fs</em> 里，算出一个极其复杂的“乱码罩子” <code>fs(0, RR, RT)</code></li>
 <li>标签用这个“乱码罩子”和自己的真实 <em>IDi</em> 进行 ⊕<strong>（异或运算）</strong>，得到密文 <em>σ</em></li>
 <li>标签把 (<em>RT</em>,<em>σ</em>) 发给读写器。</li>
@@ -2904,7 +2904,7 @@
 <p>由于传感器节点通常部署在敌对或无人值守的野外，黑客的攻击手段被分为了两类</p>
 <ul>
 <li>常规无线网络攻击（Ad hoc 网络也有）<ul>
-<li>窃听，哄骗和模仿，节点捕获（物理破解），注入与重放（Replay），拒绝服务（DoS）</li>
+<li>窃听、哄骗和模仿、节点捕获（物理破解）、注入与重放（Replay）、拒绝服务（DoS）</li>
 </ul>
 </li>
 </ul>
@@ -2918,11 +2918,11 @@
 <li><strong>可用性 (Availability)</strong>：对抗信号干扰和 DoS 攻击，保证网络始终能提供服务</li>
 <li><strong>访问控制 (Access Control)</strong>：过滤非法的访问。</li>
 </ul>
-<p>这两种攻击都是针对 WSN 特有的“自组织路由协议”漏洞发起的：</p>
+<p>下面两种攻击都是针对 WSN 特有的“自组织路由协议”漏洞发起的：</p>
 <p><strong>HELLO 扩散法（一种特殊的 DoS）</strong>：黑客用一台功率极强的大型设备，向全网发送路由协议里的“HELLO”握手包。所有微小的传感器节点都会误以为这个黑客就是“长官（新基站）”，从而导致整个网络听命于黑客、彻底瘫痪。</p>
 <p><strong>陷阱区攻击（Sinkhole）</strong>：黑客伪造自己是一条“捷径”，诱导周围的所有节点都把数据传给他，就像在网络里挖了一个黑洞，把数据全部吸走</p>
 <h3 id="无线传感器网络的安全机制和安全体系"><a name="无线传感器网络的安全机制和安全体系" class="anchor-navigation-ex-anchor" href="#无线传感器网络的安全机制和安全体系"><i class="fa fa-link" aria-hidden="true"></i></a>无线传感器网络的安全机制和安全体系</h3>
-<p>WSN 受到资源限制，且面临的威胁和传统的 Ad hoc 网络不同有<strong>两条截然不同的防守思路</strong></p>
+<p>WSN 受到资源限制，且面临的威胁和传统的 Ad hoc 网络不同，因此有<strong>两条截然不同的防守思路</strong></p>
 <ol>
 <li><strong>安全路由（SAR）</strong>：<strong>SAR（有安全意识的路由）</strong>，寻找尽可能安全的路由以保证网络的安全</li>
 <li><strong>专用安全协议（SPINS）</strong>：把重点放在“数据加密和身份认证协议”上，并且<strong>假设“基站”是绝对安全可信</strong>，都是为了保护传感器节点不出问题<ul>
@@ -2931,7 +2931,7 @@
 </ul>
 </li>
 </ol>
-<p><strong>保护传感器网络中两个节点间的通信信道的安全是不足够的。</strong>”所以引入WSN的安全体系：<strong>WSN 的“分层安全防御机制”</strong></p>
+<p><strong>保护传感器网络中两个节点间的通信信道的安全是不足够的。</strong>所以引入WSN的安全体系：<strong>WSN 的“分层安全防御机制”</strong></p>
 <ul>
 <li><strong>物理层（最底层的硬件与信号）</strong><ul>
 <li><strong>拥塞攻击（Jamming）</strong>、物理破坏，需要<strong>调频（跳频技术）</strong>、隐藏节点</li>
@@ -2951,7 +2951,7 @@
 </li>
 </ul>
 <h3 id="blundo-二元多项式方案"><a name="blundo-二元多项式方案" class="anchor-navigation-ex-anchor" href="#blundo-二元多项式方案"><i class="fa fa-link" aria-hidden="true"></i></a>Blundo 二元多项式方案</h3>
-<p>对于<strong>传统的密钥分配在WSN行不通</strong>，用<strong>“随机预分配模型”</strong>，即在撒下传感器之前，先在节点部署少量密钥组成“密钥环”，使得任意2个节点之间能以一个较大的概率共享密钥</p>
+<p>由于<strong>传统的密钥分配在WSN行不通</strong>，改用<strong>“随机预分配模型”</strong>，即在撒下传感器之前，先在节点部署少量密钥组成“密钥环”，使得任意2个节点之间能以一个较大的概率共享密钥</p>
 <p><strong>Blundo 方案</strong> 就是其中最精妙、极度节省内存的顶级设计</p>
 <p>Blundo 方案的精髓，全在一个奇妙的数学特性上：<strong>对称二元多项式</strong> <em>f</em>(<em>x</em>,<em>y</em>)=<em>f</em>(<em>y</em>,<em>x</em>)</p>
 <ul>
@@ -2969,8 +2969,8 @@
 <h3 id="spins-协议族"><a name="spins-协议族" class="anchor-navigation-ex-anchor" href="#spins-协议族"><i class="fa fa-link" aria-hidden="true"></i></a>SPINS 协议族</h3>
 <p> <strong>SPINS 安全框架</strong>，它包含两个各司其职的子协议：负责点对点单聊的 <strong>SNEP</strong>，和负责基站全网群发的 <strong><em>μTESLA</em></strong></p>
 <h4 id="snep-协议-——-极致省电的单聊保镖"><a name="snep-协议-——-极致省电的单聊保镖" class="anchor-navigation-ex-anchor" href="#snep-协议-——-极致省电的单聊保镖"><i class="fa fa-link" aria-hidden="true"></i></a>SNEP 协议 —— 极致省电的“单聊保镖”</h4>
-<p>核心：<strong>共享计数器 CTR 模式</strong>，信双方共享一个随分组自增的计数器 C，并以此作为 CTR 模式的初始向量（IV）。这样无需在数据包中传输 IV，显著降低了无线电发射能量。</p>
-<p>同时<strong>密文鉴别（MAC-then-Encrypt）：</strong> SNEP 优先验证 MAC。如果 MAC 校验失败，节点将不再进行后续的解密运算，直接丢弃报文，避免了非法报文导致的“能量剥削”攻击。</p>
+<p>核心：<strong>共享计数器 CTR 模式</strong>，通信双方共享一个随分组自增的计数器 C，并以此作为 CTR 模式的初始向量（IV）。这样无需在数据包中传输 IV，显著降低了无线电发射能量。</p>
+<p>同时<strong>密文鉴别（Encrypt-then-MAC）：</strong> SNEP 优先验证 MAC。如果 MAC 校验失败，节点将不再进行后续的解密运算，直接丢弃报文，避免了非法报文导致的“能量剥削”攻击。</p>
 <p>其中<strong>数据完整性使用MAC</strong>，MAC={C||E}Kmac，其中C是计数器值，E是密文，Kmac是数据完整密钥。</p>
 <p><strong>数据新鲜性采用Nonce机制防重放</strong>，即节点 A 给 B 发消息时，包含Nonce值NA，在B对该消息的响应中也需要包含该值</p>
 <h4 id="utesla广播认证协议"><a name="utesla广播认证协议" class="anchor-navigation-ex-anchor" href="#utesla广播认证协议"><i class="fa fa-link" aria-hidden="true"></i></a>uTESLA广播认证协议</h4>
@@ -2979,7 +2979,7 @@
 <ul>
 <li><strong>核心逻辑：</strong> 延迟释放密钥。基站先发送用密钥 K_i 加密的数据，此时节点无法解密。经过预定的时间间隔后，基站公开 K_i。</li>
 <li><strong>前提条件：</strong> 节点与基站之间必须具备<strong>松散的时间同步</strong>。同时节点具有数据缓存功能，先记录没有密钥的数据等待密钥</li>
-<li>同时利用单向密钥链<strong>容忍丢包</strong>，没有密钥了，靠着 <em>Ki</em>=<em>F</em>(K+1) 也能算回来。</li>
+<li>同时利用单向密钥链<strong>容忍丢包</strong>，没有密钥了，靠着 <em>Ki</em>=<em>F</em>(<em>Ki</em>+1) 也能算回来。</li>
 </ul>
 <hr></hr>
 <h2 id="物联网终端系统安全"><a name="物联网终端系统安全" class="anchor-navigation-ex-anchor" href="#物联网终端系统安全"><i class="fa fa-link" aria-hidden="true"></i></a>物联网终端系统安全</h2>
@@ -3009,9 +3009,9 @@
 <li><strong>木马（Trojan Horse）病毒</strong>：在正常程序中植入恶意代码，<strong>伪装成正常应用</strong>诱骗你点击，暗地里做破坏动作。</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3062,7 +3062,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"03_感知层安全","level":"1.16.3","depth":2,"next":{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"path":"docs/物联网安全/04_网络攻防实例.md","ref":"docs/物联网安全/04_网络攻防实例.md","articles":[]},"previous":{"title":"02_密码技术基础","level":"1.16.2","depth":2,"path":"docs/物联网安全/02_密码技术基础.md","ref":"docs/物联网安全/02_密码技术基础.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/03_感知层安全.md","mtime":"2026-06-25T14:57:49.235Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"03_感知层安全","level":"1.16.3","depth":2,"next":{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"path":"docs/物联网安全/04_网络攻防实例.md","ref":"docs/物联网安全/04_网络攻防实例.md","articles":[]},"previous":{"title":"02_密码技术基础","level":"1.16.2","depth":2,"path":"docs/物联网安全/02_密码技术基础.md","ref":"docs/物联网安全/02_密码技术基础.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/03_感知层安全.md","mtime":"2026-08-02T03:59:36.848Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

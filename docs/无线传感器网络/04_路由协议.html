@@ -2680,7 +2680,7 @@
 <li>源路由策略：源节点预先确定完整路径，数据分组携带全部路由信息；</li>
 <li>逐跳路由策略：每个节点维护路由表，记录目的节点的下一跳和 “代价”（通常为跳数），数据逐节点转发。</li>
 </ul>
-<p>传统网络路由的核心目标是<strong>低延迟、高网络利用率和公平性</strong>，而WSN网络要求能量高效能耗小，可拓展适应动态，鲁棒性，快速收敛</p>
+<p>传统网络路由的核心目标是<strong>低延迟、高网络利用率和公平性</strong>，而 WSN 网络要求能量高效、能耗小，可扩展以适应动态拓扑，同时具备鲁棒性和快速收敛能力</p>
 <p>WSN 的路由设计与数据传输驱动方式紧密相关，主要分为三类：</p>
 <ul>
 <li>时间驱动（周期上报）：节点<strong>定期采集并上报</strong>数据到Sink节点，适用于常态化监测（如环境温湿度监测）；</li>
@@ -2716,7 +2716,7 @@
 <h3 id="洪泛路由（flooding）"><a name="洪泛路由（flooding）" class="anchor-navigation-ex-anchor" href="#洪泛路由（flooding）"><i class="fa fa-link" aria-hidden="true"></i></a>洪泛路由（Flooding）</h3>
 <p>洪泛路由是一种<strong>无状态、广播式</strong>的路由算法，无需依赖网络拓扑信息、节点地理位置或路由表，仅通过 “全向转发” 机制实现数据从源节点到目的节点的传输</p>
 <p>基本思想可简化为 “<strong>收到即转发，除源不重复</strong>”，所以简单、健壮、自适应</p>
-<p>但是同样存在不足：冗余、浪费、拥堵；比如<strong>内爆（Implosion）问题</strong>中间节点收到大量重复副本和<strong>交叠（Overlap）现象</strong>相邻同类节点，会采集到性质相同、数值相近的数据并同时洪泛转发</p>
+<p>但是同样存在不足：冗余、浪费、拥堵；比如<strong>内爆（Implosion）问题</strong>——中间节点收到大量重复副本；以及<strong>交叠（Overlap）现象</strong>——相邻同类节点会采集到性质相同、数值相近的数据并同时洪泛转发</p>
 <p>其他改进策略：</p>
 <ol>
 <li>谣言路由（Gossiping）：随机转发替代全向转发，但是延迟很大</li>
@@ -2768,7 +2768,7 @@
 <p><img src="assets/image-20260102212438597.png" alt="image-20260102212438597" style="zoom: 33%;"></img></p>
 <p>从源节点到汇聚节点一共有四条路径</p>
 <ol>
-<li>源→B→A→汇聚（sum_PA=4，need=3)，最小能耗路由，最大PA路由（因为路径2相对于路径1冗余）</li>
+<li>源→B→A→汇聚（sum_PA=4，need=3），最小能耗路由，最大PA路由（因为路径2相对于路径1冗余）</li>
 <li>源→C→B→A→汇聚(sum_PA=6,need=6)，</li>
 <li>源→D→汇聚(sum_PA=3,need=4)，最少跳数路由，最大最小PA路由</li>
 <li>源→F→E→汇聚(sum_PA=5,need=6)</li>
@@ -2791,7 +2791,7 @@
 <hr></hr>
 <h3 id="能量多径路由（energy-aware-multipath-routing）"><a name="能量多径路由（energy-aware-multipath-routing）" class="anchor-navigation-ex-anchor" href="#能量多径路由（energy-aware-multipath-routing）"><i class="fa fa-link" aria-hidden="true"></i></a>能量多径路由（Energy-aware Multipath Routing）</h3>
 <p><strong>通过建立多条冗余路径、基于能量代价的概率选路</strong>，解决传统单路径路由 “节点过早失效、网络生存期短” 的痛点</p>
-<p>能量多径路由的核心诉求的是：<strong>通过多条路径分担数据传输压力，均衡全网能量消耗，延长网络生存期，同时提升传输可靠性</strong>。</p>
+<p>能量多径路由的核心诉求是：<strong>通过多条路径分担数据传输压力，均衡全网能量消耗，延长网络生存期，同时提升传输可靠性</strong>。</p>
 <ul>
 <li>不再依赖单条 “最优路径”，而是在源节点和目的节点（Sink）之间建立<strong>多条可用路径</strong>；</li>
 <li>每条路径的 “优劣” 用 “能量代价” 衡量（综合路径能耗和节点剩余能量）；</li>
@@ -2891,7 +2891,7 @@
 <li><code>&lt;x-coordinate, 20, LE&gt;</code>（x 坐标≤20）</li>
 </ul>
 </li>
-<li>IS表示“专门的属性”，由数据源产生,也称实际操作符</li>
+<li>IS表示“专门的属性”，由数据源产生，也称实际操作符</li>
 </ul>
 <p>梯度（Gradient）：兴趣扩散过程中建立的 “路径权重”，反映路径与 Sink 数据需求的匹配程度（梯度越大，路径越适合传输数据）。</p>
 <ul>
@@ -3260,9 +3260,9 @@
 </ol>
 <p><strong>按需可靠</strong>：仅根据实际需求计算路径数，避免 “过度冗余” 导致的能量浪费；</p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3313,7 +3313,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"04_路由协议","level":"1.10.4","depth":2,"next":{"title":"05_拓扑控制","level":"1.10.5","depth":2,"path":"docs/无线传感器网络/05_拓扑控制.md","ref":"docs/无线传感器网络/05_拓扑控制.md","articles":[]},"previous":{"title":"03_MAC协议","level":"1.10.3","depth":2,"path":"docs/无线传感器网络/03_MAC协议.md","ref":"docs/无线传感器网络/03_MAC协议.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/04_路由协议.md","mtime":"2026-06-25T14:57:49.148Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"04_路由协议","level":"1.10.4","depth":2,"next":{"title":"05_拓扑控制","level":"1.10.5","depth":2,"path":"docs/无线传感器网络/05_拓扑控制.md","ref":"docs/无线传感器网络/05_拓扑控制.md","articles":[]},"previous":{"title":"03_MAC协议","level":"1.10.3","depth":2,"path":"docs/无线传感器网络/03_MAC协议.md","ref":"docs/无线传感器网络/03_MAC协议.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/04_路由协议.md","mtime":"2026-08-02T03:59:36.732Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

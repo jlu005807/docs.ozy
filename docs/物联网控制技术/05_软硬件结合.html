@@ -2758,7 +2758,7 @@
 <li>按下按键：Vp=0V  =&gt;  逻辑“0”</li>
 <li>释放按键：Vp=5V  =&gt;  逻辑“1” </li>
 </ul>
-<p>由此，就将按动“按键开关”的 机械动作转换为<strong>数字信号</strong></p>
+<p>由此，就将按动“按键开关”的机械动作转换为<strong>数字信号</strong></p>
 </blockquote>
 <h4 id="电路图"><a name="电路图" class="anchor-navigation-ex-anchor" href="#电路图"><i class="fa fa-link" aria-hidden="true"></i></a>电路图</h4>
 <p><img src="assets/image-20250425180820401.png" alt="image-20250425180820401"></img></p>
@@ -2783,7 +2783,7 @@ RET
 </ul>
 <h4 id="多个按键"><a name="多个按键" class="anchor-navigation-ex-anchor" href="#多个按键"><i class="fa fa-link" aria-hidden="true"></i></a>多个按键</h4>
 <ul>
-<li><p>当存在多个按键时，给键盘上的每一个按键分配一个数字，代 表这个按键，这个数字就称为键值</p>
+<li><p>当存在多个按键时，给键盘上的每一个按键分配一个数字，代表这个按键，这个数字就称为键值</p>
 </li>
 <li><p>矩阵键盘</p>
 </li>
@@ -2843,7 +2843,7 @@ sbit key_l3 = P1^<span class="hljs-number">6</span>;
 }
 </code></pre>
 <ul>
-<li>加上去抖和拍发</li>
+<li>加上去抖和连发</li>
 </ul>
 <pre><code class="lang-c"><span class="hljs-comment">//**********************************************</span>
 <span class="hljs-comment">// 键盘驱动程序</span>
@@ -2896,7 +2896,7 @@ sbit key_l3 = P1^<span class="hljs-number">6</span>;
 <ul>
 <li>数码管是数字形式的显示屏，通过对其不同的管脚输入相对的电流，会使其发亮</li>
 <li>七段式和八段式LED数码管 ，八段比七段多了一个小数点</li>
-<li><p>数码管又分为共阴极和共阳极两种类</p>
+<li><p>数码管又分为共阴极和共阳极两种类型</p>
 <ul>
 <li>共阴极就是将八个LED的阴极连在一起，让其接地，这样给任何一个LED<strong>高电平</strong>，它便能点亮</li>
 <li>共阳极就是将八个 LED的阳极连在一起，<strong>低电平亮</strong></li>
@@ -2922,8 +2922,8 @@ sbit key_l3 = P1^<span class="hljs-number">6</span>;
 <ul>
 <li>所有LED的段选线共同连接在一起<strong>共用一个 8位I/O口</strong>，而每个LED的位选分别由一根相应的I/O口线控制</li>
 <li><strong>动态扫描</strong>显示方式，每一个时刻只选通其中一个LED</li>
-<li>轮流向各位数码管送出字形码和相应的位选，使人的感觉各位数码管同时都在显示</li>
-<li>各个位的<strong>延时时间长短</strong>是非常重要</li>
+<li>轮流向各位数码管送出字形码和相应的位选，使人感觉各位数码管同时都在显示</li>
+<li>各个位的<strong>延时时间长短</strong>是非常重要的</li>
 </ul>
 <blockquote>
 <p>[!note]</p>
@@ -3001,7 +3001,7 @@ sbit key_l3 = P1^<span class="hljs-number">6</span>;
 <h3 id="接口"><a name="接口" class="anchor-navigation-ex-anchor" href="#接口"><i class="fa fa-link" aria-hidden="true"></i></a>接口</h3>
 <ul>
 <li>接口是计算机与外部设备（部件与部件之间）交换信息的桥梁，它包括<strong>输入接口和输出接口</strong></li>
-<li>则接口技术则是计算机与外部设备之间<strong>如何交换信息</strong>的技术。</li>
+<li>而接口技术则是计算机与外部设备之间<strong>如何交换信息</strong>的技术。</li>
 </ul>
 <h3 id="过程通道"><a name="过程通道" class="anchor-navigation-ex-anchor" href="#过程通道"><i class="fa fa-link" aria-hidden="true"></i></a>过程通道</h3>
 <p>过程通道是在计算机和生产过程之间设置的<strong>信息传送和转换的连接通道</strong>，包括模拟量输入通道、模拟量输出通道、数字量(开关量)输入通道、数字量(开关量)输出通道。</p>
@@ -3009,7 +3009,7 @@ sbit key_l3 = P1^<span class="hljs-number">6</span>;
 <ul>
 <li>模拟量输入通道：生产过程的参数(如温度、压力、流量、速度、位 移、电流、电压等)一般是<strong>随时间连续变化的模拟量</strong>，通过检测元件或变送器将其转换为对应的<strong>模拟电压或电流，并转化为数字信号</strong>的过程</li>
 <li>模拟量输出通道： 把微机输出的<strong>数字控制信号转换为模拟信号</strong>（电压 或电流）并传输给被控对象的过程</li>
-<li>数字量(开关量)输入通道： 拾起或检测反映生产过程或设备工况的<strong>开关信号</strong> （如继电器接点、行程开关、按纽等）、<strong>脉冲信号</strong> （如速度、位移、流量脉冲等）并传输给微机的过程</li>
+<li>数字量(开关量)输入通道： 拾起或检测反映生产过程或设备工况的<strong>开关信号</strong> （如继电器接点、行程开关、按钮等）、<strong>脉冲信号</strong> （如速度、位移、流量脉冲等）并传输给微机的过程</li>
 <li>数字量(开关量)输出通道：  将数字信号从微机传输给那些接受<strong>数字信号</strong>的执行机构和显示、指示装置的过程</li>
 </ul>
 <h4 id="过程输入输出通道与cpu交换的信息类型"><a name="过程输入输出通道与cpu交换的信息类型" class="anchor-navigation-ex-anchor" href="#过程输入输出通道与cpu交换的信息类型"><i class="fa fa-link" aria-hidden="true"></i></a>过程输入输出通道与CPU交换的信息类型</h4>
@@ -3186,9 +3186,9 @@ OUT DX, AL
 </ul>
 <h2 id="典型的应用实例"><a name="典型的应用实例" class="anchor-navigation-ex-anchor" href="#典型的应用实例"><i class="fa fa-link" aria-hidden="true"></i></a>典型的应用实例</h2>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3239,7 +3239,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"05_软硬件结合","level":"1.11.5","depth":2,"next":{"title":"06_物联网控制算法","level":"1.11.6","depth":2,"path":"docs/物联网控制技术/06_物联网控制算法.md","ref":"docs/物联网控制技术/06_物联网控制算法.md","articles":[]},"previous":{"title":"04_C51语言","level":"1.11.4","depth":2,"path":"docs/物联网控制技术/04_C51语言.md","ref":"docs/物联网控制技术/04_C51语言.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/05_软硬件结合.md","mtime":"2026-06-25T14:57:49.245Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"05_软硬件结合","level":"1.11.5","depth":2,"next":{"title":"06_物联网控制算法","level":"1.11.6","depth":2,"path":"docs/物联网控制技术/06_物联网控制算法.md","ref":"docs/物联网控制技术/06_物联网控制算法.md","articles":[]},"previous":{"title":"04_C51语言","level":"1.11.4","depth":2,"path":"docs/物联网控制技术/04_C51语言.md","ref":"docs/物联网控制技术/04_C51语言.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/05_软硬件结合.md","mtime":"2026-08-02T03:59:36.861Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

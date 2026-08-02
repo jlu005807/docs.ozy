@@ -2739,7 +2739,7 @@
 </ul>
 </li>
 <li>构建过程：将不同位置、相对独立功能的计算机，通过通信技术连接成网络系统</li>
-<li>核心目标：遵循协议和通信架构的基础上，节点之间实现<strong>数据交互和信息共享</strong></li>
+<li>核心目标：在遵循协议和通信架构的基础上，节点之间实现<strong>数据交互和信息共享</strong></li>
 </ul>
 <blockquote>
 <p>[!note]</p>
@@ -2796,7 +2796,7 @@
 <p>互联网（Internet）是 “全球范围内计算机网络的集合”，其基础架构的发展核心是<strong>解决 “不同网络如何互联互通”</strong></p>
 <ul>
 <li>第一阶段（1969-1983 年）：单个网络到 ARPANET（互联网的 “雏形”）<ul>
-<li><strong>分组技术</strong>：网络中各节点都可以作分组交换操作，网络中某几个节点因故障而失去功效时，网络还能为分布在边缘的计算机终端提供正常的通信</li>
+<li><strong>分组技术</strong>：网络中各节点都可以作分组交换操作，网络中某几个节点因故障而失效时，网络还能为分布在边缘的计算机终端提供正常的通信</li>
 </ul>
 </li>
 <li>第二阶段（1983-1990 年）：扁平化到三级结构（互联网 “规模化”）<ul>
@@ -2820,7 +2820,7 @@
 </ul>
 <h3 id="计算机网络应用的发展"><a name="计算机网络应用的发展" class="anchor-navigation-ex-anchor" href="#计算机网络应用的发展"><i class="fa fa-link" aria-hidden="true"></i></a>计算机网络应用的发展</h3>
 <ol>
-<li>雏形（20 世纪 50-60 年代）：SAGES 系统</li>
+<li>雏形（20 世纪 50-60 年代）：SAGE 系统</li>
 <li>初期（20 世纪 70-80 年代）：ARPANET 的简单应用</li>
 <li>协议标准化（20 世纪 80 年代末 - 1990 年）：TCP/IP 协议的普及</li>
 <li>广泛应用（20 世纪 90 年代 - 21 世纪初）：从 “专业” 到 “大众”<ul>
@@ -2879,13 +2879,13 @@
 </ul>
 <p>链路（Link）：连接结点的 “物理线路”</p>
 <ul>
-<li><p><strong>定义</strong>：连接两个结点的物理通信线路，是数据传输的 “通道”。或者说通信介质</p>
+<li><p><strong>定义</strong>：连接两个结点的物理通信线路，是数据传输的 “通道”，或者说就是通信介质</p>
 <p><strong>类型</strong>：</p>
 <ul>
 <li>有线链路：网线（双绞线）、光纤、同轴电缆；</li>
 <li>无线链路：无线电波（WiFi、5G）。</li>
 </ul>
-<p><strong>特点</strong>：每条链路有固定的带宽（如光纤链路带宽为 10Gbps，代表每秒能传输 10GB 数据），带宽决定了数据传输速度。</p>
+<p><strong>特点</strong>：每条链路有固定的带宽（如光纤链路带宽为 10Gbps，代表每秒能传输 10Gbit 数据），带宽决定了数据传输速度。</p>
 </li>
 </ul>
 <p>主机（Host）：网络的 “终端与服务设备”</p>
@@ -3007,7 +3007,7 @@
 </table>
 </blockquote>
 <h4 id="星状拓扑"><a name="星状拓扑" class="anchor-navigation-ex-anchor" href="#星状拓扑"><i class="fa fa-link" aria-hidden="true"></i></a>星状拓扑</h4>
-<p>星状拓扑是目前<strong>应用最广泛的网络拓扑结构</strong>，星状拓扑的核心是 <strong>“中心节点 + 终端设备” 的辐射式连接 </strong>：</p>
+<p>星状拓扑是目前<strong>应用最广泛的网络拓扑结构</strong>，星状拓扑的核心是 <strong>“中心节点 + 终端设备” 的辐射式连接</strong>：</p>
 <ul>
 <li>所有终端设备（电脑、手机、打印机）都通过独立的链路（网线、WiFi）连接到<strong>一个中心节点</strong>（通常是交换机或路由器）；</li>
 <li>任意两个终端设备之间的通信，都必须经过中心节点转发 —— 比如你用电脑给同办公室的同事传文件，数据会先从你的电脑传到中心交换机，再由交换机转发到同事的电脑。</li>
@@ -3053,7 +3053,7 @@
 <h4 id="网状拓扑"><a name="网状拓扑" class="anchor-navigation-ex-anchor" href="#网状拓扑"><i class="fa fa-link" aria-hidden="true"></i></a>网状拓扑</h4>
 <p>网状拓扑是所有基础拓扑中<strong>可靠性最高</strong>的类型，核心特征是 “设备间<strong>两两专线互联</strong>”</p>
 <ul>
-<li>网状拓扑的核心是 <strong>“全互联” 或 “部分互联” 的冗余设计 </strong>：<ul>
+<li>网状拓扑的核心是 <strong>“全互联” 或 “部分互联” 的冗余设计</strong>：<ul>
 <li><strong>全网状拓扑</strong>（理想形态）：网络中<strong>每一台设备都通过独立的专线链路，与其他所有设备直接连接</strong>—— 例如 3 台设备需 3 条链路，4 台设备需 6 条链路，n 台设备需 n (n-1)/2 条链路，形成 “多对多” 的连接关系，类似 “社交网络中每个人都和其他人直接好友”；</li>
 <li><strong>部分网状拓扑</strong>（实际主流）：仅核心设备（如骨干路由器）之间采用全互联，普通设备（如接入层交换机）仅与 1-2 台核心设备连接 —— 既保留冗余可靠性，又降低成本，是现实中网状拓扑的主要形式。</li>
 </ul>
@@ -3066,7 +3066,7 @@
 </li>
 </ul>
 <p>优点：健壮性极强：抗故障能力拉满；负载分担：避免网络拥塞</p>
-<p>缺点：成本极高：链路与接口数量呈指数级增长；配置与维护复杂：对运维要求极高</p>
+<p>缺点：成本极高：链路与接口数量随设备数增加而快速增长；配置与维护复杂：对运维要求极高</p>
 <p><img src="assets/image-20251129181820438.png" alt="image-20251129181820438" style="zoom:50%;"></img></p>
 <hr></hr>
 <h4 id="树状拓扑"><a name="树状拓扑" class="anchor-navigation-ex-anchor" href="#树状拓扑"><i class="fa fa-link" aria-hidden="true"></i></a>树状拓扑</h4>
@@ -3116,7 +3116,7 @@
 <p>个域网的核心是服务个人设备协同，场景高度贴近日常办公与生活</p>
 <ul>
 <li>围绕某个人而搭建的计算机网络</li>
-<li>覆盖范围一般小于10米,可以视为一种特殊类型的局域网,支持的是 一个人而不是一个小组｡</li>
+<li>覆盖范围一般小于 10 米，可以视为一种特殊类型的局域网，支持的是一个人而不是一个小组。</li>
 </ul>
 <p>个域网（PAN）分为有线和无线两类</p>
 <ul>
@@ -3146,7 +3146,7 @@
 <h5 id="广域网（wan）"><a name="广域网（wan）" class="anchor-navigation-ex-anchor" href="#广域网（wan）"><i class="fa fa-link" aria-hidden="true"></i></a>广域网（WAN）</h5>
 <p>广域网（Wide Area Network，简称 <strong>WAN</strong>）是计算机网络按覆盖范围划分的核心类别之一，也是连接地理上广泛分布节点的关键网络形态，其核心价值在于突破局域网（LAN）、城域网（MAN）的地理限制，实现长距离、跨区域的资源共享与数据传输。</p>
 <ul>
-<li>盖尺度为<strong>跨地区、跨国家甚至全球</strong></li>
+<li>覆盖尺度为<strong>跨地区、跨国家甚至全球</strong></li>
 <li>支持多类型信息传输，包括<strong>数据（如文件、数据库交互）、声音（如 VoIP 语音通话）、图像（如高清图片）、视频（如远程会议、流媒体）</strong></li>
 <li>不依赖单一私有链路，而是<strong>组合使用公共通信设备、租赁链路或私有链路</strong></li>
 <li>通常由<strong>多个组织协同管理</strong></li>
@@ -3199,7 +3199,7 @@
 <li><strong>计算机网络体系结构 = 各层功能定义 + 对应层协议的集合</strong><ul>
 <li><strong>“层”</strong>：按 “数据传输的逻辑流程” 划分的功能模块（如 “负责数据加密”“负责路由选择”“负责应用数据封装” 等）；</li>
 <li><strong>“协议”</strong>：同一层的不同设备（如 PC1 和 PC2 的 “应用层”）之间，为实现通信而约定的 “规则、标准或约定”；</li>
-<li><strong>抽象性</strong>：体系结构仅 “精确定义各层应完成的功能”（比如 “传输层要保证数据可靠传输”），不涉及具体的硬件 / 软件实现即实现细节；而 “协议的实现” 是具体的（如用编程语言编写的 TCP 协议软件、路由器中的路由协议硬件模块），且必须遵循体系结构的规则。</li>
+<li><strong>抽象性</strong>：体系结构仅 “精确定义各层应完成的功能”（比如 “传输层要保证数据可靠传输”），不涉及具体的硬件 / 软件等实现细节；而 “协议的实现” 是具体的（如用编程语言编写的 TCP 协议软件、路由器中的路由协议硬件模块），且必须遵循体系结构的规则。</li>
 </ul>
 </li>
 </ul>
@@ -3236,7 +3236,7 @@
 <p>体系结构是计算机网络及其部件的各层所应完成的功能的精确定义</p>
 <ul>
 <li>体系结构是抽象的</li>
-<li>协议的实现是具体的，是真正在运行的计算机硬件和软件，即实现是遵循体系结构的前提下用硬件或软件完成预定的功能</li>
+<li>协议的实现是具体的，是真正在运行的计算机硬件和软件，即实现是在遵循体系结构的前提下用硬件或软件完成预定的功能</li>
 </ul>
 <hr></hr>
 <h3 id="分层"><a name="分层" class="anchor-navigation-ex-anchor" href="#分层"><i class="fa fa-link" aria-hidden="true"></i></a>分层</h3>
@@ -3265,8 +3265,8 @@
 </ul>
 </li>
 <li>层间 “实通信” vs 对等实体 “虚通信”（物理层除外）<ul>
-<li>实通信” 指<strong>同一主机内，相邻两层之间通过 “接口” 进行的真实数据 / 控制信息传递</strong>。</li>
-<li>虚通信” 指<strong>不同主机的对等实体之间，通过 “协议” 进行的 “逻辑通信”</strong></li>
+<li>“实通信” 指<strong>同一主机内，相邻两层之间通过 “接口” 进行的真实数据 / 控制信息传递</strong>。</li>
+<li>“虚通信” 指<strong>不同主机的对等实体之间，通过 “协议” 进行的 “逻辑通信”</strong></li>
 </ul>
 </li>
 </ul>
@@ -3315,7 +3315,7 @@
 </tr>
 <tr>
 <td>会话层</td>
-<td>核心：主机间通信详细：建立、管理、终止用户进程间的通信会话，确认双方身份、协商会话细节（如超时重连、同步检查点）。</td>
+<td>核心：主机间通信<br></br>详细：建立、管理、终止用户进程间的通信会话，确认双方身份、协商会话细节（如超时重连、同步检查点）。</td>
 <td>会话数据单元</td>
 <td>RPC（远程过程调用）、NetBIOS</td>
 <td>发件人确认收件人地址 / 收件时间 —— 协商 “通信连接规则”</td>
@@ -3329,7 +3329,7 @@
 </tr>
 <tr>
 <td>网络层</td>
-<td>核心：地址和最佳路径详细：负责跨网络路由选择（规划最优传输路径）、拥塞控制、网际互连，通过 IP 地址识别不同网络。</td>
+<td>核心：地址和最佳路径<br></br>详细：负责跨网络路由选择（规划最优传输路径）、拥塞控制、网际互连，通过 IP 地址识别不同网络。</td>
 <td>分组（Packet）</td>
 <td>IP 协议、路由协议（RIP、OSPF）、ICMP</td>
 <td>快递全国调度中心（规划北京→上海路线、避开拥堵）—— 负责 “跨区域找路”</td>
@@ -3401,7 +3401,7 @@
 <p>作为 “存储转发设备”，主要在<strong>局域网内部</strong>工作：先接收数据链路层的 <strong>“帧”</strong>（数据单元），读取帧中的<strong>MAC 地址</strong>（设备的物理地址），再根据 MAC 地址表判断 “该帧要发给哪个设备”，只向目标设备所在的网段转发（不广播到所有网段），减少局域网内的无效数据干扰。</p>
 <ul>
 <li>同时作用在OSI的物理层和数据链路层</li>
-<li>在数据链路层进行数据帧的存贮和转发</li>
+<li>在数据链路层进行数据帧的存储和转发</li>
 <li>识别物理地址；具备寻址功能</li>
 </ul>
 <h3 id="路由器（router）"><a name="路由器（router）" class="anchor-navigation-ex-anchor" href="#路由器（router）"><i class="fa fa-link" aria-hidden="true"></i></a>路由器（Router）</h3>
@@ -3640,7 +3640,7 @@
 </tr>
 <tr>
 <td><strong>网络层</strong></td>
-<td>定义数据包格式和协议（(IP 地址（IPv4/IPv6）)，实现 “跨网络的分组转发”：将数据拆分为 IP 分组，通过路由选择传递到目标网络。</td>
+<td>定义数据包格式和协议（IP 地址（IPv4/IPv6）），实现 “跨网络的分组转发”：将数据拆分为 IP 分组，通过路由选择传递到目标网络。</td>
 <td>- IP：定义分组格式与地址，是跨网通信的核心；<br></br>- ARP/RARP：实现 IP 地址与 MAC 地址的转换<br></br>- ICMP：网络故障诊断（如<code>ping</code>）；- IGMP：组播通信管理。</td>
 </tr>
 <tr>
@@ -3684,21 +3684,21 @@
 </li>
 <li><p>优点</p>
 <ul>
-<li>通信前端和端建立一条专用的物理通路，在通信时间内，两个用户始终占用端到端的线路资源。数据直连，传输速率高。</li>
+<li>通信前，端和端之间先建立一条专用的物理通路，在通信时间内，两个用户始终占用端到端的线路资源。数据直连，传输速率高。</li>
 </ul>
 </li>
 <li>缺点：<ul>
 <li>建立 / 释放连接，需要额外的时间开销。</li>
 <li>线路被通信双方独占，利用率低</li>
 <li>线路分配的灵活性差</li>
-<li>交换节点不支持 “差错控制”（无法发现传输过程中的发生的数据错误）</li>
+<li>交换节点不支持 “差错控制”（无法发现传输过程中发生的数据错误）</li>
 </ul>
 </li>
 </ul>
 <p>适用于：
 低频次、大量地传输数据</p>
 <h3 id="报文交换"><a name="报文交换" class="anchor-navigation-ex-anchor" href="#报文交换"><i class="fa fa-link" aria-hidden="true"></i></a>报文交换</h3>
-<p>报文交换（Message Switching）：由控制信息和用户数据组成，由存储转发的方式传输数据。</p>
+<p>报文交换（Message Switching）：报文由控制信息和用户数据组成，以存储转发的方式传输数据。</p>
 <ul>
 <li><strong>存储转发</strong> 的思想：把传送的数据单元先存储进中间节点，再根据目的地址转发至下一节点。</li>
 <li>优点：<ul>
@@ -3860,12 +3860,12 @@
 <ul>
 <li>吞吐量（Throughput）：指单位时间内通过某个网络（或信道、接口）的实际数据量（实际的综合数据率）。</li>
 <li>吞吐量受带宽限制、受复杂的网络负载情况影响。</li>
-<li><strong>实际吞吐量</strong>：min{R1,R2,...,RN} ，R 是链路传输速率。即<strong>瓶颈链路</strong>传输速率。当没有其他千扰流最时，其吞吐量能够近似为沿着源和目的地之间路径的最小传输速率</li>
+<li><strong>实际吞吐量</strong>：min{R1,R2,...,RN} ，R 是链路传输速率。即<strong>瓶颈链路</strong>传输速率。当没有其他干扰流量时，其吞吐量能够近似为沿着源和目的地之间路径的最小传输速率</li>
 </ul>
 <h3 id="时延"><a name="时延" class="anchor-navigation-ex-anchor" href="#时延"><i class="fa fa-link" aria-hidden="true"></i></a>时延</h3>
 <ul>
-<li>时延（Delay）：指数据（一个报文或分组，甚至比特）从网络（或链路）的一端传送到另一端所需的时间，也成为延迟或迟延。</li>
-<li>总时延 = 发送时延 + 传播时延 + 处理时延 + 排队时延，即<code>dnodal = dproc + dqueue + dtrans + dprop</code></li>
+<li>时延（Delay）：指数据（一个报文或分组，甚至比特）从网络（或链路）的一端传送到另一端所需的时间，也称为延迟或迟延。</li>
+<li>总时延 = 处理时延 + 排队时延 + 传输时延 + 传播时延，即<code>dnodal = dproc + dqueue + dtrans + dprop</code></li>
 <li><strong>处理时延</strong> dproc：检查分组首部和决定将该分组导向何处、检查比特级别差错等所需要的时间。</li>
 <li><strong>排队时延</strong> dqueue：如果到达的分组需要传输到某条链路，但发现该链路正忙于传输其他分组，该到达的分组必须在输出缓存中等待。时间无法确定。</li>
 <li><strong>传输时延</strong> dtrans：<code>L/R</code> ，L 比特表示分组长度，R bps表示路由器之间的链路传输速率。这是将所有分组的比特推向链路所需要的时间。</li>
@@ -3880,13 +3880,13 @@
 </li>
 <li><p>信道利用率：某个信道有百分之多少的时间是有数据通过的。
  信道利用率 = {有数据通过的时间}/{有数据通过的时间+没有数据通过的时间}</p>
-<p>利用率低回浪费带宽资源；利用率太高可能导致网络拥塞</p>
+<p>利用率低会浪费带宽资源；利用率太高可能导致网络拥塞</p>
 </li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:35
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3937,7 +3937,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"01_概述","level":"1.7.1","depth":2,"next":{"title":"02_数据通信基础","level":"1.7.2","depth":2,"path":"docs/Computer_Networking/02_数据通信基础.md","ref":"docs/Computer_Networking/02_数据通信基础.md","articles":[]},"previous":{"title":"Computer_Networking","level":"1.7","depth":1,"path":"docs/Computer_Networking/README.md","ref":"docs/Computer_Networking/README.md","articles":[{"title":"01_概述","level":"1.7.1","depth":2,"path":"docs/Computer_Networking/01_概述.md","ref":"docs/Computer_Networking/01_概述.md","articles":[]},{"title":"02_数据通信基础","level":"1.7.2","depth":2,"path":"docs/Computer_Networking/02_数据通信基础.md","ref":"docs/Computer_Networking/02_数据通信基础.md","articles":[]},{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},{"title":"04_数据链路层","level":"1.7.4","depth":2,"path":"docs/Computer_Networking/04_数据链路层.md","ref":"docs/Computer_Networking/04_数据链路层.md","articles":[]},{"title":"05_网络层","level":"1.7.5","depth":2,"path":"docs/Computer_Networking/05_网络层.md","ref":"docs/Computer_Networking/05_网络层.md","articles":[]},{"title":"06_传输层","level":"1.7.6","depth":2,"path":"docs/Computer_Networking/06_传输层.md","ref":"docs/Computer_Networking/06_传输层.md","articles":[]},{"title":"07_应用层","level":"1.7.7","depth":2,"path":"docs/Computer_Networking/07_应用层.md","ref":"docs/Computer_Networking/07_应用层.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/01_概述.md","mtime":"2026-06-25T14:57:48.427Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"01_概述","level":"1.7.1","depth":2,"next":{"title":"02_数据通信基础","level":"1.7.2","depth":2,"path":"docs/Computer_Networking/02_数据通信基础.md","ref":"docs/Computer_Networking/02_数据通信基础.md","articles":[]},"previous":{"title":"Computer_Networking","level":"1.7","depth":1,"path":"docs/Computer_Networking/README.md","ref":"docs/Computer_Networking/README.md","articles":[{"title":"01_概述","level":"1.7.1","depth":2,"path":"docs/Computer_Networking/01_概述.md","ref":"docs/Computer_Networking/01_概述.md","articles":[]},{"title":"02_数据通信基础","level":"1.7.2","depth":2,"path":"docs/Computer_Networking/02_数据通信基础.md","ref":"docs/Computer_Networking/02_数据通信基础.md","articles":[]},{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},{"title":"04_数据链路层","level":"1.7.4","depth":2,"path":"docs/Computer_Networking/04_数据链路层.md","ref":"docs/Computer_Networking/04_数据链路层.md","articles":[]},{"title":"05_网络层","level":"1.7.5","depth":2,"path":"docs/Computer_Networking/05_网络层.md","ref":"docs/Computer_Networking/05_网络层.md","articles":[]},{"title":"06_传输层","level":"1.7.6","depth":2,"path":"docs/Computer_Networking/06_传输层.md","ref":"docs/Computer_Networking/06_传输层.md","articles":[]},{"title":"07_应用层","level":"1.7.7","depth":2,"path":"docs/Computer_Networking/07_应用层.md","ref":"docs/Computer_Networking/07_应用层.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/01_概述.md","mtime":"2026-08-02T03:59:35.774Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

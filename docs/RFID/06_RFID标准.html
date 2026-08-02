@@ -2687,7 +2687,7 @@
 <p><img src="assets/image-20250413113153886-1744515114801-4.png" alt="image-20250413113153886"></img></p>
 <ul>
 <li><p>RFID技术标准基本结构</p>
-<p>RFID技术标准主要定义了<strong>不同频段的空中接口</strong>及相关<strong>编码标准和通信协议（通信接口）</strong>是争夺比较激烈的部分，两者也构成了RFID标准的核心。</p>
+<p>RFID技术标准主要定义了<strong>不同频段的空中接口</strong>及相关<strong>编码标准和通信协议（通信接口）</strong>，这是争夺比较激烈的部分，两者也构成了RFID标准的核心。</p>
 </li>
 <li><p>数据内容标准</p>
 <p><img src="assets/image-20250413113414161.png" alt="image-20250413113414161"></img></p>
@@ -2703,7 +2703,7 @@
 </blockquote>
 <h3 id="isoiec标准体系"><a name="isoiec标准体系" class="anchor-navigation-ex-anchor" href="#isoiec标准体系"><i class="fa fa-link" aria-hidden="true"></i></a>ISO/IEC标准体系</h3>
 <ul>
-<li>非接触IC卡：由于距离不同分为密耦合（紧靠没有应用），近耦合（&lt;10cm），疏耦合（约50cm)</li>
+<li>非接触IC卡：按作用距离不同分为密耦合（紧靠没有应用），近耦合（&lt;10cm），疏耦合（约50cm)</li>
 </ul>
 <p><img src="assets/image-20250607205203483.png" alt="image-20250607205203483"></img></p>
 <ul>
@@ -2773,17 +2773,17 @@
 <h4 id="isoiec-15693-标准"><a name="isoiec-15693-标准" class="anchor-navigation-ex-anchor" href="#isoiec-15693-标准"><i class="fa fa-link" aria-hidden="true"></i></a>ISO/IEC 15693 标准</h4>
 <ul>
 <li>ISO/IEC 15693的全称是<strong>疏耦合非接触</strong>集成电路卡，主要定义了<strong>疏耦合卡（VICC）</strong>的作用原理和工作参数。</li>
-<li>读写器：<strong>VCD</strong> ，作用距离为<strong>0～1m的非接触IC卡</strong>，简单状态机的<strong>便宜的存储器组件</strong>作为数据载体</li>
+<li>读写器：<strong>VCD</strong> ，作用距离为<strong>0～1m的非接触IC卡</strong>，以具有简单状态机的<strong>便宜的存储器组件</strong>作为数据载体</li>
 </ul>
 <h5 id="空中接口与初始化"><a name="空中接口与初始化" class="anchor-navigation-ex-anchor" href="#空中接口与初始化"><i class="fa fa-link" aria-hidden="true"></i></a>空中接口与初始化</h5>
 <ul>
-<li>能量：疏耦合设备（VCD）产生<strong>13.56Mz±7kHz</strong>=*的正弦波</li>
+<li>能量：疏耦合设备（VCD）产生<strong>13.56MHz±7kHz</strong>的正弦波</li>
 <li><p>VICC（应答器）通过<strong>电感耦合</strong>方式获得能量</p>
 </li>
 <li><p>VCD-&gt;VICC</p>
 <blockquote>
 <p>ASK调制，调制深度为10%和100%</p>
-<p>数据编码：采用PPM,编码方式有两种：“256选l”和“4选1”，由VCD选择、</p>
+<p>数据编码：采用PPM，编码方式有两种：“256选1”和“4选1”，由VCD选择。</p>
 </blockquote>
 </li>
 <li><p>VCD到VICC的帧</p>
@@ -2839,13 +2839,13 @@
 </blockquote>
 <h4 id="isoiec-18000-6标准"><a name="isoiec-18000-6标准" class="anchor-navigation-ex-anchor" href="#isoiec-18000-6标准"><i class="fa fa-link" aria-hidden="true"></i></a>ISO/IEC 18000-6标准</h4>
 <ul>
-<li>ÌISO/IEC 18000是目前相对较新的一系列标准，可用于<strong>商品的供应链</strong></li>
+<li>ISO/IEC 18000是目前相对较新的一系列标准，可用于<strong>商品的供应链</strong></li>
 <li><p>包含了<strong>有源和无源RFID技术标准</strong>，主要规定了基于物品管理的RFID<strong>空中接口参数</strong>，对数据内容和数据结构无限制，因而可用于EPC</p>
 </li>
 <li><p>物理接口：读写器需要同时支持<strong>Type A和Type B</strong>两种协议，而且能够在这两种类型之间进行切换，电子标签则需要支持至少一种类型。</p>
 <blockquote>
 <p>TypeA协议是一种基于“读写器先发言”的通信机制，<strong>即基于</strong>读写器的命令与电子标签的<strong>回答交替发送</strong>的机制</p>
-<p>Type B是基于“读写器”先发言的传输机制，是读写器的命令与电子标签的回答相互交换的机制</p>
+<p>Type B是基于“读写器先发言”的传输机制，是读写器的命令与电子标签的回答相互交换的机制</p>
 </blockquote>
 </li>
 </ul>
@@ -2875,7 +2875,7 @@
 <ul>
 <li>读写器到电子标签<ul>
 <li>采用<strong>ASK调制</strong>，调制深度是11％或99％</li>
-<li>位速率规定为l0kb/s或40kb/s</li>
+<li>位速率规定为10kb/s或40kb/s</li>
 <li>采用曼彻斯特编码</li>
 </ul>
 </li>
@@ -2906,9 +2906,9 @@
 <li>阅读器和应答器之间的通信采用<strong>主从方式</strong></li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2959,7 +2959,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"06_RFID标准","level":"1.12.6","depth":2,"next":{"title":"review","level":"1.12.7","depth":2,"path":"docs/RFID/review.md","ref":"docs/RFID/review.md","articles":[]},"previous":{"title":"05_RFID系统数据传输的安全性","level":"1.12.5","depth":2,"path":"docs/RFID/05_RFID系统数据传输的安全性.md","ref":"docs/RFID/05_RFID系统数据传输的安全性.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/06_RFID标准.md","mtime":"2026-06-25T14:57:48.965Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"06_RFID标准","level":"1.12.6","depth":2,"next":{"title":"review","level":"1.12.7","depth":2,"path":"docs/RFID/review.md","ref":"docs/RFID/review.md","articles":[]},"previous":{"title":"05_RFID系统数据传输的安全性","level":"1.12.5","depth":2,"path":"docs/RFID/05_RFID系统数据传输的安全性.md","ref":"docs/RFID/05_RFID系统数据传输的安全性.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/06_RFID标准.md","mtime":"2026-08-02T03:59:36.490Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

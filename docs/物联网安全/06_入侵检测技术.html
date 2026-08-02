@@ -2669,7 +2669,7 @@
 <h1 id="入侵检测技术"><a name="入侵检测技术" class="anchor-navigation-ex-anchor" href="#入侵检测技术"><i class="fa fa-link" aria-hidden="true"></i></a>入侵检测技术</h1>
 <h2 id="入侵检测技术概述：安全体系的动态哨兵"><a name="入侵检测技术概述：安全体系的动态哨兵" class="anchor-navigation-ex-anchor" href="#入侵检测技术概述：安全体系的动态哨兵"><i class="fa fa-link" aria-hidden="true"></i></a>入侵检测技术概述：安全体系的“动态哨兵”</h2>
 <p><strong>入侵检测技术（Intrusion Detection, ID）</strong>就是部署在内部、全天候巡逻的“动态哨兵”。</p>
-<p>检查违反安全策略的行为：入侵，非法用户的违规行为；误用，用户的违规行为。即破坏完整性、机密性和可用性的行为</p>
+<p>检查违反安全策略的行为：入侵，非法用户的违规行为；误用，合法用户的违规行为。即破坏完整性、机密性和可用性的行为</p>
 <p>同时引入了<strong>P2DR（防护、检测、响应）</strong>动态安全模型。</p>
 <p>入侵检测处于该模型的核心位置，它将安全从“静态设防”转变为“实时感知”，实现了安全体系的闭环。</p>
 <h3 id="核心定义"><a name="核心定义" class="anchor-navigation-ex-anchor" href="#核心定义"><i class="fa fa-link" aria-hidden="true"></i></a>核心定义</h3>
@@ -2805,14 +2805,14 @@
 <p>还有<strong>网络节点入侵检测(NNIDS/Stack-Based IDS)</strong>：安装在网络节点的主机，结合HIDS和NIDS，适合于高速交换环境和加密数据</p>
 <h3 id="检测逻辑深度对比：异常检测-vs-误用检测"><a name="检测逻辑深度对比：异常检测-vs-误用检测" class="anchor-navigation-ex-anchor" href="#检测逻辑深度对比：异常检测-vs-误用检测"><i class="fa fa-link" aria-hidden="true"></i></a>检测逻辑深度对比：异常检测 vs. 误用检测</h3>
 <p>这是本章的灵魂，请务必掌握其<strong>前提条件</strong>与<strong>逻辑过程</strong>。</p>
-<p>用户轮廓：通常定义为各种行为参数及其 阀值的集合，用于描述正常行为范围</p>
-<p>攻击特征库: 当监测的用户或系统行为与库中 的记录相匹配时，系统就认为这种行为是入侵</p>
+<p>用户轮廓：通常定义为各种行为参数及其阈值的集合，用于描述正常行为范围</p>
+<p>攻击特征库: 当监测的用户或系统行为与库中的记录相匹配时，系统就认为这种行为是入侵</p>
 <h4 id="1-异常检测-anomaly-detection"><a name="1-异常检测-anomaly-detection" class="anchor-navigation-ex-anchor" href="#1-异常检测-anomaly-detection"><i class="fa fa-link" aria-hidden="true"></i></a>1. 异常检测 (Anomaly Detection)</h4>
 <ul>
 <li><strong>前提条件：入侵是异常活动的子集。</strong></li>
 <li><strong>核心逻辑：</strong> 建立“用户轮廓 (Profile)”。通过观察当前活动与系统历史正常模式（阈值集合）的偏离程度来判定。</li>
 <li><strong>执行步骤：</strong> <strong>监控 ➔ 量化 ➔ 比较 ➔ 判定 ➔ 修正（反馈回路）</strong>。</li>
-<li><strong>评价：</strong> 能发现<strong>未知攻击</strong>自适应和学习；代价是由于用户行为的突变性，<strong>误报率较高</strong>。计算大效率低</li>
+<li><strong>评价：</strong> 能发现<strong>未知攻击</strong>，可自适应和学习；代价是由于用户行为的突变性，<strong>误报率较高</strong>。计算量大、效率低</li>
 </ul>
 <h4 id="2-误用检测-misuse-detection"><a name="2-误用检测-misuse-detection" class="anchor-navigation-ex-anchor" href="#2-误用检测-misuse-detection"><i class="fa fa-link" aria-hidden="true"></i></a>2. 误用检测 (Misuse Detection)</h4>
 <ul>
@@ -2861,7 +2861,7 @@
 <h4 id="入侵检测的实施步骤"><a name="入侵检测的实施步骤" class="anchor-navigation-ex-anchor" href="#入侵检测的实施步骤"><i class="fa fa-link" aria-hidden="true"></i></a>入侵检测的实施步骤</h4>
 <p>IDS 的运行是一个从海量原始数据中过滤安全信号的程序化过程：信息收集、数据分析和响应。</p>
 <ol>
-<li><p><strong>信息收集：</strong> 利用主机日志或网络数据包，用户活动作为数据源，这是实现任务的前提。</p>
+<li><p><strong>信息收集：</strong> 利用主机日志、网络数据包、用户活动作为数据源，这是实现任务的前提。</p>
 </li>
 <li><p><strong>数据分析：入侵检测系统的核心</strong></p>
 <p>根据数据分析的不同方式可将入侵检测系统分为异常入侵检测与误用入侵检测两类。</p>
@@ -2916,7 +2916,7 @@
 <h2 id="ips：入侵防御系统的进化"><a name="ips：入侵防御系统的进化" class="anchor-navigation-ex-anchor" href="#ips：入侵防御系统的进化"><i class="fa fa-link" aria-hidden="true"></i></a>IPS：入侵防御系统的进化</h2>
 <p>随着攻击频率的指数级增长，单纯的“感知”已不足够，<strong>入侵防御系统（IPS）</strong> 应运而生。</p>
 <p>IPS技术在IDS监测的功能上又增加了主动响应的功能，一旦发现有攻击行为，立即响应，主动切断连接</p>
-<p>其设计主旨在于预先对入侵获得和攻击性网络流 量进行拦截，避免造成损失。</p>
+<p>其设计主旨在于预先对入侵活动和攻击性网络流量进行拦截，避免造成损失。</p>
 <ul>
 <li><strong>技术进化：</strong> 传统的 IDS 采用“旁路监听”模式（如同路边的监控器）；而 IPS 采用<strong>在线（In-line）部署</strong>模式，流量必须“穿过”IPS 才能进入内网。</li>
 <li><strong>本质差异：</strong> IDS 是“发现并报警”，IPS 是“发现并实时阻断”。</li>
@@ -2924,7 +2924,7 @@
 <li><strong>优势：</strong> <ul>
 <li><strong>实时阻断（Real-time Interdiction）</strong>：在攻击流量到达目标前，预先拦截。</li>
 <li><strong>先进的检测技术（并行+重组）</strong>：<strong>并行处理</strong>海量规则（速度快），还能把数据包进行<strong>协议重组分析</strong></li>
-<li><strong>特殊规则植入（执行企业纪律）</strong>：它不仅抓黑客，还能辅助执行企业的“可接收应用策略(AUP)”，比如<strong>直接阻断员工使用 P2P 共享软件或极度消耗带宽的免费网络电话</strong>。</li>
+<li><strong>特殊规则植入（执行企业纪律）</strong>：它不仅抓黑客，还能辅助执行企业的“可接受应用策略(AUP)”，比如<strong>直接阻断员工使用 P2P 共享软件或极度消耗带宽的免费网络电话</strong>。</li>
 <li><strong>自学习与自适应</strong>：能够根据当前的网络环境，自动提取新攻击特征更新特征库，具有极强的智能进化能力。</li>
 </ul>
 </li>
@@ -2933,9 +2933,9 @@
 </li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2986,7 +2986,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"06_入侵检测技术","level":"1.16.6","depth":2,"next":{"title":"07_IPSec与VPN","level":"1.16.7","depth":2,"path":"docs/物联网安全/07_IPSec与VPN.md","ref":"docs/物联网安全/07_IPSec与VPN.md","articles":[]},"previous":{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/06_入侵检测技术.md","mtime":"2026-06-25T14:57:49.235Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"06_入侵检测技术","level":"1.16.6","depth":2,"next":{"title":"07_IPSec与VPN","level":"1.16.7","depth":2,"path":"docs/物联网安全/07_IPSec与VPN.md","ref":"docs/物联网安全/07_IPSec与VPN.md","articles":[]},"previous":{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/06_入侵检测技术.md","mtime":"2026-08-02T03:59:36.848Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

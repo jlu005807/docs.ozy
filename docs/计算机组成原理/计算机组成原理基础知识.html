@@ -2749,7 +2749,7 @@
 <li><p>五大部件：运算器，存储器，控制器，输入设备和输出设备</p>
 </li>
 <li>指令和数据用<strong>二进制</strong>表示，并以同等地位存放于存储器，按地址寻访</li>
-<li><p>指令由<strong>操作码</strong>和<strong>地址吗</strong>组成，<strong>顺序存放</strong>于存储器所以通常顺序执行</p>
+<li><p>指令由<strong>操作码</strong>和<strong>地址码</strong>组成，<strong>顺序存放</strong>于存储器所以通常顺序执行</p>
 <ul>
 <li>操作码：操作性质</li>
 <li>地址码：位置</li>
@@ -2767,11 +2767,11 @@
 <li><strong>P17</strong></li>
 <li>机器字长为CPU一次能处理<strong>数据的位数</strong>，与寄存器位数有关</li>
 <li>指令字长：<strong>P304</strong></li>
-<li>指令字长为计算机<strong>指令所占用的位数</strong>，指令字长取决于操作码的长度、操作码地址的长度和操作码地址的个数。<ul>
+<li>指令字长为计算机<strong>指令所占用的位数</strong>，指令字长取决于操作码的长度、操作数地址的长度和操作数地址的个数。<ul>
 <li>指令流通常是（主存流向控制器）</li>
 </ul>
 </li>
-<li>存储字长通常指一个存储单元存储二进制代码的位数，<strong>MDR（Memory Data Registe)</strong> 的位数，指数据寄存器中的位数，</li>
+<li>存储字长通常指一个存储单元存储二进制代码的位数，即<strong>MDR（Memory Data Register）</strong>的位数，也就是数据寄存器的位数。</li>
 </ul>
 <p><img src="assets/image-20240917205527047.png" alt="image-20240917205527047"></img></p>
 <h1 id="4系统总线包括哪三类？起到什么作用？"><a name="4系统总线包括哪三类？起到什么作用？" class="anchor-navigation-ex-anchor" href="#4系统总线包括哪三类？起到什么作用？"><i class="fa fa-link" aria-hidden="true"></i></a>4.系统总线包括哪三类？起到什么作用？</h1>
@@ -2779,7 +2779,7 @@
 <li><strong>P43</strong></li>
 <li>总线是连接多个部件的<strong>信息传输线</strong>，是各部件共享的<strong>传输介质</strong></li>
 <li>系统总线为总线的一种，根据传输信息的不同分为三种<ul>
-<li><strong>数据总线</strong>：传输各功能部件之间的<strong>数据信息</strong>，双向传输，位数与机器字长，存储字长有关，同时位数成为宽度</li>
+<li><strong>数据总线</strong>：传输各功能部件之间的<strong>数据信息</strong>，双向传输，位数与机器字长，存储字长有关，同时位数称为宽度</li>
 <li><strong>地址总线</strong>：数据地址或设备地址，指明<strong>CPU访问的地址</strong>，由CPU输出，单向传输，位数与存储单元个数有关</li>
 <li><strong>控制总线</strong>：发出<strong>控制信号</strong>，单向或者双向，对于CPU有输入和输出</li>
 </ul>
@@ -2832,13 +2832,13 @@
 </li>
 <li><p>总线周期：<strong>完成一次总线操作的时间</strong></p>
 </li>
-<li><p><strong>申请分配</strong>：主模板申请，经总线仲裁机构决定下一传输周期的<strong>总线使用权</strong>授予某一申请者。</p>
+<li><p><strong>申请分配</strong>：主模块申请，经总线仲裁机构决定下一传输周期的<strong>总线使用权</strong>授予某一申请者。</p>
 </li>
 <li><p><strong>寻址</strong>：取得了使用权的主模块通过总线发出本次要访问的从模块（或从设备）的地址及有关命令，启动参与本次传输的从模块。</p>
 </li>
 <li><p><strong>传数</strong>：主模块和从模块进行<strong>数据交换</strong>，数据由源模块发出，经数据总线流入目的模块。</p>
 </li>
-<li><p><strong>结束</strong>：撤除主模板信息，让出总线使用权</p>
+<li><p><strong>结束</strong>：撤除主模块信息，让出总线使用权</p>
 <p><img src="assets/image-20240917213410169.png" alt="image-20240917213410169"></img></p>
 </li>
 </ul>
@@ -2873,7 +2873,7 @@
 <ul>
 <li><p><strong>异步通信</strong>：</p>
 <ul>
-<li><p>允许各模板速度不一致，采用应答方式（握手方式）</p>
+<li><p>允许各模块速度不一致，采用应答方式（握手方式）</p>
 </li>
 <li><p>分为<strong>不互锁</strong>，<strong>半互锁</strong>，<strong>全互锁</strong></p>
 <p><img src="assets/image-20240917214749051.png" alt="image-20240917214749051"></img></p>
@@ -2884,7 +2884,7 @@
 <ul>
 <li><p>地址，命令，数据信号发出时间参照系统时钟某个前沿，接收方采用系统时钟后沿时刻判断识别</p>
 </li>
-<li><p>允许不同速度各模板工作，并通过（WAIT)响应信号线或采用插入时钟（等待）周期协调</p>
+<li><p>允许不同速度各模块工作，并通过（WAIT)响应信号线或采用插入时钟（等待）周期协调</p>
 </li>
 <li><p>用于系统工作速度不高但又包含速度差异较大的各类设备组成的简单系统</p>
 </li>
@@ -2897,7 +2897,7 @@
 </li>
 <li><p><strong>分离式通信</strong>：</p>
 <ul>
-<li>各模板需要申请</li>
+<li>各模块需要申请</li>
 <li>限定时间传送信息，采用同步方式，不等待回答</li>
 <li>准备数据不占用总线</li>
 <li>控制复杂</li>
@@ -2958,7 +2958,7 @@
 <ul>
 <li><strong>电容存储电荷</strong>的原理寄存信息，需要刷新</li>
 <li>基本单元电路有三管式和单管式两种</li>
-<li>集成度高，相同价格容量大于SRAM，但是速度较慢，且功耗较高</li>
+<li>集成度高，相同价格容量大于SRAM，且功耗较低，但是速度较慢</li>
 </ul>
 </li>
 </ul>
@@ -3069,16 +3069,16 @@
 </li>
 <li><p>每个模块有相同<strong>容量</strong>和<strong>存取速度</strong></p>
 </li>
-<li><p>各模块有独立的的<strong>地址寄存器 (MAR)</strong> 、<strong>数据寄存器 (MDR)</strong> 、<strong>地址译码</strong>、<strong>驱动电路和读／写电路</strong></p>
+<li><p>各模块有独立的<strong>地址寄存器 (MAR)</strong> 、<strong>数据寄存器 (MDR)</strong> 、<strong>地址译码</strong>、<strong>驱动电路和读／写电路</strong></p>
 </li>
 <li><p>并行工作，交叉工作</p>
 </li>
-<li><p>两种存储体编址方式：<strong>高位交叉编址</strong>和<strong>地位交叉编址</strong></p>
+<li><p>两种存储体编址方式：<strong>高位交叉编址</strong>和<strong>低位交叉编址</strong></p>
 <p><img src="assets/image-20240926130354012-1727327035786-9.png" alt="image-20240926130354012"></img></p>
 </li>
 <li><p>高位交叉：</p>
 <ul>
-<li>高位地址表示<strong>体位</strong>，低位地址为<strong>体内地址</strong></li>
+<li>高位地址表示<strong>体号</strong>，低位地址为<strong>体内地址</strong></li>
 <li><strong>顺序存储</strong></li>
 </ul>
 </li>
@@ -3086,7 +3086,7 @@
 <p><img src="assets/image-20240926125940132-1727326781667-3.png" alt="image-20240926125940132"></img></p>
 <ul>
 <li>低位交叉：<ul>
-<li>低位地址表示<strong>体位</strong>，高位地址为<strong>体内地址</strong></li>
+<li>低位地址表示<strong>体号</strong>，高位地址为<strong>体内地址</strong></li>
 <li><strong>模M编址</strong></li>
 </ul>
 </li>
@@ -3111,7 +3111,7 @@
 <ul>
 <li>主存-辅存层次：<ul>
 <li>解决存储系统的容量问题</li>
-<li>辅存的速度比主存的速度低，而且不能和 CPU 直接交换信息，但它的容量比主存大得多，可以存放大量暂时未使用得信息。</li>
+<li>辅存的速度比主存的速度低，而且不能和 CPU 直接交换信息，但它的容量比主存大得多，可以存放大量暂时未使用的信息。</li>
 <li>当 CPU 需要用到这些信息时，再将辅存的内容调入主存，供 CPU 直接访问。</li>
 <li>主存和辅存之间的数据调用是由硬件和操作系统共同完成的。</li>
 </ul>
@@ -3125,7 +3125,7 @@
 </li>
 <li><p>需要的字已经在缓存中，即可直接访问 Cache（<strong>命中</strong>）</p>
 </li>
-<li><p>需的字不在 Cache 内，此时需将该字所在的主存整个字块一次调入 Cache 中（<strong>未命中</strong>)</p>
+<li><p>所需的字不在 Cache 内，此时需将该字所在的主存整个字块一次调入 Cache 中（<strong>未命中</strong>）</p>
 </li>
 <li><p>每个缓存块需设一个标记 ，表示当前存放的是哪一个主存块，该标记的内容相当于主存块的编号。</p>
 <p><img src="assets/image-20240926132015970.png" alt="image-20240926132015970"></img></p>
@@ -3227,7 +3227,7 @@
 <h1 id="22发生主存写请求时，如何保证cache和主存的一致性？"><a name="22发生主存写请求时，如何保证cache和主存的一致性？" class="anchor-navigation-ex-anchor" href="#22发生主存写请求时，如何保证cache和主存的一致性？"><i class="fa fa-link" aria-hidden="true"></i></a>22.发生主存写请求时，如何保证Cache和主存的一致性？</h1>
 <ul>
 <li><strong>P113</strong></li>
-<li>对于写操作，对 Cache 块内写入的信息，必须与被映射的主存块内的信息完全一 致</li>
+<li>对于写操作，对 Cache 块内写入的信息，必须与被映射的主存块内的信息完全一致</li>
 <li><strong>写直达法 (Write-through) ，又称为存直达法（ Store-through)</strong><ul>
 <li>写操作时数据既写入 Cache 又写入主存</li>
 <li>随时保证主存和 Cache 的数据始终一致，但增加了访存次数</li>
@@ -3277,7 +3277,7 @@
 <ul>
 <li><strong>P159</strong></li>
 <li>通常将 I/O设备码看作<strong>地址码</strong></li>
-<li>对 I/O地址码的编址可采用两种方式：<strong>统一编码</strong>和<strong>不统一编码</strong></li>
+<li>对 I/O地址码的编址可采用两种方式：<strong>统一编址</strong>和<strong>不统一编址</strong></li>
 <li><p>统一编址</p>
 <ul>
 <li>将I/O地址看作<strong>存储器地址</strong>的一部分</li>
@@ -3363,7 +3363,7 @@
 <p><img src="assets/image-20241212170917920.png" alt="image-20241212170917920"></img></p>
 <ul>
 <li>I/O处理机</li>
-<li>I/O 处理机又称为外围处理机(Per ipheral Processor) ，它<strong>基本独立</strong>于主机工作，既可完成 I/O 通道要完成的 I/O 控制，又可完成码制变换，格式处理，数据块检错、纠错等操作</li>
+<li>I/O 处理机又称为外围处理机(Peripheral Processor) ，它<strong>基本独立</strong>于主机工作，既可完成 I/O 通道要完成的 I/O 控制，又可完成码制变换，格式处理，数据块检错、纠错等操作</li>
 <li>具有 I/O处理机的输入输出系统与 CPU工作的<strong>并行性更高</strong>，这说明 I/0 系统对主机来说具有更大的独立性。</li>
 </ul>
 <p><img src="assets/image-20241212171032983.png" alt="image-20241212171032983"></img></p>
@@ -3417,7 +3417,7 @@
 <li>输入设备向接口<strong>发出“设备工作结束”信号，将 D 置为“1”，B 置为“0”</strong>，标志设备准备就绪</li>
 <li>当设备准备就绪(D=1)，且本设备<strong>未被屏蔽(MASK=O)</strong>时，在指令执行阶段的结束时刻，由 CPU <strong>发出中断查询信号</strong></li>
 <li>设备中断请求触发器 INTR 被置为“1”'，标志设备向 CPU 提出中断请求。与此同时，INTR 送至排队器，进行<strong>中断判优</strong></li>
-<li>若 CPU 允许中断(EINT=1)，设备又被排队选中，即进入中断相应阶段，由<strong>中断响应</strong>信号 INTA 将排队器输出送至编码器形成向量地址</li>
+<li>若 CPU 允许中断(EINT=1)，设备又被排队选中，即进入中断响应阶段，由<strong>中断响应</strong>信号 INTA 将排队器输出送至编码器形成向量地址</li>
 <li>向量地址送至 PC，作为下一条指令的地址</li>
 <li>由于向量地址中存放的是一条无条件转移指令，故这条指令执行结束后即无条件转至该设备的服务程序入口地址，开始执行<strong>中断服务</strong>程序，进入中断服务阶段，通过输入指令将数据缓冲寄存器的输入数据送至 CPU 的通用寄存器，再存入主存相关单元</li>
 <li>中断服务程序的最后一条指令是中断返回指令，当其执行结束后，即<strong>中断返回</strong>至原程序的断点处。至此，一个完整的程序中断处理过程即告结束</li>
@@ -3453,7 +3453,7 @@
 <ul>
 <li>AR用于存放主存中需要交换<strong>数据的地址</strong>。</li>
 <li>传送数据前，将数据在主存中的首地址送到AR</li>
-<li>传送过程中，每交换一次数据，AR内地址加一，知道一批数据传送完</li>
+<li>传送过程中，每交换一次数据，AR内地址加一，直到一批数据传送完</li>
 </ul>
 </li>
 <li><p><strong>字计数器 (WC)</strong>：</p>
@@ -3508,7 +3508,7 @@
 <li><p>停止CPU访问主存方式</p>
 <ul>
 <li>传送数据时，DMA向CPU发一个停止信号，要求CPU放弃总线控制</li>
-<li>控制简单，，适用千数据传输率很高的 I/O设备实现成组数据的传送</li>
+<li>控制简单，适用于数据传输率很高的 I/O设备实现成组数据的传送</li>
 <li>缺点是 DMA 接口在访问主存时， CPU 基本上处于不工作状态或保持原状态。</li>
 </ul>
 <p><img src="assets/image-20241013105509574-1728788110642-15.png" alt="image-20241013105509574"></img></p>
@@ -3524,7 +3524,7 @@
 </li>
 <li><p>DMA 与CPU 交替访问方式</p>
 <ul>
-<li>这种方法适合千 CPU 的工作周期比主存存取周期长的情况。</li>
+<li>这种方法适合于 CPU 的工作周期比主存存取周期长的情况。</li>
 <li>那么可将一个 CPU 周期分为 C1和C2两个分周期，其中 C1专供 DMA 访存，C2专供 CPU 访存</li>
 <li>不需要总线使用权的申请、建立和归还过程，总线使用权是通过C1和 C2 分别控制的</li>
 <li>CPU 既不停止主程序的运行也不进入等待状态，就完成了 DMA 的数据传送。但相应的硬件逻辑变得更为复杂。</li>
@@ -3768,7 +3768,7 @@
 </ul>
 <p><img src="assets/image-20241019222947044-1729348187934-13.png" alt="image-20241019222947044"></img></p>
 <ul>
-<li><p>硬件配置：三个n+1位寄存器分别存放被乘数，乘数，部分积；移位和加控制电路受乘数末位控制；计数器C控制逐位相乘次数；S存放乘积符号，CM位乘法标记</p>
+<li><p>硬件配置：三个n+1位寄存器分别存放被乘数，乘数，部分积；移位和加控制电路受乘数末位控制；计数器C控制逐位相乘次数；S存放乘积符号，CM为乘法标记</p>
 <p><img src="assets/image-20241019223319133.png" alt="image-20241019223319133"></img></p>
 <p><img src="assets/image-20241019223339800-1729348420750-15-1729348431966-17.png" alt="image-20241019223339800"></img></p>
 </li>
@@ -3801,7 +3801,7 @@
 <li><p>分析笔算除法：</p>
 <ul>
 <li>须通过比较被除数（或余数）和除数绝对值的大小来确定商值，即lxl - lyl ，若差为正（够减）上商1 ，差为负（不够减）上商0。</li>
-<li><p>每次减法总是保持余数不动低位补 ，再减去右移后的除数这一规则，则要求加法器 的位数必须为除数的两倍。所以<strong>右移除数可以用左移余数代替</strong></p>
+<li><p>每次减法总是保持余数不动低位补 0，再减去右移后的除数这一规则，则要求加法器的位数必须为除数的两倍。所以<strong>右移除数可以用左移余数代替</strong></p>
 </li>
 <li><p>对于计算机，每一位商直接写到寄存器的最低位，并把原来的部分商左移一位</p>
 </li>
@@ -3822,7 +3822,7 @@
 <li>商的位数一般和操作数相同</li>
 </ul>
 </li>
-<li><p>原码除法中由千对余数的处理不同，又可分为恢复余数法和不恢复余数法（加减交替法）两种</p>
+<li><p>原码除法中由于对余数的处理不同，又可分为恢复余数法和不恢复余数法（加减交替法）两种</p>
 </li>
 <li><p>恢复余数法：</p>
 <ul>
@@ -3848,7 +3848,7 @@
 </li>
 </ul>
 </li>
-<li><p>硬件配置：三个n+1位的寄存器分别存放被除数，除数，余数；移位和加控制逻辑受 Q的末位见控制 (Qn = 1做减法， Qn = 0做加法）;计数器C控制逐位相除次数；CD为除法标记（区别与惩罚标记CM)；Y为溢出标记；S为商符</p>
+<li><p>硬件配置：三个n+1位的寄存器分别存放被除数，除数，余数；移位和加控制逻辑受 Q的末位见控制 (Qn = 1做减法， Qn = 0做加法）;计数器C控制逐位相除次数；CD为除法标记（区别于乘法标记CM)；Y为溢出标记；S为商符</p>
 <p><img src="assets/image-20241019231132105-1729350692969-43.png" alt="image-20241019231132105"></img></p>
 </li>
 <li><p>控制流程：</p>
@@ -3900,7 +3900,7 @@
 <ul>
 <li>检查0；若有一个为0,乘积为0</li>
 <li>用定点小数的任何一种乘法运算，左规时阶下溢，作机器零处理；阶上溢，作溢出处理；</li>
-<li>尾数相乘会得到一个双倍字长的结果，若限定只取 倍字长，则乘积的若干低位将会丢失。通常有两个办法作<strong>舍入处理</strong></li>
+<li>尾数相乘会得到一个双倍字长的结果，若限定只取一倍字长，则乘积的若干低位将会丢失。通常有两个办法作<strong>舍入处理</strong></li>
 <li>一是<strong>截断处理</strong>，无条件丢掉正常尾数最低位后全部数值，简单但是影响精度；</li>
 <li>二是对于原码采用0舍1入时，“舍”使数的绝对值变小，“入”则大；对于补码，正数同原码，对负数，当丢失全为0，不舍入；当丢失的各位数中的最高位为 0时，且以下各位不全为1 ，或丢失的各位数中的最高位为1 ，且以下各位均为0时，则舍去被丢失的各位；当丢失的各位数中的最高位为1，且以下各位又不全为0时，则在保留尾数的最末位加1修正</li>
 </ul>
@@ -3923,7 +3923,7 @@
 <ul>
 <li>浮点运算器主要由两个定点运算部件组成</li>
 <li>一个是阶码运算部件，用来完成阶码加减，以及控制对阶时小阶的尾数右移次数和规格化时对阶码的调整；</li>
-<li>另一个是尾数运算部件，用来完成尾数的四则运算以及判断尾数是否巳规格化</li>
+<li>另一个是尾数运算部件，用来完成尾数的四则运算以及判断尾数是否已规格化</li>
 <li>还需有判断运算结果是否溢出的电路等</li>
 </ul>
 </li>
@@ -3942,7 +3942,7 @@
 </li>
 <li><p><strong>隐式基址寻址</strong>：在计算机内<strong>专门设有一个基址寄存 BR</strong> ，使用时用户不必明显指出该基址寄存器，只需由指令的寻址特征位反映出基址寻址即可。</p>
 </li>
-<li><p><strong>显示基址寻址</strong>：显式是在一组<strong>通用寄存器</strong>里，由<strong>用户明确指出</strong>哪个寄存器用作基址寄存器，存放基地址。</p>
+<li><p><strong>显式基址寻址</strong>：显式是在一组<strong>通用寄存器</strong>里，由<strong>用户明确指出</strong>哪个寄存器用作基址寄存器，存放基地址。</p>
 </li>
 <li><p>基址寻址可以<strong>扩大操作数的寻址范围</strong>，因基址寄存器的位数可以大于形式地址的位数。便可实现对主存空间的更大范围寻访</p>
 </li>
@@ -3967,7 +3967,7 @@
 <ul>
 <li>都可用来扩大操作数的寻址范围</li>
 <li>区别<ul>
-<li>基址寻址只要用于为程序或数据<strong>分配存储空间</strong>，故基址寄存器的内容通常由<strong>操作系统或管理程序确定</strong>，在程序的执行过程中其值是不可变的，而指令字中的 A 是可变的。在<strong>多道程序</strong>中极为有用。</li>
+<li>基址寻址主要用于为程序或数据<strong>分配存储空间</strong>，故基址寄存器的内容通常由<strong>操作系统或管理程序确定</strong>，在程序的执行过程中其值是不可变的，而指令字中的 A 是可变的。在<strong>多道程序</strong>中极为有用。</li>
 <li>在变址寻址中，变址寄存器的内容是<strong>由用户设定的</strong>，在程序的执行过程中其值可变，而指令字中的 A 是不可变的。主要用于处理<strong>数组问题</strong>，适合编址循环程序。</li>
 </ul>
 </li>
@@ -3979,12 +3979,12 @@
 <li><strong>P310</strong></li>
 <li>对于<strong>指令寻址</strong>：它分为<strong>顺序寻址和跳跃寻址</strong>两种</li>
 <li>顺序寻址可通过程序计数器 PC ，自动形成下一条指令的地址；跳跃寻址则通过转移类指令实现。</li>
-<li>对于<strong>数据寻址</strong>：在指令字中设一字段(寻址特征)来指明属千哪一种寻址方式。指令的地址码字段通常都不代表操作数的真实地址，故把它称为形式地址A 。操作数的真实地址称为有效地址EA ，它是由寻址方式和形式地址共同来确定的。</li>
+<li>对于<strong>数据寻址</strong>：在指令字中设一字段(寻址特征)来指明属于哪一种寻址方式。指令的地址码字段通常都不代表操作数的真实地址，故把它称为形式地址A 。操作数的真实地址称为有效地址EA ，它是由寻址方式和形式地址共同来确定的。</li>
 </ul>
 <p><img src="assets/image-20241023100149575-1729648910940-4.png" alt="image-20241023100149575"></img></p>
 <ul>
 <li><strong>立即寻址</strong>：<ul>
-<li>操作数本身设在指令字内，即形式地址A不是操作数的地址，而是操作数本身，又称之为立即数。中“#”表示立即寻址特标记。</li>
+<li>操作数本身设在指令字内，即形式地址A不是操作数的地址，而是操作数本身，又称之为立即数。其中“#”表示立即寻址特征标记。</li>
 <li>取出指令即可得到操作数，但A的位数限制立即数范围</li>
 </ul>
 </li>
@@ -4080,7 +4080,7 @@
 <ul>
 <li><p><strong>P300</strong></p>
 </li>
-<li><p>指令通常由<strong>操作码和地址码</strong>组成，同时因为数据寻址方式种类较多，中必须设一字段来指明属千哪一种寻址方式，所以指令也可以分为<strong>操作码字段、寻址特征字段和地址码字段</strong></p>
+<li><p>指令通常由<strong>操作码和地址码</strong>组成，同时因为数据寻址方式种类较多，指令中必须设一字段来指明属于哪一种寻址方式，所以指令也可以分为<strong>操作码字段、寻址特征字段和地址码字段</strong></p>
 <p><img src="assets/image-20241030194531302-1730288732993-4.png" alt="image-20241030194531302"></img></p>
 </li>
 <li><p><strong>操作码</strong>：</p>
@@ -4098,7 +4098,7 @@
 <ul>
 <li><p>地址码用来<strong>指出该指令的源操作数的地址（一个或两个）、结果的地址以及下一条指令的地址</strong>。这里的“地址”可以是主存的地址，也可以是寄存器的地址，甚至可以是I/0设备的地址。</p>
 </li>
-<li><p>有寻找特征字段时，地址码字段和寻址特征字段共同指出操作数或指令的有效地址</p>
+<li><p>有寻址特征字段时，地址码字段和寻址特征字段共同指出操作数或指令的有效地址</p>
 </li>
 <li><p>其位数与寻址范围有关</p>
 <p><img src="assets/image-20241030194608311-1730288769146-8.png" alt="image-20241030194608311"></img></p>
@@ -4107,7 +4107,7 @@
 </li>
 <li><p><strong>寻址特征字段</strong>：</p>
 <ul>
-<li>数据寻址方式种类较多，在指令字中必须来<strong>指明属千哪一种寻址方式</strong></li>
+<li>数据寻址方式种类较多，在指令字中必须来<strong>指明属于哪一种寻址方式</strong></li>
 <li>其位数取决于寻址方式的种类。</li>
 </ul>
 </li>
@@ -4154,7 +4154,7 @@
 </li>
 <li><p><strong>寄存器指令（R型指令）</strong>：</p>
 </li>
-<li><p><strong>操作数（6bits），两个源操作数寄存器（5bits共10bits)，目的寄存器（5bits)，位移量（5bits)，功能（6bits)</strong>。一般R型指令op为000000，由funct决定操作种类</p>
+<li><p><strong>操作码（6bits），两个源操作数寄存器（5bits共10bits)，目的寄存器（5bits)，位移量（5bits)，功能（6bits)</strong>。一般R型指令op为000000，由funct决定操作种类</p>
 <p><img src="assets/image-20241030200908441-1730290149455-16.png" alt="image-20241030200908441"></img></p>
 </li>
 <li><p>举例：add $t0 ,$s1,$s2</p>
@@ -4168,14 +4168,14 @@
 </li>
 <li><p><strong>立即数指令（I型指令）</strong>：</p>
 <ul>
-<li><strong>操作数（6bits），源操作数寄存器（5bits)，目的寄存器（5bits),constant or address（16bits)</strong></li>
+<li><strong>操作码（6bits），源操作数寄存器（5bits)，目的寄存器（5bits),constant or address（16bits)</strong></li>
 <li>对于常数constant取值范围为<strong>-2^15 ~~ +2^15 - 1 </strong></li>
 <li>对于有效地址EA为<strong>address偏移加上rs中的基址（基址寻址）</strong></li>
 <li><p><img src="assets/image-20241030202201873-1730290922808-28.png" alt="image-20241030202201873"></img></p>
 </li>
 <li><p>举例：<strong>lw  $t0,32($s3) 或 Sw $t0,32($s3)</strong></p>
 </li>
-<li>这里， 19 (寄存器 $s3) 存放于 rs 字段， 8 (寄存器 $t0) 存放千 rt 字段， 32 存放于 address 字段。 注意，对于这条指令 rt 字段的意思已经改变： 在一条lw取字指令中， rt字段用于指明接收取数结果的<strong>目的寄存器</strong></li>
+<li>这里， 19 (寄存器 $s3) 存放于 rs 字段， 8 (寄存器 $t0) 存放于 rt 字段， 32 存放于 address 字段。 注意，对于这条指令 rt 字段的意思已经改变： 在一条lw取字指令中， rt字段用于指明接收取数结果的<strong>目的寄存器</strong></li>
 <li><img src="assets/image-20241030201858607-1730290739954-21.png" alt="image-20241030201858607"></img></li>
 <li><img src="assets/image-20241030202918172-1730291358991-30.png" alt="image-20241030202918172"></img></li>
 </ul>
@@ -4234,11 +4234,11 @@
 <ul>
 <li>需要注意：写回阶段的后面没有流水线寄存器</li>
 <li><strong>对于装载指令（lw)</strong>的五个阶段</li>
-<li><p>iF(取指令)：</p>
+<li><p>IF(取指令)：</p>
 <ul>
 <li>使用PC中的地址从指令储存器<strong>读取指令</strong></li>
 <li><strong>指令放入</strong>IF/ID流水线寄存器</li>
-<li><strong>PC+4放入</strong>IF/ID流水线寄存器以备后序指令使用（beg)</li>
+<li><strong>PC+4放入</strong>IF/ID流水线寄存器以备后续指令使用（beq)</li>
 </ul>
 </li>
 <li><p>ID(译码读寄存器堆)：</p>
@@ -4375,7 +4375,7 @@
 <p>这种情况是将<strong>前一条指令的结果旁路到任何一个ALU输入中</strong>。 如果前一条指令要写寄存器堆且要写的寄存器号与ALU输入要读的寄存器号 (A 或B) 一致（只要不是寄存器0)， 那么就调整多选器从流水线寄存器EX/MEM 中读取数值。（寄存器0为特殊寄存器，只读不写）</p>
 <p>同理，sub-or是MEM冒险中的2b类</p>
 <p><img src="assets/image-20241123143250031.png" alt="image-20241123143250031"></img></p>
-<p>这种情况是将<strong>前面第二条条指令的结果旁路到任何一个ALU输入中</strong>。如果前第二条指令要写寄存器堆且要写的寄存器号与ALU输入要读的寄存器号 (A 或B) 一致（只要不是寄存器0)， 那么就调整多选器从流水线寄存器EX/MEM 中读取数值。（寄存器0为特殊寄存器，只读不写）</p>
+<p>这种情况是将<strong>前面第二条指令的结果旁路到任何一个ALU输入中</strong>。如果前第二条指令要写寄存器堆且要写的寄存器号与ALU输入要读的寄存器号 (A 或B) 一致（只要不是寄存器0)， 那么就调整多选器从流水线寄存器MEM/WB 中读取数值。（寄存器0为特殊寄存器，只读不写）</p>
 <p>sub-add 上的两个相关性都不是冒险，因为在add的ID级寄存器堆己能提供相应的数据（前提为读写分离，并且一个周期内先写后读）</p>
 <p>sub 指令和 SW 指令之间也不存在数据冒险，因为 SW指令在 sub 指令写寄存器$2 后才读取$2。</p>
 <ul>
@@ -4518,18 +4518,18 @@
 <p><img src="assets/image-20241119170751746-1732007272769-4.png" alt="image-20241119170751746"></img></p>
 <ul>
 <li><strong>多指令流、单数据流</strong>，Multiple Instruction Stream, Single Data Stream, MISD<ul>
-<li>每个处理器<strong>自已取指令，处理数据</strong></li>
-<li><strong>任务级并行</strong></li>
-<li>紧密耦合的MIMD结构—线程级并行</li>
-<li>松散耦合MIMD结构—集群</li>
+<li>目前为止，没有此种类型的商用机；</li>
+<li>脉动阵列</li>
 </ul>
 </li>
 </ul>
 <p><img src="assets/image-20241119214552528-1732023955197-1.png" alt="image-20241119214552528"></img></p>
 <ul>
 <li><strong>多指令流、多数据流</strong>， Multiple Instruction Stream, Multiple Data Stream, MIMD<ul>
-<li>目前为止，没有此种类型的商用机；</li>
-<li>脉动阵列</li>
+<li>每个处理器<strong>自己取指令，处理数据</strong></li>
+<li><strong>任务级并行</strong></li>
+<li>紧密耦合的MIMD结构—线程级并行</li>
+<li>松散耦合MIMD结构—集群</li>
 </ul>
 </li>
 </ul>
@@ -4550,7 +4550,7 @@
 <li>优化是指分配更多的资源、达到更高的性能或者分配更多的电能等</li>
 <li>例如<ul>
 <li>不溢出是经常性事件。针对不溢出的情况进行性能设计</li>
-<li>处理器的取值、译码比乘法器用的更加频繁，优先优化取指令和译码</li>
+<li>处理器的取指、译码比乘法器用得更加频繁，优先优化取指令和译码</li>
 </ul>
 </li>
 </ul>
@@ -4570,7 +4570,7 @@
 <p><img src="assets/image-20241119215542095-1732024543088-5.png" alt="image-20241119215542095"></img></p>
 <ul>
 <li>解释：<ul>
-<li><strong>可改进比列</strong>：在改进前的系统中，可改进部分的执行时间在总的执行时间中所占的比例</li>
+<li><strong>可改进比例</strong>：在改进前的系统中，可改进部分的执行时间在总的执行时间中所占的比例</li>
 <li><strong>部件加速比</strong>：可改进部分改进以后，<strong>性能提高的倍数</strong>。它是改进前所需的执行时间与改进后执行时间的比。  一般情况下部件加速比是大于1的。</li>
 </ul>
 </li>
@@ -4621,7 +4621,7 @@
 <li>并行性的含义</li>
 <li>计算机系统在<strong>同一时刻或者同一时间间隔内</strong>进行<strong>多种运算或操作</strong>。即只要在时间 上相互重叠，就存在并行性。<ul>
 <li><strong>同时性</strong>：两个或两个以上的事件在同一时刻发生</li>
-<li><strong>并发性</strong>：两个或两个以上的事件在同一时间间内发生</li>
+<li><strong>并发性</strong>：两个或两个以上的事件在同一时间间隔内发生</li>
 </ul>
 </li>
 </ul>
@@ -4641,7 +4641,7 @@
 </ol>
 <p><img src="assets/image-20241122234549490.png" alt="image-20241122234549490"></img></p>
 <ul>
-<li><p>对于多处理器，可以试<strong>处理机专用化</strong></p>
+<li><p>对于多处理器，可以使<strong>处理机专用化</strong></p>
 <ul>
 <li><strong>专用外围处理机</strong>：分离I/O功能</li>
 <li><strong>专用处理机</strong>，如数组运算、高级语言翻译、数据库管理</li>
@@ -4824,8 +4824,8 @@
 <li>功能部件的计算结果都是送到CDB上，再将结果送到目的地</li>
 <li>多个执行部件且采用多流出（多数据流），需要多条CDB</li>
 <li>存储器读取的数据也送到CDB</li>
-<li>CDB连接到<strong>除了load缓冲器</strong>以外的所有部件的人口</li>
-<li><p>浮点寄存器通过一对总线连接到功能部件，并通过CDB连接到store缓冲器的人口</p>
+<li>CDB连接到<strong>除了load缓冲器</strong>以外的所有部件的入口</li>
+<li><p>浮点寄存器通过一对总线连接到功能部件，并通过CDB连接到store缓冲器的入口</p>
 </li>
 <li><p><strong>load缓冲器</strong></p>
 </li>
@@ -4841,7 +4841,7 @@
 <li>保存正在进行的store访存的目标地址，该store正在等待存储数据的到达</li>
 <li><p>保存该store的地址和数据，直到存储部件接收</p>
 </li>
-<li><p><strong>浮点寄存器EP</strong></p>
+<li><p><strong>浮点寄存器FP</strong></p>
 </li>
 <li><p>十六个：F0,F2……F30</p>
 </li>
@@ -5011,7 +5011,7 @@
 </ul>
 <p><img src="assets/image-20241201223422964-1733063664640-7.png" alt="image-20241201223422964"></img></p>
 <ul>
-<li><strong>ROB</strong>中的每一项由以下4个字段组成：:<ol>
+<li><strong>ROB</strong>中的每一项由以下4个字段组成：<ol>
 <li><strong>指令类型</strong>:指出该指令是分支指令、store指令或寄存器操作指令</li>
 <li><strong>目标地址</strong>: 指令执行结果应写入的<strong>目标寄存器号</strong>（如果是load和ALU指令）或<strong>存储器单元的地址</strong>（如果是store指令）</li>
 <li><strong>数据值字段</strong>: 保存指令前瞻执行的<strong>结果</strong>，直到指令得到确认</li>
@@ -5176,7 +5176,7 @@
 <ul>
 <li><strong>本地节点</strong>： <strong>发出访问请求</strong>的结点</li>
 <li><strong>宿主节点</strong>：包含<strong>所访问的存储单元及其目录项</strong>的结点</li>
-<li><strong>远程节点</strong>：Cache中<strong>拥有该块的副本</strong></li>
+<li><strong>远程节点</strong>：其Cache中<strong>拥有该块的副本</strong>的结点</li>
 <li><strong>共享集合</strong>：位向量记录<strong>拥有其副本的处理器的集合</strong></li>
 </ul>
 <p><img src="assets/image-20241206193538965-1733484941906-1.png" alt="image-20241206193538965"></img></p>
@@ -5190,7 +5190,7 @@
 <li><p>目录协议分为：</p>
 <ul>
 <li>全映像目录</li>
-<li>有限映像目录‘</li>
+<li>有限映像目录</li>
 <li>链式目录</li>
 </ul>
 </li>
@@ -5212,7 +5212,7 @@
 <ul>
 <li><strong>有限映像目录</strong><ul>
 <li>提高其可扩放性和减少目录所占用的空间</li>
-<li>核心思想：采用<strong>位数固定的目录项目</strong><ul>
+<li>核心思想：采用<strong>位数固定的目录项</strong><ul>
 <li>限制同一数据块在所有Cache中的<strong>副本总数</strong></li>
 <li>例如，限定为常数m。则目录项中用于表示共享集合所需的二进制位数为：m×log2N</li>
 <li>当同一数据的<strong>副本个数大于m</strong>时，必须做特殊处理。当目录项中的m个指针都已经全被占满，而某处理机又需要新调入该块时，就需要在其m个指针中选择一个，将之驱逐，以便腾出位置，存放指向新调入块的处理机的指针 </li>
@@ -5254,9 +5254,9 @@
 
    节省了处理时间，但其指针增加了一倍，而且一致性协议也更复杂了
 </code></pre><p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:37
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -5307,7 +5307,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"next":{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","ref":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","articles":[]},"previous":{"title":"计算机组成原理","level":"1.5","depth":1,"path":"docs/计算机组成原理/README.md","ref":"docs/计算机组成原理/README.md","articles":[{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识.md","ref":"docs/计算机组成原理/计算机组成原理基础知识.md","articles":[]},{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","ref":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机组成原理/计算机组成原理基础知识.md","mtime":"2026-06-25T14:57:49.497Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"next":{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","ref":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","articles":[]},"previous":{"title":"计算机组成原理","level":"1.5","depth":1,"path":"docs/计算机组成原理/README.md","ref":"docs/计算机组成原理/README.md","articles":[{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识.md","ref":"docs/计算机组成原理/计算机组成原理基础知识.md","articles":[]},{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","ref":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机组成原理/计算机组成原理基础知识.md","mtime":"2026-08-02T03:59:37.201Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

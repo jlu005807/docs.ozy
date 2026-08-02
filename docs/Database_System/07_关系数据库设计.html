@@ -2702,7 +2702,7 @@
 </li>
 <li>若模式 “不良”，则进行 “模式分解”：将一张结构混乱的大表，拆分为多张结构清晰的小表（{R₁, R₂, ..., Rₙ}）。<ul>
 <li>每个子表都必须是 “良好形式”：即每张小表都满足较高范式（如 3NF 或 BCNF），各自消除冗余和异常；</li>
-<li>分解是 “无损连接分解（lossless-join decomposition）”，可以通过分解的子表通过自然连接还原原表</li>
+<li>分解是 “无损连接分解（lossless-join decomposition）”，即分解后的子表可以通过自然连接还原原表</li>
 </ul>
 </li>
 </ol>
@@ -2714,7 +2714,7 @@
 <p>具体设计过程如下：</p>
 <p><img src="assets/image-20251227232435803.png" alt="image-20251227232435803" style="zoom:25%;"></img></p>
 <h2 id="好的关系设计特点（features-of-good-relational-design）"><a name="好的关系设计特点（features-of-good-relational-design）" class="anchor-navigation-ex-anchor" href="#好的关系设计特点（features-of-good-relational-design）"><i class="fa fa-link" aria-hidden="true"></i></a>好的关系设计特点（Features of Good Relational Design）</h2>
-<p>首先理解什么是否需要拆分表， 以<code>inst_dept</code>为例</p>
+<p>首先理解什么情况下需要拆分表，以<code>inst_dept</code>为例</p>
 <blockquote>
 <p><code>inst_dept</code>是合并了 “教师表（instructor）” 和 “部门表（department）” 的表（包含<code>ID, name, dept_name, building, budget</code>等字段），<strong>必须拆分的原因是 “存在不合理的函数依赖”</strong>：</p>
 <ol>
@@ -2891,7 +2891,7 @@
 <ul>
 <li><em>F</em>+ ：函数依赖集<em>F</em>的闭包，指从<em>F</em>能推导出来的<strong>所有函数依赖</strong>（包括<em>F</em>本身 + 所有隐含依赖）；</li>
 <li>超键 (Superkey) ：能唯一决定关系<em>R</em>中<strong>所有属性</strong>的属性集，候选键 / 主键都是超键的「最小版本」；</li>
-<li>非平凡函数依赖 ：<em>β</em>⊆<em>α</em>，比如<code>dept_name→building,budget</code>，这是我们设计中真正要约束的依赖，平凡依赖（如<code>ID,name→ID</code>）无意义，不影响 BCNF 判定。</li>
+<li>非平凡函数依赖 ：<em>β</em>⊄<em>α</em>，比如<code>dept_name→building,budget</code>，这是我们设计中真正要约束的依赖，平凡依赖（如<code>ID,name→ID</code>）无意义，不影响 BCNF 判定。</li>
 </ul>
 <p>BCNF 是<strong>比 3NF 更严格的范式</strong>，也是数据库设计的「理想范式」，它的核心目标：<strong>彻底消除关系模式中所有的「非超键决定属性」的不合理依赖，从根源上杜绝数据冗余和插入 / 删除 / 更新异常</strong>。</p>
 <p>简单来说，<strong>在表中，任何能决定其他属性的属性集，都必须是能唯一标识整张表的超键</strong>。</p>
@@ -2924,7 +2924,7 @@
 </ul>
 <p>约束（包括函数依赖）在实际中校验的<strong>代价很高</strong>，除非约束<strong>只作用于同一张关系表（单个表）</strong>。即单个表的FD较为实用</p>
 <p>如果<strong>只需要在分解后的「每一张子表」上分别校验对应的函数依赖</strong>，就能够保证「原表的所有函数依赖都成立」，那么这样的分解就称为 <strong>依赖保持（dependency preserving）</strong>。</p>
-<p><strong>定义</strong>：若关系模式 R(U, F) 分解为 R1(U1, F1), R2(U2, F2), ..., Rk(Uk, Fk)，并且原始关系模式 R 的每一个函数依赖要么由分解后的关系模式中的某个函数依赖集 F1, F2, ..., Fk 所逻辑蕴涵，则称该分解保持函数依赖。</p>
+<p><strong>定义</strong>：若关系模式 R(U, F) 分解为 R1(U1, F1), R2(U2, F2), ..., Rk(Uk, Fk)，并且原始关系模式 R 的每一个函数依赖都由分解后的关系模式中的某个函数依赖集 F1, F2, ..., Fk 所逻辑蕴涵，则称该分解保持函数依赖。</p>
 <ul>
 <li>若每次分解都恰好是一个函数依赖，则分解保持依赖</li>
 <li>拆分表的时候，<strong>每次拆分的依据，就是某一个独立的函数依赖 <em>α</em>→<em>β</em></strong>，把这个依赖的「决定方 + 被决定方」单独拆成一张表 → 那么这次分解一定是<strong>依赖保持的</strong>。</li>
@@ -2942,7 +2942,7 @@
 <li><p><strong>β−α中的每一个属性，都包含在R的某个候选键中</strong></p>
 <ul>
 <li>β−α → 取「箭头右边的属性集 β 」中，不在箭头左边 α 里的那些属性即<strong>被<em>α</em>决定的、且不在决定方中的属性</strong></li>
-<li>被α决定的这些属性（β−α），每一个都必须是「主属性」即任意候选键的助兴</li>
+<li>被α决定的这些属性（β−α），每一个都必须是「主属性」即某个候选键的属性</li>
 </ul>
 <p><em>β</em>−<em>α</em>中的不同属性，可以属于<strong>不同的候选键</strong>，不需要都在同一个候选键里，只要每个属性都在「某一个」候选键中即可。</p>
 </li>
@@ -3313,12 +3313,12 @@ If result contains all attributes in β, then α→β is preserved.
 </code></pre>
 <h2 id="分解算法（decomposition-algorithm）"><a name="分解算法（decomposition-algorithm）" class="anchor-navigation-ex-anchor" href="#分解算法（decomposition-algorithm）"><i class="fa fa-link" aria-hidden="true"></i></a>分解算法（Decomposition Algorithm）</h2>
 <h3 id="bcnf（boyce-codd-范式）分解"><a name="bcnf（boyce-codd-范式）分解" class="anchor-navigation-ex-anchor" href="#bcnf（boyce-codd-范式）分解"><i class="fa fa-link" aria-hidden="true"></i></a>BCNF（Boyce-Codd 范式）分解</h3>
-<p>可以通过计算F+加上BCNF的定义用于检查一个关系是否属于BCNF，但是F+计算复杂，所以在某些情况下，判定一个关系是否属于BCNF可以作如下简化，<strong>只能分解之前使用</strong>：</p>
+<p>可以通过计算F+加上BCNF的定义用于检查一个关系是否属于BCNF，但是F+计算复杂，所以在某些情况下，判定一个关系是否属于BCNF可以作如下简化，<strong>只能在分解之前使用</strong>：</p>
 <ul>
 <li>为了检查非平凡的函数依赖 α→β 是否违反 BCNF，计算 α+( α的属性闭包)，并且验证它是否包含 R 中的所有属性，即验证它是否是 R 的超码。</li>
 <li>检查关系模式 R 是否属于 BCNF，仅须检查给定集合 F 中的函数依赖是否违反 BCNF 就足够了，<strong>不用检查 F+ 中的所有函数依赖</strong>。</li>
 </ul>
-<p><strong>一个关系分解后，后一步过程就不再适用。</strong>也就是说，当我们判定 R 上的一个分解 Ri 是否违反 BCNF 时，只用 F 就不够了，只能在 F+ 的范围。</p>
+<p><strong>一个关系分解后，后一步过程就不再适用。</strong>也就是说，当我们判定 R 上的一个分解 Ri 是否违反 BCNF 时，只用 F 就不够了，只能在 F+ 的范围内检查。</p>
 <blockquote>
 <p>（R=(A,B,C,D,E), F={A→B, BC→D}）</p>
 <ul>
@@ -3351,7 +3351,7 @@ If result contains all attributes in β, then α→β is preserved.
 <li><em>α</em> 是 <em>R</em> 的<strong>超键</strong>（<em>α</em>+ 包含 R 的所有属性）；</li>
 <li><em>β</em> - <em>α</em> 中的<strong>每一个属性</strong>，都<strong>包含在 *R* 的某一个候选键中</strong>（<em>β</em>⊆ 某候选键）。</li>
 </ol>
-<p>比 BCNF 多了第 2 条，所以 <strong>满足 BCNF 的关系，一定满足 3NF；满足 3NF 的关系，不一定满足 BCNF</strong> → 3NF 是 BCNF 的子集。</p>
+<p>比 BCNF 多了第 2 条，所以 <strong>满足 BCNF 的关系，一定满足 3NF；满足 3NF 的关系，不一定满足 BCNF</strong> → BCNF 是 3NF 的子集。</p>
 <p>尽管3NF 是<strong>比 BCNF 更宽松</strong>的范式，它<strong>放弃了「零冗余」</strong>，允许少量冗余存在；但一定能同时满足 <strong>无损连接 + 依赖保持</strong>。</p>
 <p>3NF 判定的「两步高效法」：</p>
 <ol>
@@ -3431,9 +3431,9 @@ If result contains all attributes in β, then α→β is preserved.
 </table>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3484,7 +3484,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"next":{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},"previous":{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/07_关系数据库设计.md","mtime":"2026-06-25T14:57:48.878Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"next":{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},"previous":{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/07_关系数据库设计.md","mtime":"2026-08-02T03:59:36.380Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

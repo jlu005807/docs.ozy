@@ -2628,7 +2628,7 @@
     
                                 <section class="normal markdown-section">
                                 
-                                <html><head></head><body><div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#第4章-智能指针"><b></b>第4章 智能指针</a></li><ul><li><span class="title-icon "></span><a href="#item-18-use-stduniqueptr-for-exclusive-ownership-resource-management"><b></b>Item 18: Use std::unique_ptr for exclusive-ownership resource management</a></li><ul><li><span class="title-icon "></span><a href="#stduniqueptr"><b></b>std::unique_ptr</a></li><li><span class="title-icon "></span><a href="#stduniqueptr的常见用法"><b></b>std::unique_ptr的常见用法</a></li><li><span class="title-icon "></span><a href="#stduniqueptr形式"><b></b>std::unique_ptr形式</a></li><li><span class="title-icon "></span><a href="#总结"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-19-use-stdsharedptr-for-shared-ownership-resource-management"><b></b>Item 19: Use std::shared_ptr for shared-ownership resource management</a></li><ul><li><span class="title-icon "></span><a href="#stdsharedptr"><b></b>std::shared_ptr</a></li><li><span class="title-icon "></span><a href="#stdsharedptr的引用计数"><b></b>std::shared_ptr的引用计数</a></li><li><span class="title-icon "></span><a href="#引用计数性能问题"><b></b>引用计数性能问题</a></li><li><span class="title-icon "></span><a href="#stdsharedptr销毁机制"><b></b>std::shared_ptr销毁机制</a></li><li><span class="title-icon "></span><a href="#stdenablesharedfromthis"><b></b>std::enable_shared_from_this</a></li><li><span class="title-icon "></span><a href="#stdsharedptr开销"><b></b>std::shared_ptr开销</a></li><li><span class="title-icon "></span><a href="#总结_1"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-20-use-stdweakptr-for-stdsharedptr-like-pointers-that-can-dangle"><b></b>Item 20: Use std::weak_ptr for std::shared_ptr-like pointers that can dangle</a></li><ul><li><span class="title-icon "></span><a href="#stdweakptr"><b></b>std::weak_ptr</a></li><li><span class="title-icon "></span><a href="#stdweakptr过期问题"><b></b>std::weak_ptr过期问题</a></li><li><span class="title-icon "></span><a href="#stdweakptr用例"><b></b>std::weak_ptr用例</a></li><li><span class="title-icon "></span><a href="#总结_2"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new"><b></b>Item 21: Prefer std::make_unique and std::make_shared to direct use of new</a></li><ul><li><span class="title-icon "></span><a href="#stdmakeunique-ans-stdmakeshared"><b></b>std::make_unique ans std::make_shared</a></li><li><span class="title-icon "></span><a href="#make函数缺点"><b></b>make函数缺点</a></li><li><span class="title-icon "></span><a href="#边缘情况"><b></b>边缘情况</a></li><li><span class="title-icon "></span><a href="#总结_3"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-22-when-using-the-pimpl-idiom-define-special-member-functions-in-the-implementation-file"><b></b>Item 22: When using the Pimpl Idiom, define special member functions in the implementation file</a></li><ul><li><span class="title-icon "></span><a href="#pimpl（pointer-to-implementation）惯用法"><b></b>Pimpl（pointer to implementation）惯用法</a></li><li><span class="title-icon "></span><a href="#换成stdsharedptr"><b></b>换成std::shared_ptr</a></li><li><span class="title-icon "></span><a href="#总结_4"><b></b>总结</a></li></ul></ul></ul></div><a href="#第4章-智能指针" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><div class="treeview__container"><ul>
+                                <html><head></head><body><div id="anchor-navigation-ex-navbar"><i class="fa fa-navicon"></i><ul><li><span class="title-icon "></span><a href="#第4章-智能指针"><b></b>第4章 智能指针</a></li><ul><li><span class="title-icon "></span><a href="#item-18-use-stduniqueptr-for-exclusive-ownership-resource-management"><b></b>Item 18: Use std::unique_ptr for exclusive-ownership resource management</a></li><ul><li><span class="title-icon "></span><a href="#stduniqueptr"><b></b>std::unique_ptr</a></li><li><span class="title-icon "></span><a href="#stduniqueptr的常见用法"><b></b>std::unique_ptr的常见用法</a></li><li><span class="title-icon "></span><a href="#stduniqueptr形式"><b></b>std::unique_ptr形式</a></li><li><span class="title-icon "></span><a href="#总结"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-19-use-stdsharedptr-for-shared-ownership-resource-management"><b></b>Item 19: Use std::shared_ptr for shared-ownership resource management</a></li><ul><li><span class="title-icon "></span><a href="#stdsharedptr"><b></b>std::shared_ptr</a></li><li><span class="title-icon "></span><a href="#stdsharedptr的引用计数"><b></b>std::shared_ptr的引用计数</a></li><li><span class="title-icon "></span><a href="#引用计数性能问题"><b></b>引用计数性能问题</a></li><li><span class="title-icon "></span><a href="#stdsharedptr销毁机制"><b></b>std::shared_ptr销毁机制</a></li><li><span class="title-icon "></span><a href="#stdenablesharedfromthis"><b></b>std::enable_shared_from_this</a></li><li><span class="title-icon "></span><a href="#stdsharedptr开销"><b></b>std::shared_ptr开销</a></li><li><span class="title-icon "></span><a href="#总结_1"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-20-use-stdweakptr-for-stdsharedptr-like-pointers-that-can-dangle"><b></b>Item 20: Use std::weak_ptr for std::shared_ptr-like pointers that can dangle</a></li><ul><li><span class="title-icon "></span><a href="#stdweakptr"><b></b>std::weak_ptr</a></li><li><span class="title-icon "></span><a href="#stdweakptr过期问题"><b></b>std::weak_ptr过期问题</a></li><li><span class="title-icon "></span><a href="#stdweakptr用例"><b></b>std::weak_ptr用例</a></li><li><span class="title-icon "></span><a href="#总结_2"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new"><b></b>Item 21: Prefer std::make_unique and std::make_shared to direct use of new</a></li><ul><li><span class="title-icon "></span><a href="#stdmakeunique-and-stdmakeshared"><b></b>std::make_unique and std::make_shared</a></li><li><span class="title-icon "></span><a href="#make函数缺点"><b></b>make函数缺点</a></li><li><span class="title-icon "></span><a href="#边缘情况"><b></b>边缘情况</a></li><li><span class="title-icon "></span><a href="#总结_3"><b></b>总结</a></li></ul><li><span class="title-icon "></span><a href="#item-22-when-using-the-pimpl-idiom-define-special-member-functions-in-the-implementation-file"><b></b>Item 22: When using the Pimpl Idiom, define special member functions in the implementation file</a></li><ul><li><span class="title-icon "></span><a href="#pimpl（pointer-to-implementation）惯用法"><b></b>Pimpl（pointer to implementation）惯用法</a></li><li><span class="title-icon "></span><a href="#换成stdsharedptr"><b></b>换成std::shared_ptr</a></li><li><span class="title-icon "></span><a href="#总结_4"><b></b>总结</a></li></ul></ul></ul></div><a href="#第4章-智能指针" id="anchorNavigationExGoTop"><i class="fa fa-arrow-up"></i></a><div class="treeview__container"><ul>
 <li><div><a href="#第4章-智能指针">第4章 智能指针</a><i class="level__parent level__item level__parent--opened" state="opened" onclick="var curState = this.getAttribute('state');var nextState = curState === 'opened' ? 'hidden' : 'opened';this.setAttribute('state', nextState);this.className = this.className.split(curState).join(nextState);var list = this.parentNode.nextElementSibling;if (nextState === 'hidden') {    list.style.display = 'none';} else {    list.style.display = 'block';}"></i></div>
 <ul>
 <li><div><a href="#item-18-use-stduniqueptr-for-exclusive-ownership-resource-management">Item 18: Use std::unique_ptr for exclusive-ownership resource management</a><i class="level__parent level__item level__parent--opened" state="opened" onclick="var curState = this.getAttribute('state');var nextState = curState === 'opened' ? 'hidden' : 'opened';this.setAttribute('state', nextState);this.className = this.className.split(curState).join(nextState);var list = this.parentNode.nextElementSibling;if (nextState === 'hidden') {    list.style.display = 'none';} else {    list.style.display = 'block';}"></i></div>
@@ -2657,7 +2657,7 @@
 </ul></li>
 <li><div><a href="#item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new">Item 21: Prefer std::make_unique and std::make_shared to direct use of new</a><i class="level__parent level__item level__parent--opened" state="opened" onclick="var curState = this.getAttribute('state');var nextState = curState === 'opened' ? 'hidden' : 'opened';this.setAttribute('state', nextState);this.className = this.className.split(curState).join(nextState);var list = this.parentNode.nextElementSibling;if (nextState === 'hidden') {    list.style.display = 'none';} else {    list.style.display = 'block';}"></i></div>
 <ul>
-<li><div><a href="#stdmakeunique-ans-stdmakeshared">std::make_unique ans std::make_shared</a><i></i></div></li>
+<li><div><a href="#stdmakeunique-and-stdmakeshared">std::make_unique and std::make_shared</a><i></i></div></li>
 <li><div><a href="#make函数缺点">make函数缺点</a><i></i></div></li>
 <li><div><a href="#边缘情况">边缘情况</a><i></i></div></li>
 <li><div><a href="#总结">总结</a><i></i></div></li>
@@ -2692,9 +2692,9 @@
 <p>智能指针包裹原始指针，它们的行为看起来像被包裹的原始指针，但避免了原始指针的很多陷阱</p>
 <p>在C++11中存在四种智能指针</p>
 <ol>
-<li><code>std::auto_ptr</code>是来自C++98的已废弃遗留物，它是一次标准化的尝试，后来变成了C++11的<code>std::unique_ptr</code>。拷贝一个<code>std::auto_ptr</code>会将它本身设置为null！）和令人沮丧的使用限制（比如不能将<code>std::auto_ptr</code>放入容器）。</li>
+<li><code>std::auto_ptr</code>是来自C++98的已废弃遗留物，它是一次标准化的尝试，后来变成了C++11的<code>std::unique_ptr</code>。由于C++98没有移动语义，它只能用拷贝来模拟移动，这导致了令人奇怪的代码（拷贝一个<code>std::auto_ptr</code>会将它本身设置为null！）和令人沮丧的使用限制（比如不能将<code>std::auto_ptr</code>放入容器）。</li>
 <li><code>std::unique_ptr</code>在所有方面它都比<code>std::auto_ptr</code>好。</li>
-<li>在<code>std::auto_ptr</code>唯一合法的使用场景就是代码使用C++98编译器编译。</li>
+<li><code>std::auto_ptr</code>唯一合法的使用场景就是代码需要使用C++98编译器编译。</li>
 </ol>
 </blockquote>
 </li>
@@ -2703,7 +2703,7 @@
 <h2 id="item-18-use-stduniqueptr-for-exclusive-ownership-resource-management"><a name="item-18-use-stduniqueptr-for-exclusive-ownership-resource-management" class="anchor-navigation-ex-anchor" href="#item-18-use-stduniqueptr-for-exclusive-ownership-resource-management"><i class="fa fa-link" aria-hidden="true"></i></a><strong>Item 18: Use <code>std::unique_ptr</code> for exclusive-ownership resource management</strong></h2>
 <h3 id="stduniqueptr"><a name="stduniqueptr" class="anchor-navigation-ex-anchor" href="#stduniqueptr"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::unique_ptr</code></h3>
 <ul>
-<li><p>默认情况下，<code>std::unique_ptr</code>大小等同于原始指针，而且对于大多数操作（包括取消引用）</p>
+<li><p>默认情况下，<code>std::unique_ptr</code>大小等同于原始指针，而且对于大多数操作（包括解引用），它们执行的是完全相同的指令</p>
 <blockquote>
 <ul>
 <li><p>可以在<strong>内存和时间都比较紧张</strong>的情况下使用它。如果原始指针够小够快，那么<code>std::unique_ptr</code>一样可以。</p>
@@ -2780,7 +2780,7 @@ std::unique_ptr&lt;Investment, <span class="hljs-keyword">decltype</span>(delInv
 }
 </code></pre>
 <ul>
-<li><p>们通过基类指针删除派生类实例，为此，基类<code>Investment</code>必须有虚析构函数：</p>
+<li><p>我们通过基类指针删除派生类实例，为此，基类<code>Investment</code>必须有虚析构函数：</p>
 <pre><code class="lang-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Investment</span> {
 <span class="hljs-keyword">public</span>:
     …
@@ -2824,7 +2824,7 @@ std::unique_ptr&lt;Investment, <span class="hljs-keyword">decltype</span>(delInv
 </li>
 <li><p>对于函数对象形式的删除器来说，变化的大小取决于<strong>函数对象中存储的状态多少</strong>，无状态函数（stateless function）对象（比如不捕获变量的<em>lambda</em>表达式）对大小没有影响</p>
 <blockquote>
-<p>这意味当自定义删除器可以实现为函数或者<em>lambda</em>时，尽量使用<em>lambda</em>：</p>
+<p>这意味着当自定义删除器可以实现为函数或者<em>lambda</em>时，尽量使用<em>lambda</em>：</p>
 <pre><code class="lang-cpp"><span class="hljs-keyword">auto</span> delInvmt1 = [](Investment* pInvestment)        <span class="hljs-comment">//无状态lambda的</span>
                  {                                  <span class="hljs-comment">//自定义删除器</span>
                      <span class="hljs-built_in">makeLogEntry</span>(pInvestment);
@@ -2846,7 +2846,7 @@ std::unique_ptr&lt;Investment, <span class="hljs-built_in">void</span> (*)(Inves
 </code></pre>
 </blockquote>
 </li>
-<li><p>工厂函数不是<code>std::unique_ptr</code>的唯一常见用法。作为实现<strong>Pimpl Idiom</strong>（译注：<em>pointer to implementation</em>，一种隐藏实际实现而减弱编译依赖性的设计思想</p>
+<li><p>工厂函数不是<code>std::unique_ptr</code>的唯一常见用法。它还可以作为实现<strong>Pimpl Idiom</strong>（译注：<em>pointer to implementation</em>，一种隐藏实际实现而减弱编译依赖性的设计思想）的工具。</p>
 </li>
 </ol>
 <h3 id="stduniqueptr形式"><a name="stduniqueptr形式" class="anchor-navigation-ex-anchor" href="#stduniqueptr形式"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::unique_ptr</code>形式</h3>
@@ -2862,7 +2862,7 @@ std::unique_ptr&lt;Investment, <span class="hljs-built_in">void</span> (*)(Inves
 </ul>
 </blockquote>
 <ul>
-<li><p><code>std::unique_ptr</code>是C++11中表示专有所有权的方法，但是其最吸引人的功能之一是它可以轻松高效的转换为<code>std::shared_ptr</code>：</p>
+<li><p><code>std::unique_ptr</code>是C++11中表示专有所有权的方法，但是其最吸引人的功能之一是它可以轻松高效地转换为<code>std::shared_ptr</code>：</p>
 <pre><code class="lang-cpp">std::shared_ptr&lt;Investment&gt; sp =            <span class="hljs-comment">//将std::unique_ptr</span>
     <span class="hljs-built_in">makeInvestment</span>(arguments);              <span class="hljs-comment">//转为std::shared_ptr</span>
 </code></pre>
@@ -2889,17 +2889,17 @@ std::unique_ptr&lt;Investment, <span class="hljs-built_in">void</span> (*)(Inves
 <blockquote>
 <p>一个通过<code>std::shared_ptr</code>访问的对象其生命周期由指向它的有<strong>共享所有权（<em>shared ownership</em>）的指针们</strong>来管理</p>
 <p>没有特定的<code>std::shared_ptr</code>拥有该对象。</p>
-<p>当<strong>最后一个</strong>指向某对象的<code>std::shared_ptr</code>不再指向那（比如因为<code>std::shared_ptr</code>被销毁或者指向另一个不同的对象），<code>std::shared_ptr</code>会销毁它所指向的对象。</p>
+<p>当<strong>最后一个</strong>指向某对象的<code>std::shared_ptr</code>不再指向该对象时（比如因为<code>std::shared_ptr</code>被销毁或者指向另一个不同的对象），<code>std::shared_ptr</code>会销毁它所指向的对象。</p>
 </blockquote>
 </li>
-<li><p>就垃圾回收来说，客户端不需要关心指向对象的生命周期，而对象的析构是确定性的（没有<code>std::unique_ptr</code>指向该对象）</p>
+<li><p>就垃圾回收来说，客户端不需要关心指向对象的生命周期，而对象的析构是确定性的（发生在没有<code>std::shared_ptr</code>指向该对象时）</p>
 </li>
 </ul>
 <h3 id="stdsharedptr的引用计数"><a name="stdsharedptr的引用计数" class="anchor-navigation-ex-anchor" href="#stdsharedptr的引用计数"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::shared_ptr</code>的引用计数</h3>
 <ul>
 <li><p><code>std::shared_ptr</code>通过引用计数（<em>reference count</em>）来确保它是否是最后一个指向某种资源的指针，<strong>引用计数关联资源并跟踪</strong>有多少<code>std::shared_ptr</code>指向该资源。</p>
 </li>
-<li><p><code>std::shared_ptr</code><strong>构造函数递增</strong>引用计数值（注意是<strong>通常</strong>——原因参见下面），<strong>析构函数递减</strong>值，拷贝赋值运算符做前面这两个工作。</p>
+<li><p><code>std::shared_ptr</code><strong>构造函数递增</strong>引用计数值（注意是<strong>通常</strong>——原因参见下面），<strong>析构函数递减</strong>引用计数值，拷贝赋值运算符做前面这两个工作。</p>
 <blockquote>
 <p>具体来说，<code>sp1</code>和<code>sp2</code>是<code>std::shared_ptr</code>并且指向不同对象</p>
 <ul>
@@ -3080,7 +3080,7 @@ std::vector&lt;std::shared_ptr&lt;Widget&gt;&gt; vpw{ pw1, pw2 };
 <h2 id="item-20-use-stdweakptr-for-stdsharedptr-like-pointers-that-can-dangle"><a name="item-20-use-stdweakptr-for-stdsharedptr-like-pointers-that-can-dangle" class="anchor-navigation-ex-anchor" href="#item-20-use-stdweakptr-for-stdsharedptr-like-pointers-that-can-dangle"><i class="fa fa-link" aria-hidden="true"></i></a><strong>Item 20: Use <code>std::weak_ptr</code> for <code>std::shared_ptr</code>-like pointers that can dangle</strong></h2>
 <h3 id="stdweakptr"><a name="stdweakptr" class="anchor-navigation-ex-anchor" href="#stdweakptr"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::weak_ptr</code></h3>
 <ul>
-<li><p><code>std::weak_ptr</code>最精确的描述：<code>std::shared_ptr</code>的增强</p>
+<li><p><code>std::weak_ptr</code>最精确的描述：像<code>std::shared_ptr</code>一样，但可以悬空的指针</p>
 <blockquote>
 <p>像<code>std::shared_ptr</code>（见<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item19.html" target="_blank">Item19</a>）的但是不参与资源所有权共享的指针</p>
 <p>类似<code>std::shared_ptr</code>但不影响对象引用计数的指针</p>
@@ -3189,14 +3189,14 @@ spw = <span class="hljs-literal">nullptr</span>;                  <span class="h
 <p>有三种选择：</p>
 <ol>
 <li><strong>原始指针</strong>。如果<code>A</code>被销毁，但是<code>C</code>继续指向<code>B</code>，<code>B</code>就会有一个指向<code>A</code>的悬空指针。</li>
-<li><strong><code>std::shared_ptr</code></strong>。<code>A</code>和<code>B</code>都互相持有对方的<code>std::shared_ptr</code>，导致的<code>std::shared_ptr</code>环状结构（<code>A</code>指向<code>B</code>，<code>B</code>指向<code>A</code>）<strong>阻止<code>A</code>和<code>B</code>的销毁</strong>。当没有指针（C<code>不再指向</code>B）指向A和B的环形结构，每个的引用计数都还是1，无法降为0，<strong><code>A</code>和<code>B</code>都被泄漏</strong>：程序无法访问它们，但是资源并没有被回收。</li>
+<li><strong><code>std::shared_ptr</code></strong>。<code>A</code>和<code>B</code>都互相持有对方的<code>std::shared_ptr</code>，导致的<code>std::shared_ptr</code>环状结构（<code>A</code>指向<code>B</code>，<code>B</code>指向<code>A</code>）<strong>阻止<code>A</code>和<code>B</code>的销毁</strong>。当没有指针（<code>C</code>不再指向<code>B</code>）指向A和B的环形结构时，每个的引用计数都还是1，无法降为0，<strong><code>A</code>和<code>B</code>都被泄漏</strong>：程序无法访问它们，但是资源并没有被回收。</li>
 <li><strong><code>std::weak_ptr</code></strong>。则避免了上述两个问题。并且破坏了A和B的环形结构。</li>
 </ol>
 <blockquote>
 <p>[!tip]</p>
 <p>需要注意使用<code>std::weak_ptr</code>打破<code>std::shared_ptr</code>循环并不常见</p>
 <p>在严格分层的数据结构比如树中，子节点只被父节点持有。当父节点被销毁时，子节点就被销毁。</p>
-<p>因此没有子节点解引用一个悬垂的父节点指针这样的风险。</p>
+<p>因此没有子节点解引用一个悬空的父节点指针这样的风险。</p>
 </blockquote>
 </blockquote>
 </li>
@@ -3221,7 +3221,7 @@ spw = <span class="hljs-literal">nullptr</span>;                  <span class="h
 </blockquote>
 <hr></hr>
 <h2 id="item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new"><a name="item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new" class="anchor-navigation-ex-anchor" href="#item-21-prefer-stdmakeunique-and-stdmakeshared-to-direct-use-of-new"><i class="fa fa-link" aria-hidden="true"></i></a><strong>Item 21: Prefer <code>std::make_unique</code> and <code>std::make_shared</code> to direct use of <code>new</code></strong></h2>
-<h3 id="stdmakeunique-ans-stdmakeshared"><a name="stdmakeunique-ans-stdmakeshared" class="anchor-navigation-ex-anchor" href="#stdmakeunique-ans-stdmakeshared"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::make_unique ans std::make_shared</code></h3>
+<h3 id="stdmakeunique-and-stdmakeshared"><a name="stdmakeunique-and-stdmakeshared" class="anchor-navigation-ex-anchor" href="#stdmakeunique-and-stdmakeshared"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::make_unique and std::make_shared</code></h3>
 <ul>
 <li><p><code>std::make_unique</code>从C++14开始加入标准库。</p>
 <blockquote>
@@ -3289,7 +3289,7 @@ std::unique_ptr&lt;T&gt; <span class="hljs-title">make_unique</span><span class=
 <li><p><code>std::make_shared</code>的一个特性（与直接使用<code>new</code>相比）是<strong>效率提升</strong>。</p>
 <blockquote>
 <p>使用<code>std::make_shared</code>允许编译器生成更小，更快的代码，并使用更简洁的数据结构。</p>
-<p>对new的直接使用:<code>std::shared_ptr&lt;Widget&gt; spw(new Widget);</code>进行内存分配两次</p>
+<p>对new的直接使用：<code>std::shared_ptr&lt;Widget&gt; spw(new Widget);</code>会进行两次内存分配</p>
 <p><code>new</code>需要为<code>Widget</code>进行一次内存分配</p>
 <p>控制块的内存在<code>std::shared_ptr</code>构造函数中分配</p>
 <ul>
@@ -3316,7 +3316,7 @@ std::unique_ptr&lt;T&gt; <span class="hljs-title">make_unique</span><span class=
 </li>
 <li><p><code>make</code>函数第二个限制来自于其实现中的语法细节。</p>
 <blockquote>
-<p><code>make</code>函数会将它们的参数完美转发给对象构造函数使用小括号</p>
+<p><code>make</code>函数在将它们的参数完美转发给对象构造函数时，使用的是小括号</p>
 <p>花括号初始化无法完美转发。但是，<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html" target="_blank">Item30</a>介绍了一个变通的方法：使用<code>auto</code>类型推导从花括号初始化创建<code>std::initializer_list</code>对象</p>
 <pre><code class="lang-cpp"><span class="hljs-comment">//创建std::initializer_list</span>
 <span class="hljs-keyword">auto</span> initList = { <span class="hljs-number">10</span>, <span class="hljs-number">20</span> };
@@ -3333,7 +3333,7 @@ std::unique_ptr&lt;T&gt; <span class="hljs-title">make_unique</span><span class=
 <li><p>使用<code>make</code>函数去创建重载了<code>operator new</code>和<code>operator delete</code>类的对象</p>
 <blockquote>
 <p><code>std::allocate_shared</code>需要的内存总大小不等于动态分配的对象大小，还需要<strong>再加上</strong>控制块大小</p>
-<p>而一些类重载了<code>operator new</code>和<code>operator delete</code>。这些函数的存在意味着对这些类型的对象的全局内存分配和释放是不合常规的。设计这种定制操作往往只会<strong>精确的分配、释放对象大小的内存</strong>。</p>
+<p>而一些类重载了<code>operator new</code>和<code>operator delete</code>。这些函数的存在意味着对这些类型的对象的全局内存分配和释放是不合常规的。设计这种定制操作往往只会<strong>精确地分配、释放对象大小的内存</strong>。</p>
 </blockquote>
 </li>
 <li><p>如果对象类型非常大，而且销毁最后一个<code>std::shared_ptr</code>和销毁最后一个<code>std::weak_ptr</code>之间的时间很长，那么在销毁对象和释放它所占用的内存之间可能会出现延迟。</p>
@@ -3531,7 +3531,7 @@ Widget&amp; Widget::<span class="hljs-keyword">operator</span>=(Widget&amp;&amp;
 </li>
 <li><p>允许<strong>复制操作</strong>，所以类<code>Widget</code>支持复制操作也很合理。 我们必须要自己来写这些函数</p>
 <blockquote>
-<p>在头文件里声明函数，而在实现文件里去实现他们</p>
+<p>在头文件里声明函数，而在实现文件里去实现它们</p>
 <pre><code class="lang-cpp"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Widget</span> {                          <span class="hljs-comment">//仍然在“widget.h”中</span>
 <span class="hljs-keyword">public</span>:
     …
@@ -3580,7 +3580,7 @@ Widget&amp; Widget::<span class="hljs-keyword">operator</span>=(<span class="hlj
 </code></pre>
 </blockquote>
 <ul>
-<li><p><code>std::unique_ptr</code>和<code>std::shared_ptr</code>在<code>pImpl</code>指针上的表现上的区别的深层原因在于，他们<strong>支持自定义删除器的方式不同</strong>。</p>
+<li><p><code>std::unique_ptr</code>和<code>std::shared_ptr</code>在<code>pImpl</code>指针上的表现上的区别的深层原因在于，它们<strong>支持自定义删除器的方式不同</strong>。</p>
 <blockquote>
 <ul>
 <li>对<code>std::unique_ptr</code>而言，<strong>删除器的类型是这个智能指针的一部分</strong><ul>
@@ -3603,15 +3603,15 @@ Widget&amp; Widget::<span class="hljs-keyword">operator</span>=(<span class="hlj
 <p>[!note]</p>
 <ul>
 <li>Pimpl惯用法通过减少在类实现和类使用者之间的编译依赖来减少编译时间。</li>
-<li>对于<code>std::unique_ptr</code>类型的<code>pImpl</code>指针，需要在头文件的类里声明特殊的成员函数，但是在实现文件里面来实现他们。即使是编译器自动生成的代码可以工作，也要这么做。</li>
+<li>对于<code>std::unique_ptr</code>类型的<code>pImpl</code>指针，需要在头文件的类里声明特殊的成员函数，但是在实现文件里面来实现它们。即使是编译器自动生成的代码可以工作，也要这么做。</li>
 <li>以上的建议只适用于<code>std::unique_ptr</code>，不适用于<code>std::shared_ptr</code>。</li>
 </ul>
 </blockquote>
 <hr></hr>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3662,7 +3662,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"CHAPTER_4_Smart_Pointers","level":"1.4.2.4","depth":3,"next":{"title":"CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding","level":"1.4.2.5","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","articles":[]},"previous":{"title":"CHAPTER_3_Moving_to_Modern_C++","level":"1.4.2.3","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_3_Moving_to_Modern_C++.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_3_Moving_to_Modern_C++.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","mtime":"2026-06-25T14:57:48.837Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"CHAPTER_4_Smart_Pointers","level":"1.4.2.4","depth":3,"next":{"title":"CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding","level":"1.4.2.5","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","articles":[]},"previous":{"title":"CHAPTER_3_Moving_to_Modern_C++","level":"1.4.2.3","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_3_Moving_to_Modern_C++.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_3_Moving_to_Modern_C++.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","mtime":"2026-08-02T03:59:36.329Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

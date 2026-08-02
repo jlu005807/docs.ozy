@@ -2682,7 +2682,7 @@
 <ul>
 <li>方法适用于解决多阶段决策问题，也称为组合问题</li>
 <li>问题的解向量用元组表示，元素xi通常取自于某个有穷集<code>Si ,1≤i≤n</code>, n表示问题规模<ul>
-<li>固定长n元组<code>组(x1, … , xn)</code></li>
+<li>固定长n元组<code>(x1, … , xn)</code></li>
 <li>可变长k元组<code>(x1, … , xk), k&lt;n</code></li>
 </ul>
 </li>
@@ -2724,7 +2724,7 @@
 <h3 id="回溯求解的基本概念"><a name="回溯求解的基本概念" class="anchor-navigation-ex-anchor" href="#回溯求解的基本概念"><i class="fa fa-link" aria-hidden="true"></i></a>回溯求解的基本概念</h3>
 <ul>
 <li>显式约束：每个xi的取值集合Si ，可能与问题实例有关，也可能无关</li>
-<li>隐式约束：描述xi彼此相关的情况，与问题实列有关，对应着限界函数</li>
+<li>隐式约束：描述xi彼此相关的情况，与问题实例有关，对应着限界函数</li>
 <li>解空间：满足<strong>显式约束</strong>的所有元组</li>
 <li>可行解：解空间内满足隐式约束的元组</li>
 <li>解集合-&gt;解空间-&gt;可行解</li>
@@ -2743,7 +2743,7 @@
 <ul>
 <li>确定元组表达形式：固定长或者不定长</li>
 <li>确定显式和隐式约束</li>
-<li>遍历解空间树过程中检验问题发多米诺性质，以便剪枝</li>
+<li>遍历解空间树过程中检验问题的多米诺性质，以便剪枝</li>
 <li>确定解空间树：问题状态、解状态和答案状态</li>
 </ul>
 <h4 id="子集和问题"><a name="子集和问题" class="anchor-navigation-ex-anchor" href="#子集和问题"><i class="fa fa-link" aria-hidden="true"></i></a>子集和问题</h4>
@@ -2787,7 +2787,7 @@
 <p>当检测完了子树C后, R结点就再次成为E-结点, 生成下一个儿子 结点</p>
 </blockquote>
 </li>
-<li><p>分治限界法：基于广度优先</p>
+<li><p>分支限界法：基于广度优先</p>
 <blockquote>
 <p>当前结点一旦成为E-结点，就<strong>一直处理到变成死结点</strong>为止。</p>
 <p>其生成的儿子结点加入到活结点表中，然后再从活结点表中选择下一个新的E-结点。</p>
@@ -2840,7 +2840,7 @@ end  RBACKTRACK
 <ul>
 <li>生成下一个X(k)的时间</li>
 <li>满足显式约束的X(k)的数目</li>
-<li>限界函数Bj的计算函数：Bi能够大大减少生成的结点数，但在计算时间和减少程度上要进行折中</li>
+<li>限界函数Bi的计算函数：Bi能够大大减少生成的结点数，但在计算时间和减少程度上要进行折中</li>
 <li>对于所有的i，满足Bi的X(k)的数目</li>
 </ul>
 <h3 id="回溯法的效率估计"><a name="回溯法的效率估计" class="anchor-navigation-ex-anchor" href="#回溯法的效率估计"><i class="fa fa-link" aria-hidden="true"></i></a>回溯法的效率估计</h3>
@@ -2875,7 +2875,7 @@ end  RBACKTRACK
 <ul>
 <li><p>n-元组<code>(x1,…xn)</code>：表示皇后<code>i</code>放在<code>i</code>行<code>xi</code>列上。</p>
 </li>
-<li><p>显示约束：<code>1&lt;=x&lt;=n</code>，使得解空间为<code>n^n</code></p>
+<li><p>显式约束：<code>1&lt;=xi&lt;=n</code>，使得解空间为<code>n^n</code></p>
 </li>
 <li><p>隐式约束：没有两个xi可以相同, 且没有两个皇后可以在同一条斜角线上（已经不在同一行），解空间：<code>n!</code></p>
 <ul>
@@ -2928,7 +2928,7 @@ end  RBACKTRACK
 <p><a href="https://leetcode.cn/problems/n-queens/" target="_blank">N 皇后</a></p>
 <h2 id="子集和数问题"><a name="子集和数问题" class="anchor-navigation-ex-anchor" href="#子集和数问题"><i class="fa fa-link" aria-hidden="true"></i></a>子集和数问题</h2>
 <p>假定有n个不同的正数W(1:n)，找出这些数中所有使得和为M的组合。 元素W(i)称为权。</p>
-<p>用固定长的n-元组X来表示，解向量元素X(i)取1或0值，表示解中是否 包含权数W(i)。∑W(i)X(i)=M，1≤i≤n</p>
+<p>用固定长的n-元组X来表示，解向量元素X(i)取1或0值，表示解中是否包含权数W(i)。∑W(i)X(i)=M，1≤i≤n</p>
 <ul>
 <li>预处理排序，按权值非递减排序</li>
 <li>则得到限界函数：<img src="assets/image-20250428145158972.png" alt="image-20250428145158972"></img></li>
@@ -2964,7 +2964,7 @@ end  RBACKTRACK
 <p><a href="https://www.luogu.com.cn/problem/U407992" target="_blank">luogu U407992 子集和数 - 洛谷</a></p>
 <h2 id="图着色问题"><a name="图着色问题" class="anchor-navigation-ex-anchor" href="#图着色问题"><i class="fa fa-link" aria-hidden="true"></i></a>图着色问题</h2>
 <ul>
-<li>图着色问题(Graph Coloring Problem, GCP) 又称着色问题，是最著名的NP-完全问 题之一</li>
+<li>图着色问题(Graph Coloring Problem, GCP) 又称着色问题，是最著名的NP-完全问题之一</li>
 <li>数学定义：给定<strong>无向连通图G=(V,E)</strong>，其中V为顶点集合，E为边集合，用不同的颜色给图中顶点着色，要求任何两个<strong>相邻顶点的着色不同</strong>。 </li>
 <li>用m种不同颜色给图中顶点 着色，问：是否存在任何两个相邻顶点颜色不同的着色方案？</li>
 </ul>
@@ -3046,9 +3046,9 @@ Procedure <span class="hljs-title">MCOLORING</span><span class="hljs-params">(V,
 </code></pre>
 <p>题<a href="https://leetcode.cn/problems/flower-planting-with-no-adjacent/" target="_blank">1042. 不邻接植花</a></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3099,7 +3099,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"17_回溯","level":"1.3.2.7","depth":3,"next":{"title":"18_分支限界","level":"1.3.2.8","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/18_分支限界.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/18_分支限界.md","articles":[]},"previous":{"title":"16_贪心算法","level":"1.3.2.6","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/17_回溯.md","mtime":"2026-06-25T14:57:48.840Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"17_回溯","level":"1.3.2.7","depth":3,"next":{"title":"18_分支限界","level":"1.3.2.8","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/18_分支限界.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/18_分支限界.md","articles":[]},"previous":{"title":"16_贪心算法","level":"1.3.2.6","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/17_回溯.md","mtime":"2026-08-02T03:59:36.332Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

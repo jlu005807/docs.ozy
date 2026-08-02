@@ -2675,7 +2675,7 @@
 <p>JDBC 是一套 Java API，用于与支持 SQL 的数据库系统进行通信。</p>
 <ol>
 <li><strong>核心操作：增删改查</strong></li>
-<li><strong>查数据库 “本身的结构”（元数据）</strong>:数据库里有哪些表、某张表有哪些字段 </li>
+<li><strong>查数据库 “本身的结构”（元数据）</strong>：数据库里有哪些表、某张表有哪些字段</li>
 </ol>
 <p>Java 程序用 JDBC 连数据库，必须走这四步：</p>
 <ol>
@@ -2874,7 +2874,7 @@ DELIMITER; #恢复默认终止符
 <p>设计一个可用的触发器，必须完成两个关键配置，缺一不可</p>
 <ol>
 <li><strong>明确触发条件（“什么时候干活”）</strong><ul>
-<li>这是触发器的 “执行门槛”，需要定义清楚 “满足什么情况什么事件才会启动”，不是只要数据修改就触发。</li>
+<li>这是触发器的 “执行门槛”，需要定义清楚 “满足什么情况、发生什么事件才会启动”，不是只要数据修改就触发。</li>
 </ul>
 </li>
 <li><strong>明确触发动作（“具体干什么活”）</strong><ul>
@@ -3017,7 +3017,7 @@ after <span class="hljs-keyword">update</span> <span class="hljs-keyword">of</sp
 </ul>
 <p>传递闭包（Transitive Closure，层次传递闭包）</p>
 <ul>
-<li>这是递归查询最核心的应用场景，指 “从直接关系推导出自接（间接）关系的完整集合”。</li>
+<li>这是递归查询最核心的应用场景，指 “从直接关系推导出间接关系的完整集合”。</li>
 </ul>
 <p><strong>SQL:1999 这个官方标准，正式支持「递归视图」的定义</strong>，对于递归视图的内容可以看<a href="04_SQL进阶.html">04_SQL进阶中的视图</a></p>
 <p>对于找出某一门特定课程的<strong>所有先修课程</strong>，需要使用递归查询</p>
@@ -3053,12 +3053,12 @@ after <span class="hljs-keyword">update</span> <span class="hljs-keyword">of</sp
 </blockquote>
 <p>递归视图<strong>必须满足单调性约束</strong>，这是 SQL 标准对递归视图的强制要求，目的是保证迭代能稳定收敛到唯一的不动点。</p>
 <ul>
-<li>单调性的具体定义是：当我们向原始关系<code>prereq</code>表中添加新的元组（行数据，比如新增一门课程的直接先修关系）时，递归视图<code>rec_prereq</code>的结果集<strong>只会保持不变或增加新的元组</strong>，绝不会减少原有已存在的元组，但是可能会增加</li>
+<li>单调性的具体定义是：当我们向原始关系<code>prereq</code>表中添加新的元组（行数据，比如新增一门课程的直接先修关系）时，递归视图<code>rec_prereq</code>的结果集<strong>只会保持不变或增加新的元组</strong>，绝不会减少原有已存在的元组</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3109,7 +3109,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"05_高级SQL","level":"1.8.5","depth":2,"next":{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},"previous":{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/05_高级SQL.md","mtime":"2026-06-25T14:57:48.878Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"05_高级SQL","level":"1.8.5","depth":2,"next":{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},"previous":{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/05_高级SQL.md","mtime":"2026-08-02T03:59:36.380Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

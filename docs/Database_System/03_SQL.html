@@ -2912,7 +2912,7 @@
 <td>1. 超<code>p</code>/<code>d</code>范围无法存储（如<code>numeric(3,1)</code>不可存<code>444.5</code>）；2. 计算性能略低于浮点数</td>
 </tr>
 <tr>
-<td><code>real precision</code></td>
+<td><code>real</code></td>
 <td>单精度浮点数</td>
 <td>机器依赖精度，主流为 4 字节，有效数字约 6~7 位，近似存储</td>
 <td>4 字节，近似精度（6~7 位有效数字）</td>
@@ -3403,7 +3403,7 @@
 <h3 id="基础用法：单表查询"><a name="基础用法：单表查询" class="anchor-navigation-ex-anchor" href="#基础用法：单表查询"><i class="fa fa-link" aria-hidden="true"></i></a>基础用法：单表查询</h3>
 <p>当查询仅涉及一个表时，<code>FROM</code> 子句仅需指定该表，此时无笛卡尔积计算（或视为 “表与自身的笛卡尔积”，但结果与原表一致）。</p>
 <ul>
-<li><p>查询所有教师的编号和姓名（仅涉及instructor</p>
+<li><p>查询所有教师的编号和姓名（仅涉及instructor表）</p>
 <pre><code class="lang-sql"><span class="hljs-keyword">SELECT</span> ID, name
 <span class="hljs-keyword">FROM</span> instructor;  <span class="hljs-comment">-- 单表，无笛卡尔积计算</span>
 </code></pre>
@@ -3457,7 +3457,7 @@
   <span class="hljs-keyword">AND</span> S.dept_name <span class="hljs-operator">=</span> <span class="hljs-string">'Comp. Sci.'</span>;
 </code></pre>
 <h1 id="sql-字符串匹配（like-运算符）"><a name="sql-字符串匹配（like-运算符）" class="anchor-navigation-ex-anchor" href="#sql-字符串匹配（like-运算符）"><i class="fa fa-link" aria-hidden="true"></i></a>SQL 字符串匹配（LIKE 运算符）</h1>
-<p><strong>QL 提供 <code>LIKE</code> 运算符用于字符型数据的 “模糊匹配”</strong>，它不要求字符串完全相等，而是通过 “模式（Pattern）” 和 “通配符” 定义匹配规则，实现 “包含某子串”“以某字符开头 / 结尾”“固定长度字符串” 等灵活查询需求。</p>
+<p><strong>SQL 提供 <code>LIKE</code> 运算符用于字符型数据的 “模糊匹配”</strong>，它不要求字符串完全相等，而是通过 “模式（Pattern）” 和 “通配符” 定义匹配规则，实现 “包含某子串”“以某字符开头 / 结尾”“固定长度字符串” 等灵活查询需求。</p>
 <pre><code class="lang-sql"><span class="hljs-keyword">SELECT</span> 列名
 <span class="hljs-keyword">FROM</span> 表名
 <span class="hljs-keyword">WHERE</span> 列名 <span class="hljs-keyword">LIKE</span> <span class="hljs-string">'_100\%'</span> <span class="hljs-keyword">ESCAPE</span> <span class="hljs-string">'\'</span>;
@@ -3506,7 +3506,7 @@
 </code></pre>
 <ul>
 <li><strong>等价逻辑</strong>：<code>列名 BETWEEN 下界 AND 上界</code> ≡ <code>列名 &gt;= 下界 AND 列名 &lt;= 上界</code>；</li>
-<li><strong>适用数据类型</strong>：<strong>仅支持数值型</strong>（如 <code>int</code>、<code>numeric</code>）、日期型（如 <code>DATE</code>），不支持字符串型（字符串需用 <code>LIKE</code> 匹配，而非 <code>BETWEEN</code>）。</li>
+<li><strong>适用数据类型</strong>：<strong>支持数值型</strong>（如 <code>int</code>、<code>numeric</code>）和日期型（如 <code>DATE</code>），也可用于字符串型（按字符编码顺序比较）；但字符串的模糊匹配需用 <code>LIKE</code>，而非 <code>BETWEEN</code>。</li>
 </ul>
 <p>反向范围：<code>NOT BETWEEN</code>。若需要筛选 “属性值在范围之外” 的元组，可使用 <code>NOT BETWEEN</code>，等价于 “<code>&lt;= 下界 OR &gt;= 上界</code>”。</p>
 <h1 id="元组比较（tuple-comparison）"><a name="元组比较（tuple-comparison）" class="anchor-navigation-ex-anchor" href="#元组比较（tuple-comparison）"><i class="fa fa-link" aria-hidden="true"></i></a>元组比较（Tuple Comparison）</h1>
@@ -3588,7 +3588,7 @@
 </ul>
 <h1 id="sql-集合操作（unionintersectexcept）"><a name="sql-集合操作（unionintersectexcept）" class="anchor-navigation-ex-anchor" href="#sql-集合操作（unionintersectexcept）"><i class="fa fa-link" aria-hidden="true"></i></a>SQL 集合操作（UNION/INTERSECT/EXCEPT）</h1>
 <p><strong>SQL 三大核心集合操作</strong>（<code>UNION</code> 并集、<code>INTERSECT</code> 交集、<code>EXCEPT</code> 差集）</p>
-<p>确 SQL 集合操作的<strong>通用前提</strong>（教材隐含强调）：</p>
+<p>明确 SQL 集合操作的<strong>通用前提</strong>（教材隐含强调）：</p>
 <ol>
 <li><strong>结果集结构一致</strong>：参与集合操作的两个子查询（如 <code>UNION</code> 左右两侧的查询），必须满足 “<strong>列数相同 + 对应列数据类型兼容</strong>”（如左侧查 <code>course_id</code>（字符串），右侧也必须查字符串类型列，不能查数值型）；</li>
 <li><strong>默认去重</strong>：<code>UNION</code>/<code>INTERSECT</code>/<code>EXCEPT</code> 均为 “集合版本” 操作，自动删除结果中的重复元组（相当于对最终结果加 <code>DISTINCT</code>）；</li>
@@ -3654,7 +3654,7 @@
 </li>
 <li><p>三值逻辑的运算规则，核心是 “Unknown 参与运算时，结果倾向于‘保留未知’”：</p>
 </li>
-<li><p><strong>WHERE 子句中，Unknown 会被视为 False</strong>（即包含 Unknown 的条件会过滤掉对应元组）,如果想要保留<code>NULL</code>的元组可以额外判断</p>
+<li><p><strong>WHERE 子句中，Unknown 会被视为 False</strong>（即包含 Unknown 的条件会过滤掉对应元组），如果想要保留<code>NULL</code>的元组可以额外判断</p>
 <pre><code class="lang-sql"><span class="hljs-comment">-- 筛选“薪资 &gt; 80000 或薪资为 NULL”的教师</span>
 <span class="hljs-keyword">SELECT</span> name
 <span class="hljs-keyword">FROM</span> instructor
@@ -3782,7 +3782,7 @@
 </blockquote>
 <h2 id="having-子句"><a name="having-子句" class="anchor-navigation-ex-anchor" href="#having-子句"><i class="fa fa-link" aria-hidden="true"></i></a><code>HAVING</code> 子句</h2>
 <p><code>HAVING</code> 子句在分组后作用于组，<code>WHERE</code> 子句在分组前作用于行，这是两者的核心区别。</p>
-<p>由于sql实际的子句执行顺序中，<code>where</code>的执行在分组前，所以无法使用聚合函数</p>
+<p>由于在 SQL 实际的子句执行顺序中，<code>where</code> 的执行在分组前，所以其中无法使用聚合函数</p>
 <blockquote>
 <p>查询「教师人数 ≥ 3 人」的所有部门名称</p>
 </blockquote>
@@ -3810,7 +3810,7 @@
 </code></pre>
 <p>⚠注意：这种写法<strong>语法正确，但性能一般</strong>，应该在分组前就选择计算机系进行过滤</p>
 <p>最优写法 → 使用「SELECT 聚合别名」简化代码</p>
-<p><code>HAVING</code> 执行在 <code>GROUP BY</code> 之后、<code>SELECT</code> 之前，主流数据库都支持在 <code>HAVING</code> 中直接引用 <code>SELECT</code> 里定义的聚合别名，代码更简洁，可读性更高</p>
+<p><code>HAVING</code> 执行在 <code>GROUP BY</code> 之后、<code>SELECT</code> 之前，但部分数据库（如 MySQL）支持在 <code>HAVING</code> 中直接引用 <code>SELECT</code> 里定义的聚合别名，代码更简洁，可读性更高</p>
 <blockquote>
 <p>需求：同上，查询平均薪资 &gt; 80000 的部门，用别名简化</p>
 </blockquote>
@@ -4078,9 +4078,9 @@
 LIMIT <span class="hljs-number">2</span>;                                 <span class="hljs-comment">-- 7. 分页：只取前2个</span>
 </code></pre>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -4131,7 +4131,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"03_SQL","level":"1.8.3","depth":2,"next":{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},"previous":{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/03_SQL.md","mtime":"2026-06-25T14:57:48.878Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"03_SQL","level":"1.8.3","depth":2,"next":{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},"previous":{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/03_SQL.md","mtime":"2026-08-02T03:59:36.379Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

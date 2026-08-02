@@ -2677,13 +2677,13 @@
 <p>[!important]</p>
 <ul>
 <li><p>比例控制（P部分）：kp</p>
-<p>这个环节产生的分力是：<code>kp * e(t)</code>即偏差一旦产生，就立即产生控制的作用来减小产生的误差，并且例控制器的输出与输入成正比关系，能够迅速的反应偏差，偏差改变的速度与比例系数Kp成正比。</p>
+<p>这个环节产生的分力是：<code>kp * e(t)</code>即偏差一旦产生，就立即产生控制的作用来减小产生的误差，并且比例控制器的输出与输入成正比关系，能够迅速地反映偏差，偏差改变的速度与比例系数Kp成正比。</p>
 </li>
 <li><p>积分控制（I 部分）：ki</p>
-<p><code>ki * ∫e(t)dt</code>，在比例控制环节产生了静态误差，在积分环节中，主要用于就是消除静态误差提高系统的无差度。</p>
+<p><code>ki * ∫e(t)dt</code>，在比例控制环节产生了静态误差，积分环节的主要作用就是消除静态误差，提高系统的无差度。</p>
 </li>
 <li><p>微分控制（D 部分）：kd</p>
-<p>微分环节也会计算出一个分力：<code>kd * de(t)/dt</code>，反应系统偏差的一个变化趋势，<strong>阻止震荡</strong>。偏差变化越快，则产生的阻止作用越大</p>
+<p>微分环节也会计算出一个分力：<code>kd * de(t)/dt</code>，反映系统偏差的一个变化趋势，<strong>阻止振荡</strong>。偏差变化越快，则产生的阻止作用越大</p>
 </li>
 </ul>
 </blockquote>
@@ -2696,12 +2696,12 @@
 </li>
 <li><p>积分环节主要是用来消除静差，所谓静差，就是<strong>系统稳定后输出值和设定值之间的差值</strong>，积分环节实际上就是偏差累计的过程， 把累计的误差加到原有系统上以抵消系统造成的静差</p>
 </li>
-<li><p>微分信号则反应了偏差信号的变化规律，也可以说是变化趋势，根据偏差信号的变化趋势来进行超前调节， 从而增加了系统的预知性</p>
+<li><p>微分信号则反映了偏差信号的变化规律，也可以说是变化趋势，根据偏差信号的变化趋势来进行超前调节， 从而增加了系统的预知性</p>
 </li>
 <li><p>位置式PID</p>
 <p><img src="assets/PID_lisan5.png" alt="../_images/PID_lisan5.png"></img></p>
 </li>
-<li><p>增量式PID:由△u=u(k)-u(k-1)得：其中u(k),u(k-1)代入上式</p>
+<li><p>增量式PID：由△u=u(k)-u(k-1)，将u(k)、u(k-1)代入上式得：</p>
 <p><img src="assets/PID_lisan4.png" alt="../_images/PID_lisan4.png"></img></p>
 </li>
 </ul>
@@ -2709,10 +2709,10 @@
 <p>[!note]</p>
 <p><strong>对比区别</strong>:</p>
 <ol>
-<li><strong>增量式算法</strong> 不需要对积分项累加，控制量增量只与近几次的误差有关，计算误差对控制量计算的影响较小。 而 <strong>位置式算法</strong> 要对近几次的偏差的进行积分累加，<strong>容易产生较大的累加误差</strong>；</li>
+<li><strong>增量式算法</strong> 不需要对积分项累加，控制量增量只与近几次的误差有关，计算误差对控制量计算的影响较小。 而 <strong>位置式算法</strong> 要对近几次的偏差进行积分累加，<strong>容易产生较大的累加误差</strong>；</li>
 <li><strong>增量式算法</strong> 得出的是控制量的增量，例如在阀门控制中，只输出阀门开度的变化部分，误动作影响小，必要时还可通过逻辑判断限制或禁止本次输出， 不会严重影响系统的工作； 而位置式的输出直接对应对象的输出，因此对系统影响较大；</li>
 <li><strong>增量式算法</strong> 控制输出的是控制量增量，并无积分作用，因此该方法适用于执行机构带积分部件的对象，如步进电机等， 而 <strong>位置式算法</strong> 适用于执行机构不带积分部件的对象，如电液伺服阀；</li>
-<li>在进行PID控制时，<strong>位置式PID</strong> 需要有积分限幅和输出限幅，而 <strong>增量式PID</strong> 只需输出限幅。即控制从手动切换到自动时，位置式 PID算法必须先将计算机的输出值置为原始 阀门开时，才能保证无冲击切换</li>
+<li>在进行PID控制时，<strong>位置式PID</strong> 需要有积分限幅和输出限幅，而 <strong>增量式PID</strong> 只需输出限幅。即控制从手动切换到自动时，位置式 PID算法必须先将计算机的输出值置为原始阀门开度，才能保证无冲击切换</li>
 </ol>
 </blockquote>
 <h3 id="c语言实现"><a name="c语言实现" class="anchor-navigation-ex-anchor" href="#c语言实现"><i class="fa fa-link" aria-hidden="true"></i></a>C语言实现</h3>
@@ -2830,7 +2830,7 @@
 <li>对参数进行先比例，后积分， 再微分的整定步骤。<ul>
 <li>确定比例部分</li>
 <li>调节比例调节器参数，系统的静差还达不到设计要求时，则需加入积分环节</li>
-<li>使用比例积分器，能<strong>消除静差</strong>，但 态过程经反复调整后仍达不到要求，这 时可加入微分环节</li>
+<li>使用比例积分器，能<strong>消除静差</strong>，但动态过程经反复调整后仍达不到要求，这时可加入微分环节</li>
 </ul>
 </li>
 </ul>
@@ -2916,9 +2916,9 @@
 <p>❑ 模糊化接口 ❑ 规则库 ❑ 模糊推理 ❑ 清晰化接口</p>
 <p><img src="assets/image-20250618191843977.png" alt="image-20250618191843977"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2969,7 +2969,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"06_物联网控制算法","level":"1.11.6","depth":2,"next":{"title":"07_物联网控制系统","level":"1.11.7","depth":2,"path":"docs/物联网控制技术/07_物联网控制系统.md","ref":"docs/物联网控制技术/07_物联网控制系统.md","articles":[]},"previous":{"title":"05_软硬件结合","level":"1.11.5","depth":2,"path":"docs/物联网控制技术/05_软硬件结合.md","ref":"docs/物联网控制技术/05_软硬件结合.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/06_物联网控制算法.md","mtime":"2026-06-25T14:57:49.245Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"06_物联网控制算法","level":"1.11.6","depth":2,"next":{"title":"07_物联网控制系统","level":"1.11.7","depth":2,"path":"docs/物联网控制技术/07_物联网控制系统.md","ref":"docs/物联网控制技术/07_物联网控制系统.md","articles":[]},"previous":{"title":"05_软硬件结合","level":"1.11.5","depth":2,"path":"docs/物联网控制技术/05_软硬件结合.md","ref":"docs/物联网控制技术/05_软硬件结合.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/06_物联网控制算法.md","mtime":"2026-08-02T03:59:36.861Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2674,7 +2674,7 @@
             i=i<span class="hljs-number">-1</span> 
         A[i + <span class="hljs-number">1</span>] = key
 </code></pre>
-<p>2.1-3 考虑以下查找问题： 输入： n个数的一个序列A=(a1, az, …, a. 〉和一个值v。 输出：下标i使得v=A[i]或者当 v不在A 中出现时， v为特殊值NIL。 写出线性查找的伪代码，它扫描整个序列来查找v。使用一个循环不变式来证明你的算法 是正确的。确保你的循环不变式满足三条必要的性质。</p>
+<p>2.1-3 考虑以下查找问题： 输入： n个数的一个序列A=〈a1, a2, …, an〉和一个值v。 输出：下标i使得v=A[i]或者当 v不在A 中出现时， v为特殊值NIL。 写出线性查找的伪代码，它扫描整个序列来查找v。使用一个循环不变式来证明你的算法 是正确的。确保你的循环不变式满足三条必要的性质。</p>
 <pre><code class="lang-cpp">LINEAR-<span class="hljs-built_in">SEARCH</span>(A,v) 
     <span class="hljs-keyword">for</span> i←<span class="hljs-number">1</span> to length[A]      
         <span class="hljs-keyword">if</span> v=A[i] 
@@ -2684,7 +2684,7 @@
 <ul>
 <li>初始化：i=1，子数组为A[1...i]，只有一个元素，如果 v=A[1]就返回1,否则返回NIL， 算法显然是正确的。</li>
 <li>保持：若算法对数组A[1..i]正确，则在数组增加一个元素A[i+1]时，只需要多作一次比较， 因此显然对A[1..i+1]也正确。</li>
-<li>终止：算法如果在非最坏情况下定能返回一个值此时查找成功，如果n次查找（遍历了所有的数）都没有成功，则返回NIL。</li>
+<li>终止：算法在非最坏情况下定能返回一个下标，此时查找成功；如果n次查找（遍历了所有的数）都没有成功，则返回NIL。</li>
 </ul>
 <p>2.1-4 考虑把两个 n位二进制整数加起来的问题，这两个整数分别存储在两个n元数组A 和B 中。这两个整数的和应按二进制形式存储在一个(n+l)元数组C中。请给出该问题的形式化描述，并写出伪代码。</p>
 <pre><code class="lang-cpp">BINARY-<span class="hljs-built_in">ADD</span>(A,B,C) 
@@ -2705,7 +2705,7 @@
 <ol>
 <li><p>分析算法的结果意味着<strong>预测算法需要的资源</strong>，主要是时间；</p>
 </li>
-<li><p>分析一个算法之前，必须须有一个要使用的实现技术的模型，包括描述所用资源 及其代价的模型：通用的单处理器计算模型 随机访问 机(random-access machine, RAM)</p>
+<li><p>分析一个算法之前，必须有一个要使用的实现技术的模型，包括描述所用资源及其代价的模型：通用的单处理器计算模型——随机访问机（random-access machine, RAM）</p>
 <blockquote>
 <p>定义RAM模型的指令及其代价</p>
 <ol>
@@ -2727,20 +2727,20 @@
 <ul>
 <li>最坏情况运行时间给出了任何输入的运行时间的一个上界。</li>
 <li>对某些算法，最坏情况经常出现。</li>
-<li>"平均情况“往往与最坏情况大致一样差。</li>
+<li>“平均情况”往往与最坏情况大致一样差。</li>
 </ul>
 </blockquote>
 </li>
 <li><p>增长量级:</p>
 <blockquote>
-<p>只考虑的运行时间的增长率或增长量级，公式中最重要的项（高阶项）</p>
+<p>只考虑运行时间的增长率或增长量级，即公式中最重要的项（高阶项）</p>
 </blockquote>
 </li>
 <li><p>练习：</p>
 <blockquote>
-<p>2.2-1：用Θ形式表示表示函数<code>n^3/1000-𝟏𝟎𝟎𝐧^𝟐-100n+3</code></p>
+<p>2.2-1：用Θ形式表示函数<code>n^3/1000-𝟏𝟎𝟎𝐧^𝟐-100n+3</code></p>
 <p>Θ(n^3)</p>
-<p>2.2-2:考虑对数组A中的n个数进行排序的问题：首先找出A中的最小元素，并将其与A[1] 中的元素迚行交换。接着，找出A中的次最小元素，并将其与A[2]中的元素进行交换。对 A中头n-1个元素继续这一过程。写出这个算法的伪代码，该算法称为选择排序（selection  sort）。对这个算法来说，循环不变式是什么?为什么它仅需要在头n-1个元素上运行，而是在所有n个元素上运行？以𝚯形式写出选择排序的最佳和最坏情况下的运行时间。 </p>
+<p>2.2-2:考虑对数组A中的n个数进行排序的问题：首先找出A中的最小元素，并将其与A[1] 中的元素进行交换。接着，找出A中的次最小元素，并将其与A[2]中的元素进行交换。对 A中头n-1个元素继续这一过程。写出这个算法的伪代码，该算法称为选择排序（selection  sort）。对这个算法来说，循环不变式是什么?为什么它仅需要在头n-1个元素上运行，而不是在所有n个元素上运行？以𝚯形式写出选择排序的最佳和最坏情况下的运行时间。 </p>
 <pre><code class="lang-cpp">SEECTION-<span class="hljs-built_in">SORT</span>(A,n)
     <span class="hljs-keyword">for</span> i&lt;<span class="hljs-number">-1</span> to n<span class="hljs-number">-1</span>
         min&lt;-i
@@ -2749,12 +2749,12 @@
                 min=j
        <span class="hljs-built_in">swap</span>(A[min],A[i])
 </code></pre>
-<p>初始化：i=1，从子数组A[1..n]里找到最小值A[j]，并不A[i]互换，此时子数组A[1..i]只有 一个元素A[1]，显然是已排序的。 </p>
+<p>初始化：i=1，从子数组A[1..n]里找到最小值A[j]，并与A[i]互换，此时子数组A[1..i]只有 一个元素A[1]，显然是已排序的。 </p>
 <p>保持：若A[1..i]是已排序子数组。找出A[i+1,..n]最小值与A[i+1]互换并将A[i+1]插入A[1..i]得到子数组A[1..i+1]有序。</p>
 <p>终止：当i=n时终止，此时已得到已排序数组A[1..n-1]，而A[n]是经过n-1次比较后剩下的元素即最大元素，因此A[n]大于A[1..n-1]中任意元素</p>
-<p>O（n^2)</p>
+<p>最佳和最坏情况下的运行时间均为 Θ(n^2)</p>
 <p>2.2-3：再次考虑线性查找问题（见练习2.1-3）。在平均情况下，需要检查输入序列中的多少个元素？假定查找的元素是数组中任何一个元素的可能性都是相等的。在最坏情况下又怎么样呢？用Θ相似表示的话，线性查找的平均情况和最坏情况运行时间怎么样？对你的答案加以说明。 </p>
-<p>平均：n/2次。因为仸意一个元素大于、小于查找数的概率一样。  </p>
+<p>平均：n/2次。因为任意一个元素大于、小于查找数的概率一样。  </p>
 <p>最坏：n次。最后一个元素才是要查找的元素。  </p>
 <p>用Θ表示都是：Θ(n) </p>
 <p>2.2-4：应如何修改一个算法，才能使之具有较好的最佳情况运行时间？ </p>
@@ -2784,20 +2784,20 @@
 <ul>
 <li>递归式：把原问题分解成a个子问题，每个子问题的规模是原问题的 <code>1/b</code>。</li>
 <li><img src="assets/image-20250122151346666-1737530029489-1.png" alt="image-20250122151346666"></img></li>
-<li>求解一个规模为<code>n/b</code>的子问题，，需要 <code>T(n/b)</code>的时间，所以需要 <code>aT(n/b)</code>的时间来求解a个子问题。</li>
+<li>求解一个规模为<code>n/b</code>的子问题，需要 <code>T(n/b)</code>的时间，所以需要 <code>aT(n/b)</code>的时间来求解a个子问题。</li>
 <li>D(n)：分解问题成子问题需要时间。</li>
 <li>C(n)：合并子问题的解成原问题的解需要时间。</li>
 </ul>
 </blockquote>
 </li>
-<li><p><strong>归井排序算法的分析</strong>:</p>
+<li><p><strong>归并排序算法的分析</strong>:</p>
 <blockquote>
 <p>假定原问题规模是2的幂，这时每个分解步骤将产生规模刚好为n/2 的两个子序列：</p>
 <p>分析建立归并排序n个数的最坏情况运行时间T(n)的递归式：</p>
 <ol>
-<li>分解：分解步骤仅仅计算子数组的中间位置，需要常量时间，因此， <code>D(n)=O(l)。</code></li>
+<li>分解：分解步骤仅仅计算子数组的中间位置，需要常量时间，因此， <code>D(n)=O(1)。</code></li>
 <li>解决：我们递归地求解两个规模均为n/2 的子问题，将贡献<code>2T(n/2)</code>的运行时间。</li>
-<li>合井：我们已经注意到在一个具有n个元素的子数组上过程MERGE需要O(n)的时间，所以 <code>C(n)=O(n)</code>。</li>
+<li>合并：我们已经注意到在一个具有n个元素的子数组上过程MERGE需要O(n)的时间，所以 <code>C(n)=O(n)</code>。</li>
 </ol>
 </blockquote>
 </li>
@@ -2854,7 +2854,7 @@
     A[i<span class="hljs-number">+1</span>]&lt;-key
 </code></pre>
 <p><img src="assets/image-20250122163744300-1737535065256-9-1737535066460-11.png" alt="image-20250122163744300"></img></p>
-<p>2.3-5：回顾一下练习2.1-3中提出的查找问题，注意如果序列A是已排序的，就可以将该 序列的中点不v迚行比较。根据比较的结果，原序列中有一半就可以丌用再做迚一步的考虑 了。二分查找（binary search）就是一个丌断重复这一查找过程的算法，它每次都将序列 余下的部分分成两半，并只对其中的一半做迚一步的查找。写出二分查找算法的伪代码,以是迭代的，也可以是递归的。说明二分查找的最坏情况运行时间为什么是O(lgn)</p>
+<p>2.3-5：回顾一下练习2.1-3中提出的查找问题，注意如果序列A是已排序的，就可以将该 序列的中点与v进行比较。根据比较的结果，原序列中有一半就可以不用再做进一步的考虑 了。二分查找（binary search）就是一个不断重复这一查找过程的算法，它每次都将序列 余下的部分分成两半，并只对其中的一半做进一步的查找。写出二分查找算法的伪代码,可以是迭代的，也可以是递归的。说明二分查找的最坏情况运行时间为什么是O(lgn)</p>
 <pre><code class="lang-cpp"><span class="hljs-built_in">BISEARCH</span>(A,n,target)
     l&lt;<span class="hljs-number">-1</span>
     r&lt;-n<span class="hljs-number">-1</span>
@@ -2868,7 +2868,7 @@
     <span class="hljs-keyword">return</span> <span class="hljs-literal">NULL</span>
 </code></pre>
 <p>最坏情况运行时间为什么是O(lgn)：利用递归树深度可得最大为lgn</p>
-<p>2.3-6：观察一下2.1节中给出的INSERTION-SORT过程，在第5~7行的while循环中， 采用了一种线性查找策略，在已排序的子数组A[1..j-1]中（反向）扫描。是否可以改为二分 查找策略（见练习2.3-5），来将揑入排序的总体最坏情况运行时间改善至O（nlgn)</p>
+<p>2.3-6：观察一下2.1节中给出的INSERTION-SORT过程，在第5~7行的while循环中， 采用了一种线性查找策略，在已排序的子数组A[1..j-1]中（反向）扫描。是否可以改为二分 查找策略（见练习2.3-5），来将插入排序的总体最坏情况运行时间改善至O(nlgn)</p>
 <pre><code class="lang-cpp"><span class="hljs-built_in">INSERTSORT</span>(A,p,r)
     <span class="hljs-keyword">if</span> r-p&lt;<span class="hljs-number">1</span>
         <span class="hljs-keyword">return</span>
@@ -2880,7 +2880,7 @@
             A[s<span class="hljs-number">+1</span>]&lt;-A[s]
         A[k]&lt;-key
 </code></pre>
-<p>*2.3-7：请给出一个运行时间为<code>O(nlgn)</code>的算法，使之能在给定一个由n个整数构成的集合S和另一个整数x时，判断出中是否存在有两个其和等于x的元素。</p>
+<p>*2.3-7：请给出一个运行时间为<code>O(nlgn)</code>的算法，使之能在给定一个由n个整数构成的集合S和另一个整数x时，判断出S中是否存在两个其和等于x的元素。</p>
 <ul>
 <li>排序后利用双指针</li>
 </ul>
@@ -2899,9 +2899,9 @@
 </blockquote>
 <hr></hr>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2952,7 +2952,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_算法基础","level":"1.3.2.2","depth":3,"next":{"title":"03_函数的增长","level":"1.3.2.3","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/03_函数的增长.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/03_函数的增长.md","articles":[]},"previous":{"title":"01_算法在计算中的作用","level":"1.3.2.1","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/01_算法在计算中的作用.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/01_算法在计算中的作用.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/02_算法基础.md","mtime":"2026-06-25T14:57:48.840Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_算法基础","level":"1.3.2.2","depth":3,"next":{"title":"03_函数的增长","level":"1.3.2.3","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/03_函数的增长.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/03_函数的增长.md","articles":[]},"previous":{"title":"01_算法在计算中的作用","level":"1.3.2.1","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/01_算法在计算中的作用.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/01_算法在计算中的作用.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/02_算法基础.md","mtime":"2026-08-02T03:59:36.332Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2668,7 +2668,7 @@
 <li><em>E</em>：边的集合，若两个节点<em>v</em>1和<em>v</em>2之间能<strong>直接通信</strong>，则(<em>v</em>1,<em>v</em>2)∈<em>E</em>。</li>
 </ul>
 <p>拓扑控制的核心思路是：<strong>通过 “合理取舍” 节点和链路，构建优化的拓扑结构</strong></p>
-<p>从而解决<strong>节点密集部署、能量有限、资源受限</strong>，原始的密集拓扑会带来三大核心问题：媒体访问冲突，路由效率低下，能量浪费严重</p>
+<p>从而解决<strong>节点密集部署、能量有限、资源受限</strong>带来的问题。原始的密集拓扑会带来三大核心问题：媒体访问冲突，路由效率低下，能量浪费严重</p>
 <p>拓扑控制没有明确的对应层次，部署于<strong>媒体访问控制层（MAC）和网络层（ROUTING）之间</strong>：</p>
 <ul>
 <li>从 MAC 层获取邻居节点消息，用于维护拓扑；</li>
@@ -2682,7 +2682,7 @@
 </ul>
 <h2 id="wsn拓扑结构"><a name="wsn拓扑结构" class="anchor-navigation-ex-anchor" href="#wsn拓扑结构"><i class="fa fa-link" aria-hidden="true"></i></a>WSN拓扑结构</h2>
 <p>WSN（无线传感器网络）的拓扑结构是网络功能实现的基础框架，核心按 “节点功能分工” 和 “结构层次” 分为<strong>平面网络结构</strong>和<strong>层次网络结构</strong>两大类</p>
-<p>总的来说，两类拓扑结构的本质区别的是<strong>节点是否有功能差异</strong>：</p>
+<p>总的来说，两类拓扑结构的本质区别是<strong>节点是否有功能差异</strong>：</p>
 <ul>
 <li>平面网络：所有节点 “身份平等、功能一致”，无主次之分；</li>
 <li><p>层次网络：节点 “身份有别、功能分工”，分为核心节点和普通节点，形成上下层级。</p>
@@ -2789,7 +2789,7 @@
 </ol>
 <h3 id="平面网络拓扑控制：功率控制"><a name="平面网络拓扑控制：功率控制" class="anchor-navigation-ex-anchor" href="#平面网络拓扑控制：功率控制"><i class="fa fa-link" aria-hidden="true"></i></a>平面网络拓扑控制：功率控制</h3>
 <p>平面网络中，所有节点功能对等、无主次之分，功率控制是其核心拓扑控制策略 —— 本质是 “动态调功率、保连通、省能耗”</p>
-<p>功率控制（也称功率分配问题）的核心逻辑的是：</p>
+<p>功率控制（也称功率分配问题）的核心逻辑是：</p>
 <ul>
 <li>节点不始终用最大功率通信，而是<strong>根据实际需求动态调整发射功率</strong>；</li>
 <li>在保证网络所有节点连通的前提下，让整个网络的能耗最小，从而延长网络生存时间；</li>
@@ -2930,7 +2930,7 @@
 </tbody>
 </table>
 <p>对于 LMN而言</p>
-<p>与 LMN 同属 “基于节点度的功率控制算法”，流程高度相似，核心差异仅在于<strong>邻居数（NodeResp）的计算策略</strong></p>
+<p>与 LMA 同属 “基于节点度的功率控制算法”，流程高度相似，核心差异仅在于<strong>邻居数（NodeResp）的计算策略</strong></p>
 <p>一是<code>LifeAckMsg</code>内容还包括自己的邻居节点数；二是NodeResp 计算方式为收集所有邻居的 “邻居数”，取平均值作为自身的<code>NodeResp</code>（即 “邻居的平均邻居数”）</p>
 <p>LMA 的关键参数是 “<strong>邻居数上下限</strong>”，其设置可参考 F.Xue 和 P.R.Kumar 在 2004 年提出的 “网络连通性临界值”（即 “Magic Number”），该结论基于<strong>网络对称</strong>（节点通信半径相同、均匀部署）的前提：节点数为<code>n</code></p>
 <ul>
@@ -2955,7 +2955,7 @@
 <li>簇头百分比<em>p</em>：预设的每轮簇头占总节点数的比例（如 5%~10%），决定簇的数量与规模；</li>
 <li>选举周期：[1/<em>p</em>]轮，确保每个节点在一个周期内均有机会成为簇头；</li>
 <li>当前轮数<em>r</em>：标识当前处于哪个选举轮次；</li>
-<li>未当选节点集合<em>Gr</em>：当前轮次中从未担任过簇头的节点集合（保证轮任公平性）；</li>
+<li>未当选节点集合<em>Gr</em>：当前轮次中从未担任过簇头的节点集合（保证轮换公平性）；</li>
 <li>阈值<em>T</em>(<em>n</em>)：节点成为簇头的判定标准，仅节点随机生成的 0~1 之间的数<strong>小于<em>T</em>(<em>n</em>)</strong>时，可当选簇头。</li>
 </ul>
 <p>其中阈值的计算：</p>
@@ -2984,7 +2984,7 @@
 <hr></hr>
 <h4 id="gaf-算法（geographical-adaptive-fidelity）"><a name="gaf-算法（geographical-adaptive-fidelity）" class="anchor-navigation-ex-anchor" href="#gaf-算法（geographical-adaptive-fidelity）"><i class="fa fa-link" aria-hidden="true"></i></a>GAF 算法（Geographical Adaptive Fidelity）</h4>
 <p>GAF 是一种基于节点地理位置的 WSN 分簇拓扑控制算法，核心创新是 “虚拟单元格划分 + 节点休眠机制”，通过精准筛选活动节点（簇头），最大化降低网络能耗</p>
-<p>前提：节点位置，检测区域位置，节点通信半径相同，网络密集</p>
+<p>前提：节点位置已知，监测区域位置已知，节点通信半径相同，网络密集</p>
 <p>GAF 的核心是 “空间复用 + 休眠节能”，通过两步实现：</p>
 <ol>
 <li>按地理位置划分 “<strong>虚拟单元格</strong>”：将整个监测区域分割为大小均匀的正方形单元格，确保相邻单元格内的节点可直接通信（避免簇间断连）；</li>
@@ -3117,14 +3117,14 @@
 </blockquote>
 <h5 id="4-色分簇算法（新增暗灰）"><a name="4-色分簇算法（新增暗灰）" class="anchor-navigation-ex-anchor" href="#4-色分簇算法（新增暗灰）"><i class="fa fa-link" aria-hidden="true"></i></a>4 色分簇算法（新增暗灰）</h5>
 <p><strong>更精准地控制簇头分布、避免簇头密集 / 覆盖盲区</strong></p>
-<p>简单来说，暗灰节点就是三色分簇算法中<strong>白色节点收到灰色节点的 TDR中等待过程的状态</strong>，根据等待期间的事件判断最后的颜色</p>
+<p>简单来说，暗灰节点就是三色分簇算法中<strong>白色节点收到灰色节点的 TDR 后处于等待过程中的状态</strong>，根据等待期间的事件判断最后的颜色</p>
 <p>暗灰 ：已被发现（收到 TDR），但未被黑色节点直接覆盖（与黑色节点 2 跳距离）的过渡节点，介于白色和灰色之间</p>
 <p>其中暗灰的行为：广播 TDR、启动等待定时器，根据定时器结果转换状态（收到黑色TDR-&gt;灰色，超时-&gt;黑色）</p>
 <p><img src="assets/image-20260104230029268.png" alt="image-20260104230029268" style="zoom: 67%;"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3175,7 +3175,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"05_拓扑控制","level":"1.10.5","depth":2,"next":{"title":"06_通信标准","level":"1.10.6","depth":2,"path":"docs/无线传感器网络/06_通信标准.md","ref":"docs/无线传感器网络/06_通信标准.md","articles":[]},"previous":{"title":"04_路由协议","level":"1.10.4","depth":2,"path":"docs/无线传感器网络/04_路由协议.md","ref":"docs/无线传感器网络/04_路由协议.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/05_拓扑控制.md","mtime":"2026-06-25T14:57:49.148Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"05_拓扑控制","level":"1.10.5","depth":2,"next":{"title":"06_通信标准","level":"1.10.6","depth":2,"path":"docs/无线传感器网络/06_通信标准.md","ref":"docs/无线传感器网络/06_通信标准.md","articles":[]},"previous":{"title":"04_路由协议","level":"1.10.4","depth":2,"path":"docs/无线传感器网络/04_路由协议.md","ref":"docs/无线传感器网络/04_路由协议.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/05_拓扑控制.md","mtime":"2026-08-02T03:59:36.732Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

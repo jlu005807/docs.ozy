@@ -2671,7 +2671,7 @@
 <li>导航：确定<strong>自己</strong>在系统中的位置；</li>
 <li>跟踪：确定<strong>目标</strong>在系统中的位置。</li>
 </ul>
-<p>全球导航卫星系统（GNSS，如北斗、GPS）虽成熟，但在 WSN 场景中存在明显局限：成本大功耗高，同时环境受限，仅适用于无遮挡的室外环境</p>
+<p>全球导航卫星系统（GNSS，如北斗、GPS）虽成熟，但在 WSN 场景中存在明显局限：成本大、功耗高，同时环境受限，仅适用于无遮挡的室外环境</p>
 <p>WSN 需要专门的节点定位机制 —— 尤其当节点随机部署时，必须先确定节点位置，才能精准定位其监测的事件。</p>
 <h2 id="定位技术的关键指标"><a name="定位技术的关键指标" class="anchor-navigation-ex-anchor" href="#定位技术的关键指标"><i class="fa fa-link" aria-hidden="true"></i></a>定位技术的关键指标</h2>
 <ul>
@@ -2713,7 +2713,7 @@
 <li>锚节点密度：单位空间内锚节点（已知位置的参考节点）数量，直接影响部署成本和网络扩展性；</li>
 <li>鲁棒性：抵抗环境时变性（如温湿度变化）和节点能量消耗的能力。</li>
 </ul>
-<p>所以WSN的定位算法需要满足能量高效，鲁棒性，自组织性以及分布计算的特点</p>
+<p>所以WSN的定位算法需要具备能量高效、鲁棒性、自组织性以及分布式计算的特点</p>
 <h2 id="计算节点位置的三大基本方法"><a name="计算节点位置的三大基本方法" class="anchor-navigation-ex-anchor" href="#计算节点位置的三大基本方法"><i class="fa fa-link" aria-hidden="true"></i></a>计算节点位置的三大基本方法</h2>
 <p>未知节点通过锚节点信息计算自身位置，核心有三种经典方法，各有适用场景：</p>
 <h3 id="三边定位法（trilateration）"><a name="三边定位法（trilateration）" class="anchor-navigation-ex-anchor" href="#三边定位法（trilateration）"><i class="fa fa-link" aria-hidden="true"></i></a>三边定位法（Trilateration）</h3>
@@ -2757,8 +2757,8 @@
 </ol>
 <p>按定位先后次序分类</p>
 <ul>
-<li>递增式定位（Incremental）：从信标节点附近的节点开始定位，逐步向外延伸，缺点是误差会累计传播；</li>
-<li>并发式定位（Concurrent）：所有节点同时计算位置，避免误差累计，效率更高。</li>
+<li>递增式定位（Incremental）：从信标节点附近的节点开始定位，逐步向外延伸，缺点是误差会累积传播；</li>
+<li>并发式定位（Concurrent）：所有节点同时计算位置，避免误差累积，效率更高。</li>
 </ul>
 <h3 id="基于通信距离的定位技术-range-based-location"><a name="基于通信距离的定位技术-range-based-location" class="anchor-navigation-ex-anchor" href="#基于通信距离的定位技术-range-based-location"><i class="fa fa-link" aria-hidden="true"></i></a>基于通信距离的定位技术 Range-based Location</h3>
 <p>这类技术的核心是精准测量节点间距离或方位，四大主流技术各有特点：</p>
@@ -2771,7 +2771,7 @@
 </ul>
 <blockquote>
 <p>[!tip]</p>
-<p>在一个TOA测距系统中，假设网络的节点时钟频率是32KHZ，设声音的速度是340m/s。问： 在网络时间完全同步的情况下，测距的精度约为0.01米，即传播速度/频率，或者传播速度*周期</p>
+<p>在一个TOA测距系统中，假设网络的节点时钟频率是32kHz，设声音的速度是340m/s。问： 在网络时间完全同步的情况下，测距的精度约为0.01米，即传播速度/频率，或者传播速度*周期</p>
 </blockquote>
 <p><img src="assets/image-20260105153355797.png" alt="image-20260105153355797" style="zoom: 25%;"></img></p>
 <h4 id="tdoa（time-difference-of-arrival，到达时间差）"><a name="tdoa（time-difference-of-arrival，到达时间差）" class="anchor-navigation-ex-anchor" href="#tdoa（time-difference-of-arrival，到达时间差）"><i class="fa fa-link" aria-hidden="true"></i></a>TDOA（Time Difference of Arrival，到达时间差）</h4>
@@ -2799,14 +2799,14 @@
 <p><img src="assets/image-20260105154112982.png" alt="image-20260105154112982"></img></p>
 <h3 id="无需通信距离的定位技术-range-free-location"><a name="无需通信距离的定位技术-range-free-location" class="anchor-navigation-ex-anchor" href="#无需通信距离的定位技术-range-free-location"><i class="fa fa-link" aria-hidden="true"></i></a>无需通信距离的定位技术 Range-free Location</h3>
 <p>这类算法无需测距，适配低成本、大规模 WSN 场景</p>
-<p>利用重叠区域的连通性定位，并且通信距离有限，以及锚节点的周期广播，位置节点接收到广播后近似确定大致范围</p>
+<p>利用重叠区域的连通性定位，并且通信距离有限，以及锚节点的周期广播，未知节点接收到广播后近似确定大致范围</p>
 <h4 id="质心算法（centroid-algorithm）"><a name="质心算法（centroid-algorithm）" class="anchor-navigation-ex-anchor" href="#质心算法（centroid-algorithm）"><i class="fa fa-link" aria-hidden="true"></i></a>质心算法（Centroid Algorithm）</h4>
 <ul>
 <li><p>将未知节点的位置估算为其接收到信号的锚节点所构成多边形的几何中心；</p>
 </li>
 <li><p>锚节点周期性广播包含<strong>自身 ID 和位置</strong>的信标分组；未知节点接收足够数量（超过阈值 k）的锚节点信号后，计算这些锚节点的质心；</p>
 </li>
-<li><p>若接收到接收 N 个锚节点的信号，未知节点坐标为：</p>
+<li><p>若接收到 N 个锚节点的信号，未知节点坐标为：</p>
 <p><img src="assets/image-20260105154507140.png" alt="image-20260105154507140"></img></p>
 </li>
 </ul>
@@ -2834,9 +2834,9 @@
 </ul>
 <p>硬件要求低、实现简单；但用跳段距离代替直线距离，存在一定误差。</p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2887,7 +2887,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"07_定位技术","level":"1.10.7","depth":2,"next":{"title":"08_时间同步技术","level":"1.10.8","depth":2,"path":"docs/无线传感器网络/08_时间同步技术.md","ref":"docs/无线传感器网络/08_时间同步技术.md","articles":[]},"previous":{"title":"06_通信标准","level":"1.10.6","depth":2,"path":"docs/无线传感器网络/06_通信标准.md","ref":"docs/无线传感器网络/06_通信标准.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/07_定位技术.md","mtime":"2026-06-25T14:57:49.148Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"07_定位技术","level":"1.10.7","depth":2,"next":{"title":"08_时间同步技术","level":"1.10.8","depth":2,"path":"docs/无线传感器网络/08_时间同步技术.md","ref":"docs/无线传感器网络/08_时间同步技术.md","articles":[]},"previous":{"title":"06_通信标准","level":"1.10.6","depth":2,"path":"docs/无线传感器网络/06_通信标准.md","ref":"docs/无线传感器网络/06_通信标准.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/07_定位技术.md","mtime":"2026-08-02T03:59:36.732Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

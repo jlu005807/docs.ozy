@@ -2710,7 +2710,7 @@
 </ul>
 <h1 id="2-说明冯诺依曼体系结构的特点。"><a name="2-说明冯诺依曼体系结构的特点。" class="anchor-navigation-ex-anchor" href="#2-说明冯诺依曼体系结构的特点。"><i class="fa fa-link" aria-hidden="true"></i></a>2. 说明冯诺依曼体系结构的特点。</h1>
 <ul>
-<li>五大部件：运算器，存储器，控制器，I/O设备</li>
+<li>五大部件：运算器，存储器，控制器，输入设备，输出设备</li>
 <li>运算器为中心</li>
 <li>指令和数据用二进制表示，同等地位存于存储器</li>
 <li>指令由操作码和地址码组成，顺序执行</li>
@@ -2718,36 +2718,36 @@
 <h1 id="3-什么是机器字长、指令字长、存储字长"><a name="3-什么是机器字长、指令字长、存储字长" class="anchor-navigation-ex-anchor" href="#3-什么是机器字长、指令字长、存储字长"><i class="fa fa-link" aria-hidden="true"></i></a>3. 什么是机器字长、指令字长、存储字长?</h1>
 <ul>
 <li>机器字长：CPU一次能处理的数据位数，与寄存器位数有关</li>
-<li>指令字长：计算机指令所占用的位数，取决于操作码长度，操作码地址长度和个数</li>
-<li>存储字长：MDR一个存储单元存储的二进制代码的位数</li>
+<li>指令字长：计算机指令所占用的位数，取决于操作码长度，操作数地址长度和个数</li>
+<li>存储字长：一个存储单元存储的二进制代码的位数，与MDR的位数相等</li>
 </ul>
 <h1 id="4系统总线包括哪三类？起到什么作用？"><a name="4系统总线包括哪三类？起到什么作用？" class="anchor-navigation-ex-anchor" href="#4系统总线包括哪三类？起到什么作用？"><i class="fa fa-link" aria-hidden="true"></i></a>4.系统总线包括哪三类？起到什么作用？</h1>
 <p>分为数据总线，地址总线，控制总线</p>
 <ul>
 <li>数据总线：传输数据信息</li>
-<li>地址总线：数据地址或设备地址</li>
+<li>地址总线：传输数据地址或设备地址</li>
 <li>控制总线：发出控制信号</li>
 </ul>
 <h1 id="5-总线判优控制是解决什么问题的？总的来说可以分为哪两种方式？"><a name="5-总线判优控制是解决什么问题的？总的来说可以分为哪两种方式？" class="anchor-navigation-ex-anchor" href="#5-总线判优控制是解决什么问题的？总的来说可以分为哪两种方式？"><i class="fa fa-link" aria-hidden="true"></i></a>5. 总线判优控制是解决什么问题的？总的来说可以分为哪两种方式？</h1>
 <p>总线判优控制解决<strong>多个部件同时申请总线时的总线使用权分配问题</strong></p>
 <p>分为<strong>集中式和分布式</strong></p>
 <h1 id="6-集中式总线控制优先权仲裁方式有哪三种？各有什么特点？"><a name="6-集中式总线控制优先权仲裁方式有哪三种？各有什么特点？" class="anchor-navigation-ex-anchor" href="#6-集中式总线控制优先权仲裁方式有哪三种？各有什么特点？"><i class="fa fa-link" aria-hidden="true"></i></a>6. 集中式总线控制优先权仲裁方式有哪三种？各有什么特点？</h1>
-<p>集中式总线控制优先权仲裁方式有链式查询，计时器定时查询，独立请求三种</p>
+<p>集中式总线控制优先权仲裁方式有链式查询，计数器定时查询，独立请求三种</p>
 <ul>
 <li>链式查询：结构简单，易于扩充设备；电路故障敏感，优先级固定</li>
-<li>计时器定时查询：<strong>优先级设置灵活</strong>，对电路故障不那么敏感；控制较复杂</li>
+<li>计数器定时查询：<strong>优先级设置灵活</strong>，对电路故障不那么敏感；控制较复杂</li>
 <li>独立请求方式：响应时间快，优先次序灵活；控制逻辑复杂</li>
 </ul>
 <h1 id="7-简述总线周期的4个阶段。"><a name="7-简述总线周期的4个阶段。" class="anchor-navigation-ex-anchor" href="#7-简述总线周期的4个阶段。"><i class="fa fa-link" aria-hidden="true"></i></a>7. 简述总线周期的4个阶段。</h1>
 <p>总线周期分为申请分配，寻址，传数，结束四个阶段</p>
 <ul>
-<li><p><strong>申请分配</strong>：主模板申请总线使用，总线仲裁机构将<strong>总线使用权</strong>给某一申请者。</p>
+<li><p><strong>申请分配</strong>：主模块申请总线使用，总线仲裁机构将<strong>总线使用权</strong>给某一申请者。</p>
 </li>
 <li><p><strong>寻址</strong>：主模块通过总线发出本次要访问的从模块（或从设备）的地址及有关命令，启动从模块。</p>
 </li>
 <li><p><strong>传数</strong>：主模块和从模块进行<strong>数据交换</strong></p>
 </li>
-<li><p><strong>结束</strong>：从总线撤除主模板信息，让出总线使用权</p>
+<li><p><strong>结束</strong>：从总线撤除主模块信息，让出总线使用权</p>
 </li>
 </ul>
 <h1 id="8-总线通信控制是解决什么问题的？总的来说有哪几种控制方式？各自的特点是什么？"><a name="8-总线通信控制是解决什么问题的？总的来说有哪几种控制方式？各自的特点是什么？" class="anchor-navigation-ex-anchor" href="#8-总线通信控制是解决什么问题的？总的来说有哪几种控制方式？各自的特点是什么？"><i class="fa fa-link" aria-hidden="true"></i></a>8. 总线通信控制是解决什么问题的？总的来说有哪几种控制方式？各自的特点是什么？</h1>
@@ -2757,7 +2757,7 @@
 <li>同步通信：统一时标，强制性同步</li>
 <li>异步通信：允许各模块速度的不一致性，采用应答方式（握手方式）</li>
 <li>半同步通信：同步异步结合</li>
-<li>分离式通信：各模板需要申请，限定时间同步传送信息，准备数据不占用总线，控制复杂</li>
+<li>分离式通信：各模块需要申请，限定时间同步传送信息，准备数据不占用总线，控制复杂</li>
 </ul>
 <h1 id="9-串行传输和并行传输有何区别？各适用于什么场合？"><a name="9-串行传输和并行传输有何区别？各适用于什么场合？" class="anchor-navigation-ex-anchor" href="#9-串行传输和并行传输有何区别？各适用于什么场合？"><i class="fa fa-link" aria-hidden="true"></i></a>9. 串行传输和并行传输有何区别？各适用于什么场合？</h1>
 <ul>
@@ -2769,7 +2769,7 @@
 </li>
 <li><p>并行传输：</p>
 <ul>
-<li>数组在<strong>多条并行 1 位宽</strong>的传输线上，同时由源传送到目的地。</li>
+<li>数据在<strong>多条并行 1 位宽</strong>的传输线上，同时由源传送到目的地。</li>
 <li>成本高，速度快，适合<strong>近距离</strong>数据传输</li>
 </ul>
 </li>
@@ -2782,7 +2782,7 @@
 <h1 id="11-从实现技术的角度，试比较sram和dram。"><a name="11-从实现技术的角度，试比较sram和dram。" class="anchor-navigation-ex-anchor" href="#11-从实现技术的角度，试比较sram和dram。"><i class="fa fa-link" aria-hidden="true"></i></a>11. 从实现技术的角度，试比较SRAM和DRAM。</h1>
 <ul>
 <li>SRAM：用触发器工作原理存储信息，断电易失信息，不需要刷新，速度快成本高</li>
-<li>DRAM：用电容存储电荷原理寄存信息，需要刷新，集成度高，功耗高，速度较慢</li>
+<li>DRAM：用电容存储电荷原理寄存信息，需要刷新，集成度高，功耗低，速度较慢</li>
 </ul>
 <h1 id="12-存储芯片内的地址译码方式有几种？各自特点及应用场合？"><a name="12-存储芯片内的地址译码方式有几种？各自特点及应用场合？" class="anchor-navigation-ex-anchor" href="#12-存储芯片内的地址译码方式有几种？各自特点及应用场合？"><i class="fa fa-link" aria-hidden="true"></i></a>12. 存储芯片内的地址译码方式有几种？各自特点及应用场合？</h1>
 <p>有线选法和重合法两种</p>
@@ -2820,10 +2820,10 @@
 </ul>
 <h1 id="17-什么是多体并行存储器？有哪两种存储体编址方式，各自有什么特点？"><a name="17-什么是多体并行存储器？有哪两种存储体编址方式，各自有什么特点？" class="anchor-navigation-ex-anchor" href="#17-什么是多体并行存储器？有哪两种存储体编址方式，各自有什么特点？"><i class="fa fa-link" aria-hidden="true"></i></a>17. 什么是多体并行存储器？有哪两种存储体编址方式，各自有什么特点？</h1>
 <ul>
-<li>多体并行系统就是采用<strong>多体模块组成的存储器</strong>。每个模块有相同的容量和存取速度，各模块各自都有独立的地址寄存器(MAR)、数据寄存器(MDR)、地址译码、驱动电路和读/写电路，他们能并行工作，又能交叉工作。</li>
-<li>两种存储体编址方式：<strong>高位交叉编址</strong>和<strong>地位交叉编址</strong></li>
-<li>高位交叉：高位表示体位，低位表示体内地址，顺序存储</li>
-<li>低位交叉：低位地址表示<strong>体位</strong>，高位地址为<strong>体内地址</strong>，<strong>模M编址</strong>，交叉存储</li>
+<li>多体并行系统就是采用<strong>多体模块组成的存储器</strong>。每个模块有相同的容量和存取速度，各模块各自都有独立的地址寄存器(MAR)、数据寄存器(MDR)、地址译码、驱动电路和读/写电路，它们既能并行工作，又能交叉工作。</li>
+<li>两种存储体编址方式：<strong>高位交叉编址</strong>和<strong>低位交叉编址</strong></li>
+<li>高位交叉：高位表示体号，低位表示体内地址，顺序存储</li>
+<li>低位交叉：低位地址表示<strong>体号</strong>，高位地址为<strong>体内地址</strong>，<strong>模M编址</strong>，交叉存储</li>
 </ul>
 <h1 id="18-cache、主存和辅存构成的三级存储系统分别的目的是什么？设计依据是？"><a name="18-cache、主存和辅存构成的三级存储系统分别的目的是什么？设计依据是？" class="anchor-navigation-ex-anchor" href="#18-cache、主存和辅存构成的三级存储系统分别的目的是什么？设计依据是？"><i class="fa fa-link" aria-hidden="true"></i></a>18. Cache、主存和辅存构成的三级存储系统分别的目的是什么？设计依据是？</h1>
 <p><strong>Cache-主存层次</strong>：</p>
@@ -2839,7 +2839,7 @@
 <ul>
 <li>解决存储系统的容量问题</li>
 <li>依据<ul>
-<li>辅存的速度比主存的速度低，而且不能和 CPU 直接交换信息，但它的<strong>容量比主存大得多</strong>，可以存放大量暂时未使用得信息。</li>
+<li>辅存的速度比主存的速度低，而且不能和 CPU 直接交换信息，但它的<strong>容量比主存大得多</strong>，可以存放大量暂时未使用的信息。</li>
 </ul>
 </li>
 </ul>
@@ -2889,16 +2889,16 @@
 <li>因素：<strong>访问Cache的时间、失效率、失效开销</strong></li>
 <li>强制性失效：<strong>增加块大小、预取</strong></li>
 <li>容量失效：<strong>增加容量</strong></li>
-<li>冲突失效：<strong>提高相关联</strong></li>
+<li>冲突失效：<strong>提高相联度</strong></li>
 </ul>
 <h1 id="24-io地址码的编制方式有哪两种？"><a name="24-io地址码的编制方式有哪两种？" class="anchor-navigation-ex-anchor" href="#24-io地址码的编制方式有哪两种？"><i class="fa fa-link" aria-hidden="true"></i></a>24. I/O地址码的编制方式有哪两种？</h1>
 <ul>
-<li><strong>统一编码</strong>：将I/O地址看作存储器地址的一部分</li>
-<li><strong>不统一编码</strong>： I/O 地址和存储器地址是分开的</li>
+<li><strong>统一编址</strong>：将I/O地址看作存储器地址的一部分</li>
+<li><strong>不统一编址</strong>： I/O 地址和存储器地址是分开的</li>
 </ul>
 <h1 id="25-io与主机交换信息有哪几种控制方式？各有何特点？"><a name="25-io与主机交换信息有哪几种控制方式？各有何特点？" class="anchor-navigation-ex-anchor" href="#25-io与主机交换信息有哪几种控制方式？各有何特点？"><i class="fa fa-link" aria-hidden="true"></i></a>25. I/O与主机交换信息有哪几种控制方式？各有何特点？</h1>
 <p><strong>程序查询方式</strong>：<a href="https://so.csdn.net/so/search?q=CPU&amp;spm=1001.2101.3001.7020" target="_blank">CPU</a>和I/O<strong>串行</strong>工作，<strong>踏步等待</strong>。</p>
-<p><strong>程序中断方式</strong>：CPU和I/O<strong>并行</strong>工作，没有踏步等待现象，进行<strong>中断现行程序</strong>。</p>
+<p><strong>程序中断方式</strong>：CPU和I/O<strong>并行</strong>工作，没有踏步等待现象，但需要<strong>中断现行程序</strong>。</p>
 <p><strong>DMA方式</strong>：CPU和I/O<strong>并行</strong>工作，主存和I/O之间有一条<strong>直接数据通道</strong>，不中断现行程序，<strong>周期挪用</strong>（周期窃取）方式。</p>
 <h1 id="26-io接口有什么作用。"><a name="26-io接口有什么作用。" class="anchor-navigation-ex-anchor" href="#26-io接口有什么作用。"><i class="fa fa-link" aria-hidden="true"></i></a>26. I/O接口有什么作用。</h1>
 <ol>
@@ -2907,7 +2907,7 @@
 <li>数据串-并格式转换</li>
 <li>电平转换</li>
 <li>传送控制命令</li>
-<li>反应设备的状态</li>
+<li>反映设备的状态</li>
 </ol>
 <h1 id="27-程序查询方式和程序中断方式都由程序实现外围设备的输入输出，它们有何不同？"><a name="27-程序查询方式和程序中断方式都由程序实现外围设备的输入输出，它们有何不同？" class="anchor-navigation-ex-anchor" href="#27-程序查询方式和程序中断方式都由程序实现外围设备的输入输出，它们有何不同？"><i class="fa fa-link" aria-hidden="true"></i></a>27. 程序查询方式和程序中断方式都由程序实现外围设备的输入输出，它们有何不同？</h1>
 <ul>
@@ -2921,16 +2921,16 @@
 <li><strong>接口启动输入设备</strong>开始工作</li>
 <li>输入设备将数据<strong>送入数据缓冲寄存器</strong></li>
 <li>输入设备向接口<strong>发出“设备工作结束”信号</strong>，标志设备准备就绪</li>
-<li>当设备准备就绪(D=1)，且本设备<strong>未被屏蔽(MASK=O)</strong>时，在指令执行阶段的结束时刻，由 CPU <strong>发出中断查询信号</strong></li>
-<li>设备中断请求触发器 INTR 被置为“1”'，标志设备向 CPU 提出中断请求。与此同时，INTR 送至排队器，进行<strong>中断判优</strong></li>
-<li>若 CPU 允许中断(EINT=1)，设备又被排队选中，即进入中断相应阶段，由<strong>中断响应</strong>信号 INTA 将排队器输出送至编码器形成向量地址</li>
+<li>当设备准备就绪(D=1)，且本设备<strong>未被屏蔽(MASK=0)</strong>时，在指令执行阶段的结束时刻，由 CPU <strong>发出中断查询信号</strong></li>
+<li>设备中断请求触发器 INTR 被置为“1”，标志设备向 CPU 提出中断请求。与此同时，INTR 送至排队器，进行<strong>中断判优</strong></li>
+<li>若 CPU 允许中断(EINT=1)，设备又被排队选中，即进入中断响应阶段，由<strong>中断响应</strong>信号 INTA 将排队器输出送至编码器形成向量地址</li>
 <li><strong>向量地址送至 PC</strong>，作为下一条指令的地址</li>
 <li>由于向量地址中存放的是一条无条件转移指令，故这条指令执行结束后即无条件转至该设备的服务程序入口地址，开始执行<strong>中断服务</strong>程序，进入中断服务阶段，进行数据交换</li>
 <li>中断服务程序的最后一条指令是中断返回指令，当其执行结束后，即<strong>中断返回</strong>至原程序的断点处。</li>
 <li>至此，一个完整的程序中断处理过程即告结束</li>
 </ul>
 <h1 id="29在dma方式中有没有中断请求，为什么？dma接口电路中应设置哪些硬件。"><a name="29在dma方式中有没有中断请求，为什么？dma接口电路中应设置哪些硬件。" class="anchor-navigation-ex-anchor" href="#29在dma方式中有没有中断请求，为什么？dma接口电路中应设置哪些硬件。"><i class="fa fa-link" aria-hidden="true"></i></a>29.在DMA方式中有没有中断请求，为什么？DMA接口电路中应设置哪些硬件。</h1>
-<p>有。当字计数器溢出（全为0）时，由“溢出信号”通过中断机构向CPU提出中断请求，<strong>表示数据交换完毕</strong>，请求CPU作DMA操作的<strong>后处理</strong>，。</p>
+<p>有。当字计数器溢出（全为0）时，由“溢出信号”通过中断机构向CPU提出中断请求，<strong>表示数据交换完毕</strong>，请求CPU作DMA操作的<strong>后处理</strong>。</p>
 <p><strong>主存地址寄存器（AR），字计数器（WC），数据缓冲寄存器（BR），</strong></p>
 <p><strong>DMA控制逻辑，中断机构，设备地址寄存器（DAR）。</strong></p>
 <h1 id="30-dma方式中的中断请求和程序中断中的中断请求有何区别？"><a name="30-dma方式中的中断请求和程序中断中的中断请求有何区别？" class="anchor-navigation-ex-anchor" href="#30-dma方式中的中断请求和程序中断中的中断请求有何区别？"><i class="fa fa-link" aria-hidden="true"></i></a>30. DMA方式中的中断请求和程序中断中的中断请求有何区别？</h1>
@@ -2947,7 +2947,7 @@
 <h1 id="32简述dma的工作过程。"><a name="32简述dma的工作过程。" class="anchor-navigation-ex-anchor" href="#32简述dma的工作过程。"><i class="fa fa-link" aria-hidden="true"></i></a>32.简述DMA的工作过程。</h1>
 <ol>
 <li><strong>预处理</strong>：通过几条输入输出指令通知DMA控制逻辑传送方向，设备地址，主存地址，传送字数</li>
-<li><strong>数据传送</strong>：若允许传送，则主存地址送总线，数据送I/O设备（或主存），修改主存地址，修改字计数器。若数据传送接送，则向CPU<strong>申请程序中断</strong>。</li>
+<li><strong>数据传送</strong>：若允许传送，则主存地址送总线，数据送I/O设备（或主存），修改主存地址，修改字计数器。若数据传送结束，则向CPU<strong>申请程序中断</strong>。</li>
 <li><strong>后处理</strong>：中断服务程序做DMA结束后处理。</li>
 </ol>
 <h1 id="33-dma接口的类型有哪几种？"><a name="33-dma接口的类型有哪几种？" class="anchor-navigation-ex-anchor" href="#33-dma接口的类型有哪几种？"><i class="fa fa-link" aria-hidden="true"></i></a>33. DMA接口的类型有哪几种？</h1>
@@ -2965,7 +2965,7 @@
 <h1 id="35说明浮点乘除法运算的基本步骤。"><a name="35说明浮点乘除法运算的基本步骤。" class="anchor-navigation-ex-anchor" href="#35说明浮点乘除法运算的基本步骤。"><i class="fa fa-link" aria-hidden="true"></i></a>35.说明浮点乘/除法运算的基本步骤。</h1>
 <ol>
 <li>阶码采用定点<strong>加减运算</strong></li>
-<li>尾数乘数同<strong>定点运算</strong></li>
+<li>尾数乘除同<strong>定点运算</strong></li>
 <li>尾数规格化</li>
 <li>尾数舍入</li>
 <li>阶码判溢出</li>
@@ -2979,7 +2979,7 @@
 <ul>
 <li>立即寻址：A是操作数本身</li>
 <li>直接寻址：<code>EA = A</code></li>
-<li>隐含寻址：隐含在操作码或某个寄存器中</li>
+<li>隐含寻址：操作数地址隐含在操作码或某个寄存器中</li>
 <li>间接寻址：<code>EA = (A)</code></li>
 <li>寄存器寻址：<code>EA = R</code></li>
 <li>寄存器间接寻址：<code>EA = (Ri)</code></li>
@@ -2990,7 +2990,7 @@
 </ul>
 <h1 id="38-指令中有哪些字段？各有何作用？如何确定各字段的位数？"><a name="38-指令中有哪些字段？各有何作用？如何确定各字段的位数？" class="anchor-navigation-ex-anchor" href="#38-指令中有哪些字段？各有何作用？如何确定各字段的位数？"><i class="fa fa-link" aria-hidden="true"></i></a>38. 指令中有哪些字段？各有何作用？如何确定各字段的位数？</h1>
 <ul>
-<li><p>指令通常由<strong>操作码和地址码</strong>组成，同时因为数据寻址方式种类较多，中必须设一字段来指明属千哪一种寻址方式，所以指令也可以分为<strong>操作码字段、寻址特征字段和地址码字段</strong></p>
+<li><p>指令通常由<strong>操作码和地址码</strong>组成，同时因为数据寻址方式种类较多，指令中必须设一字段来指明属于哪一种寻址方式，所以指令也可以分为<strong>操作码字段、寻址特征字段和地址码字段</strong></p>
 </li>
 <li><p><strong>操作码</strong>：<strong>指明该指令所要完成的操作</strong></p>
 </li>
@@ -3025,12 +3025,12 @@
 <h1 id="40-请简述mips指令系统的r型、i型和j型指令格式，并举出指令实例。"><a name="40-请简述mips指令系统的r型、i型和j型指令格式，并举出指令实例。" class="anchor-navigation-ex-anchor" href="#40-请简述mips指令系统的r型、i型和j型指令格式，并举出指令实例。"><i class="fa fa-link" aria-hidden="true"></i></a>40. 请简述MIPS指令系统的R型、I型和J型指令格式，并举出指令实例。</h1>
 <ul>
 <li><strong>寄存器指令（R型指令）</strong>：<ul>
-<li><strong>操作数（6bits），两个源操作数寄存器（5bits共10bits)，目的寄存器（5bits)，位移量(shamt)（5bits)，功能（6bits)</strong>。一般R型指令op为000000，由funct决定操作种类</li>
+<li><strong>操作码（6bits），两个源操作数寄存器（5bits共10bits)，目的寄存器（5bits)，位移量(shamt)（5bits)，功能（6bits)</strong>。一般R型指令op为000000，由funct决定操作种类</li>
 <li>add,sub</li>
 </ul>
 </li>
 <li><strong>立即数指令（I型指令）</strong>：<ul>
-<li><strong>操作数（6bits），源操作数寄存器（5bits)，目的寄存器（5bits),constant or address（16bits)</strong></li>
+<li><strong>操作码（6bits），源操作数寄存器（5bits)，目的寄存器（5bits),constant or address（16bits)</strong></li>
 <li>lw,sw,bne</li>
 </ul>
 </li>
@@ -3057,7 +3057,7 @@
 <li>多指令流、多数据流 MIMD</li>
 </ul>
 <h1 id="44-请简述程序局部性原理。"><a name="44-请简述程序局部性原理。" class="anchor-navigation-ex-anchor" href="#44-请简述程序局部性原理。"><i class="fa fa-link" aria-hidden="true"></i></a>44. 请简述程序局部性原理。</h1>
-<p><strong>程序执行时所访问的存储器地址相对地簇拥。</strong></p>
+<p><strong>程序执行时所访问的存储器地址相对地簇聚。</strong></p>
 <ul>
 <li><strong>程序的时间局部性</strong>：程序即将用到的信息很可能就是目前正在使用的信息。</li>
 <li><strong>程序的空间局部性</strong>：程序即将用到的信息很可能与目前正在使用的信息在空间上相邻或者临近。</li>
@@ -3089,7 +3089,7 @@
 <ul>
 <li>减少阻塞。</li>
 <li>能够处理一些在编译时情况不明的相关。</li>
-<li>能够使本来使面向某一流水线优化编译的代码在其他的流水线（动态调度）上也能高效地执行。</li>
+<li>能够使本来是面向某一流水线优化编译的代码在其他的流水线（动态调度）上也能高效地执行。</li>
 </ul>
 <h1 id="49-请简述tomasulo算法的基本思想，并分析其局限性。"><a name="49-请简述tomasulo算法的基本思想，并分析其局限性。" class="anchor-navigation-ex-anchor" href="#49-请简述tomasulo算法的基本思想，并分析其局限性。"><i class="fa fa-link" aria-hidden="true"></i></a>49. 请简述Tomasulo算法的基本思想，并分析其局限性。</h1>
 <ul>
@@ -3119,7 +3119,7 @@
 <h1 id="52请简述分支目标缓冲器btb的基本思想。"><a name="52请简述分支目标缓冲器btb的基本思想。" class="anchor-navigation-ex-anchor" href="#52请简述分支目标缓冲器btb的基本思想。"><i class="fa fa-link" aria-hidden="true"></i></a>52.请简述分支目标缓冲器BTB的基本思想。</h1>
 <p>将<strong>分支成功的分支指令地址和它的分支目标地址都放到一个缓冲区中保存起来</strong>，缓冲区以分支指令的地址作为标识。</p>
 <h1 id="53-请简述基于硬件的前瞻算法基本思想。"><a name="53-请简述基于硬件的前瞻算法基本思想。" class="anchor-navigation-ex-anchor" href="#53-请简述基于硬件的前瞻算法基本思想。"><i class="fa fa-link" aria-hidden="true"></i></a>53. 请简述基于硬件的前瞻算法基本思想。</h1>
-<p>按照<strong>分支预测结果</strong>继续取出、流出和执行后续的指令。指令的结果放到一个称为<strong>ROB（ReOrder Buffer）的缓冲器</strong>中。等到响应的指令得到“确认：（commit）（即确实是应该执行的）之后，才将结果写入寄存器或存储器。</p>
+<p>按照<strong>分支预测结果</strong>继续取出、流出和执行后续的指令。指令的结果放到一个称为<strong>ROB（ReOrder Buffer）的缓冲器</strong>中。等到相应的指令得到“确认”（commit）（即确实是应该执行的）之后，才将结果写入寄存器或存储器。</p>
 <h1 id="54-请在pvp、smp、mpp、dsm和cow中任选一种，简要描述其特点。"><a name="54-请在pvp、smp、mpp、dsm和cow中任选一种，简要描述其特点。" class="anchor-navigation-ex-anchor" href="#54-请在pvp、smp、mpp、dsm和cow中任选一种，简要描述其特点。"><i class="fa fa-link" aria-hidden="true"></i></a>54. 请在PVP、SMP、MPP、DSM和COW中任选一种，简要描述其特点。</h1>
 <ul>
 <li><p><strong>PVP，Parallel Vector Processor, 并行向量处理机</strong></p>
@@ -3183,7 +3183,7 @@
 <li>多地址空间非共享存储:MPP</li>
 </ul>
 <h1 id="55-什么是多处理机cache一致性问题？"><a name="55-什么是多处理机cache一致性问题？" class="anchor-navigation-ex-anchor" href="#55-什么是多处理机cache一致性问题？"><i class="fa fa-link" aria-hidden="true"></i></a>55. 什么是多处理机Cache一致性问题？</h1>
-<p>允许共享数据进入Cache，极可能出现多个处理器的Cache中都有同一存储块的副本，其中某个处理器对其Cache中的数据进行修改后，就会使得其<strong>修改后Cache中的数据与其他Cache中的数据不一致</strong>。</p>
+<p>允许共享数据进入Cache，就可能出现多个处理器的Cache中都有同一存储块的副本，其中某个处理器对其Cache中的数据进行修改后，就会使得其<strong>修改后Cache中的数据与其他Cache中的数据不一致</strong>。</p>
 <h1 id="56请简述监听式协议的原理。"><a name="56请简述监听式协议的原理。" class="anchor-navigation-ex-anchor" href="#56请简述监听式协议的原理。"><i class="fa fa-link" aria-hidden="true"></i></a>56.请简述监听式协议的原理。</h1>
 <p>每个Cache包含物理存储器中块的<strong>数据拷贝</strong>和各个块的<strong>共享状态信息</strong>。</p>
 <p>Cache通常<strong>连在共享存储器的总线</strong>上，当某个Cache需要访问存储器时，它会把请求放到总线上广播出去，其他各个Cache控制器通过监听总线来判断它们是否有总线上请求的数据块。如果有，就进行相应的操作。</p>
@@ -3200,16 +3200,16 @@
 <h1 id="59-请解释，在目录式协议中，什么是本地节点、宿主节点、远程节点和共享集合？（自学）"><a name="59-请解释，在目录式协议中，什么是本地节点、宿主节点、远程节点和共享集合？（自学）" class="anchor-navigation-ex-anchor" href="#59-请解释，在目录式协议中，什么是本地节点、宿主节点、远程节点和共享集合？（自学）"><i class="fa fa-link" aria-hidden="true"></i></a>59. 请解释，在目录式协议中，什么是本地节点、宿主节点、远程节点和共享集合？（自学）</h1>
 <p><strong>本地结点</strong>：发出访问请求的结点</p>
 <p><strong>宿主结点</strong>：包含所访问的存储单元及其目录项的结点</p>
-<p><strong>远程结点</strong>：Cache中拥有该块的副本</p>
+<p><strong>远程结点</strong>：其Cache中拥有该块副本的结点</p>
 <p><strong>共享集合</strong>：位向量记录拥有其副本的处理器的集合</p>
 <h1 id="60-请简述目录式协议中，目录的三种结构。（自学）"><a name="60-请简述目录式协议中，目录的三种结构。（自学）" class="anchor-navigation-ex-anchor" href="#60-请简述目录式协议中，目录的三种结构。（自学）"><i class="fa fa-link" aria-hidden="true"></i></a>60. 请简述目录式协议中，目录的三种结构。（自学）</h1>
 <p><strong>全映像目录</strong>：每一个目录项都包含一个N位（N为处理机的个数）的位向量，其每一位对应一个处理机</p>
-<p><strong>有限映像目录</strong>：采用位数固定的目录项目</p>
+<p><strong>有限映像目录</strong>：采用位数固定的目录项</p>
 <p><strong>链式目录</strong>：用一个目录指针链来表示共享集合。当一个数据块的副本数增加（或减少）时，其指针链表就跟着变长（或变短）。</p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:37
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3260,7 +3260,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"next":{"title":"操作系统","level":"1.6","depth":1,"path":"docs/Operating_System/README.md","ref":"docs/Operating_System/README.md","articles":[{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"path":"docs/Operating_System/07_虚拟存储器管理.md","ref":"docs/Operating_System/07_虚拟存储器管理.md","articles":[]},{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},{"title":"09_设备与IO管理","level":"1.6.9","depth":2,"path":"docs/Operating_System/09_设备与IO管理.md","ref":"docs/Operating_System/09_设备与IO管理.md","articles":[]},{"title":"review","level":"1.6.10","depth":2,"path":"docs/Operating_System/review.md","ref":"docs/Operating_System/review.md","articles":[]}]},"previous":{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识.md","ref":"docs/计算机组成原理/计算机组成原理基础知识.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","mtime":"2026-06-25T14:57:49.497Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"计算机组成原理基础知识（简答版）","level":"1.5.2","depth":2,"next":{"title":"操作系统","level":"1.6","depth":1,"path":"docs/Operating_System/README.md","ref":"docs/Operating_System/README.md","articles":[{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},{"title":"02_进程管理","level":"1.6.2","depth":2,"path":"docs/Operating_System/02_进程管理.md","ref":"docs/Operating_System/02_进程管理.md","articles":[]},{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"path":"docs/Operating_System/05_死锁与饥饿.md","ref":"docs/Operating_System/05_死锁与饥饿.md","articles":[]},{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"path":"docs/Operating_System/07_虚拟存储器管理.md","ref":"docs/Operating_System/07_虚拟存储器管理.md","articles":[]},{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},{"title":"09_设备与IO管理","level":"1.6.9","depth":2,"path":"docs/Operating_System/09_设备与IO管理.md","ref":"docs/Operating_System/09_设备与IO管理.md","articles":[]},{"title":"review","level":"1.6.10","depth":2,"path":"docs/Operating_System/review.md","ref":"docs/Operating_System/review.md","articles":[]}]},"previous":{"title":"计算机组成原理基础知识","level":"1.5.1","depth":2,"path":"docs/计算机组成原理/计算机组成原理基础知识.md","ref":"docs/计算机组成原理/计算机组成原理基础知识.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机组成原理/计算机组成原理基础知识（简答版）.md","mtime":"2026-08-02T03:59:37.201Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

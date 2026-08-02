@@ -3085,7 +3085,7 @@
 <p>但是多周期指令会出现<strong>流水线阻塞</strong></p>
 <ul>
 <li>下图中STR 指令的 “执行阶段” 需要 2 个周期（地址计算 + 数据传送）</li>
-<li>STR 的 “地址计算” 和 “数据传送” 都需要使用<strong>存储器</strong>（地址计算要读内存地址，数据传送要写内存），而<strong>译码和执行阶段也需要访问存储器</strong>—— 存储器是 “不可同时共享的资源”，因此 STR 执行时，后续指令的 “译码和执行" 操作无法进行，导致流水线暂停。</li>
+<li>STR 的 “地址计算” 和 “数据传送” 都需要使用<strong>存储器</strong>（地址计算要读内存地址，数据传送要写内存），而<strong>译码和执行阶段也需要访问存储器</strong>—— 存储器是 “不可同时共享的资源”，因此 STR 执行时，后续指令的 “译码和执行” 操作无法进行，导致流水线暂停。</li>
 </ul>
 <p><img src="assets/image-20251207230638942.png" alt="image-20251207230638942"></img></p>
 <h4 id="arm的5级流水线"><a name="arm的5级流水线" class="anchor-navigation-ex-anchor" href="#arm的5级流水线"><i class="fa fa-link" aria-hidden="true"></i></a>ARM的5级流水线</h4>
@@ -3093,7 +3093,7 @@
 <ul>
 <li>增加了I-Cache和D-Cache，把存储器的取指与数据存取分开</li>
 <li>增加了数据写回的专门通路和寄存器</li>
-<li>其中将原本三段流水的读寄存器从“执行”阶段移动到译码阶段，同时将写回作为一个独立的阶段，并且在执行和写回直接加入访存阶段专门用于Load或Store</li>
+<li>其中将原本三段流水的读寄存器从“执行”阶段移动到译码阶段，同时将写回作为一个独立的阶段，并且在执行和写回之间加入访存阶段专门用于Load或Store</li>
 </ul>
 <p><img src="assets/image-20251207231344723.png" alt="image-20251207231344723"></img></p>
 <h3 id="arm流水线的设计问题"><a name="arm流水线的设计问题" class="anchor-navigation-ex-anchor" href="#arm流水线的设计问题"><i class="fa fa-link" aria-hidden="true"></i></a>ARM流水线的设计问题</h3>
@@ -3222,7 +3222,7 @@
 <p>大端模式（Big-Endian）</p>
 <ul>
 <li>高字节数据存放在低地址，低字节数据存放在高地址（“高位在前，低位在后”）。</li>
-<li>若要存储 32 位数据 0x12345678（B3=0x12、B2=0x34、B3=0x56、B0=0x78）<ul>
+<li>若要存储 32 位数据 0x12345678（B3=0x12、B2=0x34、B1=0x56、B0=0x78）<ul>
 <li>地址 A：存储 0x12（B3）</li>
 <li>地址 A+1：存储 0x34（B2）</li>
 <li>地址 A+2：存储 0x56（B1）</li>
@@ -3233,7 +3233,7 @@
 <p>小端模式（Little-Endian）</p>
 <ul>
 <li>低字节数据存放在低地址，高字节数据存放在高地址（“低位在前，高位在后”），是 ARM 处理器最常用的模式。</li>
-<li>存储 32 位数据 0x12345678（B3=0x12、B2=0x34、B3=0x56、B0=0x78）：<ul>
+<li>存储 32 位数据 0x12345678（B3=0x12、B2=0x34、B1=0x56、B0=0x78）：<ul>
 <li>地址 A：存储 0x78（B0）</li>
 <li>地址 A+1：存储 0x56（B1）</li>
 <li>地址 A+2：存储 0x34（B2）</li>
@@ -3541,7 +3541,7 @@ MCR P15, 0, R0, C1, 0, 0  #R0写回CP15的C1寄存器
 </code></pre>
 <p><img src="assets/image-20251212214635816.png" alt="image-20251212214635816" style="zoom: 50%;"></img></p>
 <p>极小页1K</p>
-<p>不同于上述两个页表的地方也是物理地址，仅仅仅仅需要虚拟地址的低<code>10</code>位即可</p>
+<p>不同于上述两个页表的地方也是物理地址，仅仅需要虚拟地址的低<code>10</code>位即可</p>
 <p>所以不会有连续页表描述符相同，细页专为极小页而设计；<code>1024 个描述符 × 1KB（小页）= 1024KB = 1MB</code>，刚好 “填满” 一级粗页项覆盖的 <code>1MB</code> 虚拟地址；</p>
 <p><img src="assets/image-20251212214835791.png" alt="image-20251212214835791" style="zoom: 50%;"></img></p>
 <blockquote>
@@ -3789,7 +3789,7 @@ MCR P15, 0, R0, C1, 0, 0  #R0写回CP15的C1寄存器
 </li>
 </ul>
 <h3 id="thumb状态下的寄存器组织"><a name="thumb状态下的寄存器组织" class="anchor-navigation-ex-anchor" href="#thumb状态下的寄存器组织"><i class="fa fa-link" aria-hidden="true"></i></a>Thumb状态下的寄存器组织</h3>
-<p>直接访问：8个通用寄存器（R7～R0）、程序计数器（PC）、堆栈指针（SP）、连接寄存器（LR）和CPSR。</p>
+<p>直接访问：8个通用寄存器（R7～R0）、程序计数器（PC）、堆栈指针（SP）、链接寄存器（LR）和CPSR。</p>
 <p>每种特权模式下都有自己的SP、LR和SPSR</p>
 <p>Thumb 和 ARM 状态共享<strong>同一套物理寄存器硬件</strong>，Thumb 只是 “屏蔽了部分寄存器的直接访问”，所有 Thumb 寄存器都直接映射到 ARM 寄存器的对应编号</p>
 <p><img src="assets/image-20251212230856956.png" alt="image-20251212230856956" style="zoom:50%;"></img></p>
@@ -3802,7 +3802,7 @@ MCR P15, 0, R0, C1, 0, 0  #R0写回CP15的C1寄存器
 <p><strong>CPSR（当前程序状态寄存器）</strong> 和<strong>SPSR（保存程序状态寄存器）</strong> 两类，核心作用是记录 CPU 的运算状态、控制中断 / 指令集 / 工作模式</p>
 <ul>
 <li>CPSR：当前程序状态寄存器，可以在任何工作模式下被访问。</li>
-<li>SPSR：保持程序状态寄存器，只有在异常模式下，才能被访问</li>
+<li>SPSR：保存程序状态寄存器，只有在异常模式下，才能被访问</li>
 <li>状态标志：5个，N符号位，Z零标志，C进位，V溢出位，QDSP运算溢出位。</li>
 <li>控制标志：4个，I中断允许，F快速中断允许，T状态选择，M[4:0] 处理器工作模式</li>
 </ul>
@@ -4284,9 +4284,9 @@ str r1, [r0]             ; 把IsrIRQ的地址写入IRQ_SVC_VECTOR对应的RAM单
 </ol>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -4337,7 +4337,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_ARM","level":"1.9.2","depth":2,"next":{"title":"03_ARM9指令系统","level":"1.9.3","depth":2,"path":"docs/嵌入式系统设计/03_ARM9指令系统.md","ref":"docs/嵌入式系统设计/03_ARM9指令系统.md","articles":[]},"previous":{"title":"01_嵌入式系统概述","level":"1.9.1","depth":2,"path":"docs/嵌入式系统设计/01_嵌入式系统概述.md","ref":"docs/嵌入式系统设计/01_嵌入式系统概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/嵌入式系统设计/02_ARM.md","mtime":"2026-06-25T14:57:49.095Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_ARM","level":"1.9.2","depth":2,"next":{"title":"03_ARM9指令系统","level":"1.9.3","depth":2,"path":"docs/嵌入式系统设计/03_ARM9指令系统.md","ref":"docs/嵌入式系统设计/03_ARM9指令系统.md","articles":[]},"previous":{"title":"01_嵌入式系统概述","level":"1.9.1","depth":2,"path":"docs/嵌入式系统设计/01_嵌入式系统概述.md","ref":"docs/嵌入式系统设计/01_嵌入式系统概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/嵌入式系统设计/02_ARM.md","mtime":"2026-08-02T03:59:36.659Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2783,7 +2783,7 @@ std::string s = <span class="hljs-string">"Hi"</span>;  <span class="hljs-commen
 <ul>
 <li><code>std::move</code>和<code>std::forward</code>仅仅是<strong>执行转换（cast）的函数</strong>（事实上是函数模板）。</li>
 <li><code>std::move</code>无条件的将它的<strong>实参转换为右值</strong></li>
-<li><code>std::forward</code>只在<strong>特定情况满足</strong>时下进行转换</li>
+<li><code>std::forward</code>只在<strong>特定情况满足</strong>时才进行转换</li>
 </ul>
 <hr></hr>
 <h3 id="stdmove"><a name="stdmove" class="anchor-navigation-ex-anchor" href="#stdmove"><i class="fa fa-link" aria-hidden="true"></i></a><code>std::move</code></h3>
@@ -2892,7 +2892,7 @@ Widget w;
 <blockquote>
 <p>[!note]</p>
 <p>它们唯一的区别就是<code>std::move</code>总是执行转换，而<code>std::forward</code>偶尔为之。</p>
-<p><code>std::forward</code>是可以完全胜任，<code>std::move</code>并非必须。</p>
+<p><code>std::forward</code>可以完全胜任，<code>std::move</code>并非必须。</p>
 </blockquote>
 <ul>
 <li><p><code>std::move</code>的吸引力在于它的便利性</p>
@@ -3186,7 +3186,7 @@ w.<span class="hljs-built_in">setName</span>(n);                       <span cla
 </li>
 <li><p>关于对左值和右值的重载函数最重要的问题不是源代码的数量，也不是代码的运行时性能。而是设计的可扩展性差。</p>
 <blockquote>
-<p><code>Widget::setName</code>有一个形参，因此需要两种重载实现，但是对于有更多形参的函数，每个都可能是左值或右值，重载函数的数量几何式增长：n个参数的话，就要实现2n种重载。</p>
+<p><code>Widget::setName</code>有一个形参，因此需要两种重载实现，但是对于有更多形参的函数，每个都可能是左值或右值，重载函数的数量几何式增长：n个参数的话，就要实现2^n种重载。</p>
 <p>此类函数的典型代表是<code>std::make_shared</code>，还有对于C++14的<code>std::make_unique</code>（见<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/4.SmartPointers/item21.html" target="_blank">Item21</a>）。</p>
 <pre><code class="lang-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">class</span> <span class="hljs-title class_">T</span>, <span class="hljs-keyword">class</span>... Args&gt;                <span class="hljs-comment">//来自C++11标准</span>
 <span class="hljs-function">shared_ptr&lt;T&gt; <span class="hljs-title">make_shared</span><span class="hljs-params">(Args&amp;&amp;... args)</span></span>;
@@ -3436,7 +3436,7 @@ Fraction                            <span class="hljs-comment">//按值返回</s
 <span class="hljs-function"><span class="hljs-keyword">auto</span> <span class="hljs-title">cloneOfP</span><span class="hljs-params">(p)</span></span>;
 </code></pre>
 <p>“拷贝”non-<code>const</code>左值类型的<code>Person</code>交由完美转发构造函数处理，而不是拷贝构造函数。</p>
-<p>果我们将本例中的传递的对象改为<code>const</code>的，会得到完全不同的结果：</p>
+<p>如果我们将本例中传递的对象改为<code>const</code>的，会得到完全不同的结果：</p>
 <pre><code class="lang-cpp"><span class="hljs-function"><span class="hljs-type">const</span> Person <span class="hljs-title">cp</span><span class="hljs-params">(<span class="hljs-string">"Nancy"</span>)</span></span>;   <span class="hljs-comment">//现在对象是const的</span>
 <span class="hljs-function"><span class="hljs-keyword">auto</span> <span class="hljs-title">cloneOfP</span><span class="hljs-params">(cp)</span></span>;          <span class="hljs-comment">//调用拷贝构造函数！</span>
 </code></pre>
@@ -3466,7 +3466,7 @@ Fraction                            <span class="hljs-comment">//按值返回</s
 <p>[!note]</p>
 <ul>
 <li>对通用引用形参的函数进行重载，通用引用函数的调用机会几乎总会比你期望的多得多。</li>
-<li><strong>完美转发构造函数是糟糕的实现</strong>，因为对于non-<code>const</code>左值，它们比拷贝构造函数而更匹配，而且会劫持派生类对于基类的拷贝和移动构造函数的调用。</li>
+<li><strong>完美转发构造函数是糟糕的实现</strong>，因为对于non-<code>const</code>左值，它们比拷贝构造函数更匹配，而且会劫持派生类对于基类的拷贝和移动构造函数的调用。</li>
 </ul>
 </blockquote>
 <hr></hr>
@@ -3811,7 +3811,7 @@ Fraction                            <span class="hljs-comment">//按值返回</s
 <blockquote>
 <p>[!important]</p>
 <p>通常，<strong>完美转发更有效率</strong>，因为它避免了仅仅去为了符合形参声明的类型而创建临时对象。</p>
-<p>完美转发也有缺点。即使某些类型的实参可以传递给接受特定类型的函数，也无法完美转发。。<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html" target="_blank">Item30</a>中探索了完美转发失败的例子。</p>
+<p>完美转发也有缺点。即使某些类型的实参可以传递给接受特定类型的函数，也无法完美转发。<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item30.html" target="_blank">Item30</a>中探索了完美转发失败的例子。</p>
 <p>第二个问题是当客户传递<strong>无效参数</strong>时错误消息的可理解性。</p>
 </blockquote>
 <ul>
@@ -4140,7 +4140,7 @@ Widget&lt;<span class="hljs-type">int</span>&amp;&gt; w;
 <blockquote>
 <p>[!important]</p>
 <p>关于通常目的的转发，我们将处理<strong>引用</strong>形参。</p>
-<p><strong>完美转发</strong>（<em>perfect forwarding</em>）意味不仅转发对象，还转发显著的特征：类型，是<strong>左值还是右值</strong>，是<strong><code>const</code>还是<code>volatile</code></strong>。</p>
+<p><strong>完美转发</strong>（<em>perfect forwarding</em>）意味着不仅转发对象，还转发其显著的特征：类型，是<strong>左值还是右值</strong>，是<strong><code>const</code>还是<code>volatile</code></strong>。</p>
 <p>将使用<strong>通用引用</strong>（参见<a href="https://cntransgroup.github.io/EffectiveModernCppChinese/5.RRefMovSemPerfForw/item24.html" target="_blank">Item24</a>），因为通用引用形参被传入实参时才确定是左值还是右值。</p>
 </blockquote>
 </li>
@@ -4230,7 +4230,7 @@ Widget&lt;<span class="hljs-type">int</span>&amp;&gt; w;
 std::vector&lt;<span class="hljs-type">int</span>&gt; widgetData;
 widgetData.<span class="hljs-built_in">reserve</span>(Widget::MinVals);        <span class="hljs-comment">//使用MinVals</span>
 </code></pre>
-<p>译器通过将值28放入所有提到<code>MinVals</code>的位置来补充缺少的定义（就像它们被要求的那样）</p>
+<p>编译器通过将值28放入所有提到<code>MinVals</code>的位置来补充缺少的定义（就像它们被要求的那样）</p>
 <p>上面的代码仍然可以编译，但是链接时就会报错，直到为<code>MinVals</code>提供定义</p>
 </blockquote>
 <ul>
@@ -4347,7 +4347,7 @@ IPv4Header h;
 <blockquote>
 <p>[!tip]</p>
 <p>传reference-to-<code>const</code>形参的情况中，标准要求这个引用实际上绑定到存放位域值的副本对象</p>
-<p>但是eference-to-<code>const</code>不直接绑定到位域，而是绑定位域值拷贝到的一个<strong>普通对象</strong>。</p>
+<p>但是reference-to-<code>const</code>不直接绑定到位域，而是绑定位域值拷贝到的一个<strong>普通对象</strong>。</p>
 </blockquote>
 <p>可以自己创建副本然后利用副本调用完美转发。在<code>IPv4Header</code>的例子中，可以如下写法：</p>
 <pre><code class="lang-cpp"><span class="hljs-comment">//拷贝位域值；参看条款6了解关于初始化形式的信息</span>
@@ -4367,9 +4367,9 @@ IPv4Header h;
 </blockquote>
 <hr></hr>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -4420,7 +4420,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding","level":"1.4.2.5","depth":3,"next":{"title":"CHAPTER_6_Lambda_Expressions","level":"1.4.2.6","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_6_Lambda_Expressions.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_6_Lambda_Expressions.md","articles":[]},"previous":{"title":"CHAPTER_4_Smart_Pointers","level":"1.4.2.4","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","mtime":"2026-06-25T14:57:48.837Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding","level":"1.4.2.5","depth":3,"next":{"title":"CHAPTER_6_Lambda_Expressions","level":"1.4.2.6","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_6_Lambda_Expressions.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_6_Lambda_Expressions.md","articles":[]},"previous":{"title":"CHAPTER_4_Smart_Pointers","level":"1.4.2.4","depth":3,"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","ref":"docs/Cpp/Effective-Modern-C++/CHAPTER_4_Smart_Pointers.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Cpp/Effective-Modern-C++/CHAPTER_5_RValue_References,Move_Semantics_and_Perfect_Forwarding.md","mtime":"2026-08-02T03:59:36.329Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

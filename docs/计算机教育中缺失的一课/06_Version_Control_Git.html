@@ -2694,7 +2694,7 @@
 <h2 id="历史记录建模：关联快照"><a name="历史记录建模：关联快照" class="anchor-navigation-ex-anchor" href="#历史记录建模：关联快照"><i class="fa fa-link" aria-hidden="true"></i></a>历史记录建模：关联快照</h2>
 <p>在 Git 中，历史记录是一个由快照组成的<strong>有向无环图</strong></p>
 <blockquote>
-<p>这代表 Git 中的每个快照都有一系列的“父辈”，也就是<strong>其之前</strong>的一系列快照。注意，快照具有多个“父辈”而非一个，因为某个快照可能由多个父辈而来。</p>
+<p>这代表 Git 中的每个快照都有一系列的“父辈”，也就是<strong>其之前</strong>的一系列快照。注意，快照可以具有多个“父辈”而非一个，因为某个快照可能由多个父辈合并而来。</p>
 <p>在 Git 中，这些快照被称为“提交”。</p>
 <pre><code class="lang-text">o &lt;-- o &lt;-- o &lt;-- o
             ^
@@ -2740,7 +2740,7 @@ type commit = struct {
 <p>Blobs、树和提交都一样，它们都是对象。硬盘上仅仅保存了它们的哈希值作为<strong>引用</strong>。</p>
 <blockquote>
 <p>[!tip]</p>
-<p>通过 <code>git cat-file -p 698281bc680d1995c5f4caaf3359721a5a58d48d</code> 来进行可视化），看上去是这样的：</p>
+<p>通过 <code>git cat-file -p 698281bc680d1995c5f4caaf3359721a5a58d48d</code> 来进行可视化，看上去是这样的：</p>
 <pre><code>100644 blob 4448adbf7ecd394f42ae135bbeed9676e894af85    baz.txt
 040000 tree c68d233a33c5c06e0340e4c224f0afca87c8ce87    foo
 </code></pre><p><code>git cat-file -p 4448adbf7ecd394f42ae135bbeed9676e894af85</code>，即通过哈希值查看 baz.txt 的内容</p>
@@ -2770,23 +2770,23 @@ type commit = struct {
 </blockquote>
 <hr></hr>
 <h3 id="仓库"><a name="仓库" class="anchor-navigation-ex-anchor" href="#仓库"><i class="fa fa-link" aria-hidden="true"></i></a>仓库</h3>
-<p>粗略地给出 Git 仓库的定义了：<code>对象</code> 和 <code>引用</code>。</p>
+<p>可以粗略地给出 Git 仓库的定义了：<code>对象</code> 和 <code>引用</code>。</p>
 <p>Git 仅存储对象和引用：因为其数据模型仅包含这些东西。</p>
 <p><code>git</code> 命令都对应着对提交树的操作，例如增加对象，增加或删除引用</p>
 <h3 id="暂存区"><a name="暂存区" class="anchor-navigation-ex-anchor" href="#暂存区"><i class="fa fa-link" aria-hidden="true"></i></a>暂存区</h3>
-<p>暂存区：Git 中还包括一个和数据模型完全不相关的概念，但它确是<strong>创建提交的接口的一部分</strong>。</p>
-<p>使用一种叫做 “暂存区（staging area）”的机制，它允许您指定<strong>下次快照中要包括那些改动</strong>。</p>
+<p>暂存区：Git 中还包括一个和数据模型完全不相关的概念，但它却是<strong>创建提交的接口的一部分</strong>。</p>
+<p>使用一种叫做 “暂存区（staging area）”的机制，它允许您指定<strong>下次快照中要包括哪些改动</strong>。</p>
 <blockquote>
 <ol>
 <li>希望创建两个独立的提交，其中第一个提交仅包含第一个特性，而第二个提交仅包含第二个特性</li>
-<li>设您在调试代码时添加了很多打印语句，然后您仅仅希望提交和修复 bug 相关的代码而丢弃所有的打印语句。</li>
+<li>假设您在调试代码时添加了很多打印语句，然后您仅仅希望提交和修复 bug 相关的代码而丢弃所有的打印语句。</li>
 </ol>
 </blockquote>
 <hr></hr>
 <h2 id="git的命令行接口"><a name="git的命令行接口" class="anchor-navigation-ex-anchor" href="#git的命令行接口"><i class="fa fa-link" aria-hidden="true"></i></a>Git的命令行接口</h2>
 <h3 id="基础"><a name="基础" class="anchor-navigation-ex-anchor" href="#基础"><i class="fa fa-link" aria-hidden="true"></i></a>基础</h3>
 <ul>
-<li><p>s<code>git help &lt;command&gt;</code>: 获取 git 命令的帮助信息</p>
+<li><p><code>git help &lt;command&gt;</code>: 获取 git 命令的帮助信息</p>
 </li>
 <li><p><code>git init</code>: 创建一个新的 git 仓库，其数据会存放在一个名为 <code>.git</code> 的目录下</p>
 </li>
@@ -2864,9 +2864,9 @@ type commit = struct {
 <li><code>.gitignore</code>: <a href="https://git-scm.com/docs/gitignore" target="_blank">指定</a> 故意不追踪的文件</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.933Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2917,7 +2917,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"06_Version_Control_Git","level":"1.2.6","depth":2,"next":{"title":"07_Debugging and Profiling","level":"1.2.7","depth":2,"path":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","ref":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","articles":[]},"previous":{"title":"05_Command-line Environment","level":"1.2.5","depth":2,"path":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","ref":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","mtime":"2026-06-25T14:57:49.288Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"06_Version_Control_Git","level":"1.2.6","depth":2,"next":{"title":"07_Debugging and Profiling","level":"1.2.7","depth":2,"path":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","ref":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","articles":[]},"previous":{"title":"05_Command-line Environment","level":"1.2.5","depth":2,"path":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","ref":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","mtime":"2026-08-02T03:59:36.917Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

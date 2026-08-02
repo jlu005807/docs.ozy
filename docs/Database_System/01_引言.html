@@ -2717,27 +2717,27 @@
 <li>数据是描述事物的<strong>符号记录</strong>，是数据库中<strong>存储的基本对象</strong></li>
 <li>单独的数据可能无意义，需经过加工处理才能成为有用信息，即数据的解释是指对数据含义的说明，数据的含义称为数据的语义，数据与其语义是不可分的</li>
 <li>如：数据：93。<ul>
-<li>语义1：学生某门课的成绩，</li>
+<li>语义1：学生某门课的成绩；</li>
 <li>语义2：某人的体重</li>
 </ul>
 </li>
 </ul>
 <blockquote>
 <p>[!tip]</p>
-<p>混淆 “数据” 和 “信息”，数据是原始符号（如 “90”），信息是数据的解读（如 “张三数学成绩 90 分，处于优秀水平”）。</p>
+<p>注意不要混淆 “数据” 和 “信息”：数据是原始符号（如 “90”），信息是数据的解读（如 “张三数学成绩 90 分，处于优秀水平”）。</p>
 </blockquote>
 <hr></hr>
 <h3 id="数据库（database-db）"><a name="数据库（database-db）" class="anchor-navigation-ex-anchor" href="#数据库（database-db）"><i class="fa fa-link" aria-hidden="true"></i></a>数据库（Database, DB）</h3>
 <ul>
-<li>数据库是长期存储在计算机内，有组织，可共享的<strong>大量数据的集合</strong></li>
+<li>数据库是长期存储在计算机内、有组织、可共享的<strong>大量数据的集合</strong></li>
 <li>长期存储在计算机内、有组织、可共享的数据集合。并且按一定数据模型组织，避免冗余，支持多用户共享</li>
-<li>分类：层次数据库，网络式数据库，关系式数据库</li>
+<li>分类：层次数据库、网状数据库、关系数据库</li>
 <li>基本特点：<strong>永久存储，有组织和可共享</strong></li>
 </ul>
 <hr></hr>
 <h3 id="数据库管理系统（database-management-system-dbms）"><a name="数据库管理系统（database-management-system-dbms）" class="anchor-navigation-ex-anchor" href="#数据库管理系统（database-management-system-dbms）"><i class="fa fa-link" aria-hidden="true"></i></a>数据库管理系统（Database Management System, DBMS）</h3>
 <ul>
-<li><p>数据库管理系统：一种操纵和管理数据库的<strong>大型软件</strong>，用于建立、使用和维护数据库，对数据库进行统一的管理和控制，以保证数据库的安全性和完整性。如：<code>Mysql</code>, <code>Oracle</code>。</p>
+<li><p>数据库管理系统：一种操纵和管理数据库的<strong>大型软件</strong>，用于建立、使用和维护数据库，对数据库进行统一的管理和控制，以保证数据库的安全性和完整性。如：<code>MySQL</code>、<code>Oracle</code>。</p>
 </li>
 <li><p>简单来说就是，用于管理数据库的软件系统，是用户与数据库之间的<strong>接口</strong>，是位于用户与操作系统之间的一层<strong>数据管理软件</strong></p>
 </li>
@@ -2783,8 +2783,8 @@
 <ul>
 <li><code>Data redundancy and inconsistency</code>（冗余与不一致性）</li>
 <li><code>Difficulty in accessing data</code> （获取数据困难）</li>
-<li><code>Data isolation</code> （数据孤岛）,数据隔离性差</li>
-<li><code>Integrity problems</code> （完整性问题）,完整性约束（如账户余额＞0）嵌入程序代码，而非显式声明，新增或修改约束难度大</li>
+<li><code>Data isolation</code> （数据孤岛），数据隔离性差</li>
+<li><code>Integrity problems</code> （完整性问题），完整性约束（如账户余额＞0）嵌入程序代码，而非显式声明，新增或修改约束难度大</li>
 <li>更新原子性缺失：故障可能导致数据库处于部分更新的不一致状态</li>
 <li>多用户并发访问问题：并发访问可提升性能，但无控制的并发访问会导致数据不一致</li>
 <li>安全性问题：难以实现用户对部分数据的访问控制</li>
@@ -2818,7 +2818,7 @@
 <ul>
 <li>数据库系统阶段<ul>
 <li>计算机应用于社会各个领域，计算机管理的数据量大，关系复杂，共享性要求强</li>
-<li>①数据结构化；②数据共享性好；③数据独立性好；④数据库管理系统（DBMS）对数据进行统 一的管理和控制。；⑤为用户提供了友好的接口。</li>
+<li>①数据结构化；②数据共享性好；③数据独立性好；④数据库管理系统（DBMS）对数据进行统一的管理和控制；⑤为用户提供了友好的接口。</li>
 </ul>
 </li>
 </ul>
@@ -2852,7 +2852,7 @@
 end;
 </code></pre>
 </li>
-<li><p>忽略逻辑层的 “关系定义”：逻辑层不仅描述单张表的结构，更重要的是<strong>描述表与表之间的关联</strong>（如外键约束），这是数据库区别于文件系统的关键。</p>
+<li><p>不要忽略逻辑层的 “关系定义”：逻辑层不仅描述单张表的结构，更重要的是<strong>描述表与表之间的关联</strong>（如外键约束），这是数据库区别于文件系统的关键。</p>
 </li>
 </ul>
 </li>
@@ -2860,10 +2860,10 @@ end;
 <hr></hr>
 <h3 id="视图层"><a name="视图层" class="anchor-navigation-ex-anchor" href="#视图层"><i class="fa fa-link" aria-hidden="true"></i></a>视图层</h3>
 <ul>
-<li><strong>视图层</strong>（<code>View level</code>）：视图层(view level)。应用程序隐藏数据类型的细节；视图还可出于安全目的隐藏信息（如员工薪资）。<ul>
+<li><strong>视图层</strong>（<code>View level</code>）：为应用程序隐藏数据类型的细节；视图还可出于安全目的隐藏信息（如员工薪资）。<ul>
 <li><strong>最高层次的抽象</strong>，只描述整个数据库的<strong>某个部分</strong>。</li>
 <li>尽管在逻辑层使用了比较简单的结构，但由于一个大型数据库中所存信息的多样性，仍存在一定程度的复杂性。</li>
-<li>数据库系统的很多用户并不需要关心所有的信息,而只需要访问数据库的一部分。</li>
+<li>数据库系统的很多用户并不需要关心所有的信息，而只需要访问数据库的一部分。</li>
 <li>视图层抽象的定义正是为了使这样的用户与系统的交互更简单。系统可以为同一数据库提供多个视图。</li>
 </ul>
 </li>
@@ -2921,7 +2921,7 @@ end;
 </ol>
 <h3 id="数据模型分类"><a name="数据模型分类" class="anchor-navigation-ex-anchor" href="#数据模型分类"><i class="fa fa-link" aria-hidden="true"></i></a>数据模型分类</h3>
 <ul>
-<li><strong>关系模型</strong>（retional model）：用<strong>表的集合</strong>来表示数据和数据间的联系<ul>
+<li><strong>关系模型</strong>（relational model）：用<strong>表的集合</strong>来表示数据和数据间的联系<ul>
 <li>以 “表格（关系）” 为基本结构，数据存储在行（记录）和列（属性）中，通过主键和外键关联不同表格。</li>
 <li><strong>代表 DBMS</strong>：MySQL、Oracle、SQL Server。</li>
 </ul>
@@ -2931,10 +2931,10 @@ end;
 </ul>
 </li>
 <li>基于对象的数据模型（object-based data model）：基于面向对象设计思想<ul>
-<li>包括面向对象数据模型（OODM）和对象 - 关系数据模型（ORDBM）。</li>
+<li>包括面向对象数据模型（OODM）和对象 - 关系数据模型（ORDM）。</li>
 </ul>
 </li>
-<li>半结构化数据模型（semistructured data model）：可拓展标记语言 <code>xml</code>，<code>eXtensible</code>，<code>Markup</code>，<code>Language</code><ul>
+<li>半结构化数据模型（semistructured data model）：可扩展标记语言 <code>XML</code>（<code>eXtensible Markup Language</code>）<ul>
 <li>数据没有固定的 schema（结构），格式灵活，支持嵌套和自描述，典型代表是 XML。</li>
 </ul>
 </li>
@@ -3023,7 +3023,7 @@ end;
 <ul>
 <li>SQL 本身不具备 “图灵完备性”—— 即无法独立实现所有可计算的逻辑（比如复杂循环、条件分支的嵌套组合）</li>
 <li>SQL 是<strong>声明式语言</strong>（用户只需描述 “要什么结果”，无需写 “怎么得到结果”），而非<strong>过程式语言</strong>（如 Java）。它的设计目标是简化数据操作，而非实现通用编程逻辑。</li>
-<li>应用程序无法直接 “原生运行 SQL”，需通过以下接口与数据库交互：<strong>嵌入式 SQL</strong>,<strong>应用程序接口（API）</strong></li>
+<li>应用程序无法直接 “原生运行 SQL”，需通过以下接口与数据库交互：<strong>嵌入式 SQL</strong>、<strong>应用程序接口（API）</strong></li>
 </ul>
 <h2 id="数据库设计（database-design）"><a name="数据库设计（database-design）" class="anchor-navigation-ex-anchor" href="#数据库设计（database-design）"><i class="fa fa-link" aria-hidden="true"></i></a>数据库设计（Database Design）</h2>
 <p>Database Design 即<strong>数据库设计</strong>，是根据业务需求构建数据库结构的过程，核心分为<strong>逻辑设计</strong>和<strong>物理设计</strong>两个阶段，最终目标是实现数据的高效存储、低冗余、高一致性。</p>
@@ -3075,7 +3075,7 @@ end;
 <h2 id="对象---关系数据模型（object-relational-data-models）"><a name="对象---关系数据模型（object-relational-data-models）" class="anchor-navigation-ex-anchor" href="#对象---关系数据模型（object-relational-data-models）"><i class="fa fa-link" aria-hidden="true"></i></a>对象 - 关系数据模型（Object-Relational Data Models）</h2>
 <p>对象 - 关系数据模型（Object-Relational Data Models，简称 OR 模型）是关系模型的 “增强版”。</p>
 <ul>
-<li>表中的每个属性必须是 “原子值”，不可拆分，表结构呈 “扁平状”（无嵌套）。</li>
+<li>传统关系模型中，表中的每个属性必须是 “原子值”，不可拆分，表结构呈 “扁平状”（无嵌套）。</li>
 <li>通过融入面向对象思想和相关结构，对关系数据模型进行扩展，以支持新增的数据类型。</li>
 <li>允许元组（表中的行）的属性采用复杂类型，包括非原子值（如嵌套关系）。</li>
 <li>保留关系模型的基础特性，尤其是数据的声明式访问方式，同时增强建模能力。</li>
@@ -3105,7 +3105,7 @@ end;
 </ul>
 <h3 id="查询处理（query-processing）"><a name="查询处理（query-processing）" class="anchor-navigation-ex-anchor" href="#查询处理（query-processing）"><i class="fa fa-link" aria-hidden="true"></i></a>查询处理（Query Processing）</h3>
 <p>Query Processing（查询处理）是数据库引擎将用户 SQL 查询转换为实际数据结果的完整流程，核心分为解析与翻译、优化、执行三步，其中优化环节直接决定查询效率 </p>
-<p>DML 编译器，将以查询语言表示的DML语句翻译成查询执行引擎可以理解的较低层次的执行计划。一个查询语句可以被翻译成多个返回结果相同的执行计划，DML 翻译器通过进行查询优化来选择<strong>开销最低</strong>的计划</p>
+<p>DML 编译器负责将以查询语言表示的DML语句翻译成查询执行引擎可以理解的较低层次的执行计划。一个查询语句可以被翻译成多个返回结果相同的执行计划，DML 编译器通过查询优化来选择<strong>开销最低</strong>的计划</p>
 <p><img src="assets/image-20251124221840863.png" alt="image-20251124221840863" style="zoom:50%;"></img></p>
 <h3 id="事务管理（transaction-management）"><a name="事务管理（transaction-management）" class="anchor-navigation-ex-anchor" href="#事务管理（transaction-management）"><i class="fa fa-link" aria-hidden="true"></i></a>事务管理（Transaction Management）</h3>
 <p>Transaction Management（事务管理）是数据库系统的核心组件之一，主要解决<strong>系统故障</strong>和<strong>并发操作</strong>带来的数据一致性问题，确保数据库始终处于正确、可靠的状态。</p>
@@ -3115,8 +3115,8 @@ end;
 </blockquote>
 <p>事务管理包含两个核心子组件，分别解决故障和并发问题：</p>
 <ul>
-<li>故障恢复（确保系统故障下的一致性）:事务管理组件通过<strong>日志机制</strong>和<strong>恢复算法</strong>，保证系统故障后数据库仍处于一致状态</li>
-<li>并发控制（确保多用户操作的一致性）:并发控制管理器通过<strong>锁机制</strong>、<strong>多版本并发控制（MVCC）</strong> 等技术，协调多个并发事务的执行，避免数据冲突：</li>
+<li>故障恢复（确保系统故障下的一致性）：事务管理组件通过<strong>日志机制</strong>和<strong>恢复算法</strong>，保证系统故障后数据库仍处于一致状态</li>
+<li>并发控制（确保多用户操作的一致性）：并发控制管理器通过<strong>锁机制</strong>、<strong>多版本并发控制（MVCC）</strong> 等技术，协调多个并发事务的执行，避免数据冲突</li>
 </ul>
 <blockquote>
 <p>[!important]</p>
@@ -3128,8 +3128,7 @@ end;
 <li>持久性：事务提交后，修改结果永久保存。</li>
 </ul>
 <p>[!caution]</p>
-<p>事务应当具备原子性、</p>
-<p>一致性。事务不能违反现有的数据库一致性约束，如果事务开始之前DB处于一致的状态，事务结束之后，DB状态也应保持一致。</p>
+<p>事务应当具备原子性、一致性。事务不能违反现有的数据库一致性约束，如果事务开始之前DB处于一致的状态，事务结束之后，DB状态也应保持一致。</p>
 <p>但是在事务执行过程中，有可能需要<strong>临时破坏数据库的一致状态</strong>，因为A账户扣钱B账户加钱这两个操作<strong>总有先后顺序</strong>。</p>
 </blockquote>
 <h2 id="数据库系统内部架构"><a name="数据库系统内部架构" class="anchor-navigation-ex-anchor" href="#数据库系统内部架构"><i class="fa fa-link" aria-hidden="true"></i></a>数据库系统内部架构</h2>
@@ -3231,9 +3230,9 @@ end;
 <li><strong>适用场景</strong>：超大规模业务（如互联网巨头的用户数据库）、跨地域业务（如跨国企业的分布式数据中心）。</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3284,7 +3283,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"01_引言","level":"1.8.1","depth":2,"next":{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},"previous":{"title":"Database_System","level":"1.8","depth":1,"path":"docs/Database_System/README.md","ref":"docs/Database_System/README.md","articles":[{"title":"01_引言","level":"1.8.1","depth":2,"path":"docs/Database_System/01_引言.md","ref":"docs/Database_System/01_引言.md","articles":[]},{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},{"title":"03_SQL","level":"1.8.3","depth":2,"path":"docs/Database_System/03_SQL.md","ref":"docs/Database_System/03_SQL.md","articles":[]},{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},{"title":"05_高级SQL","level":"1.8.5","depth":2,"path":"docs/Database_System/05_高级SQL.md","ref":"docs/Database_System/05_高级SQL.md","articles":[]},{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"path":"docs/Database_System/07_关系数据库设计.md","ref":"docs/Database_System/07_关系数据库设计.md","articles":[]},{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},{"title":"09_并发控制","level":"1.8.9","depth":2,"path":"docs/Database_System/09_并发控制.md","ref":"docs/Database_System/09_并发控制.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/01_引言.md","mtime":"2026-06-25T14:57:48.877Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"01_引言","level":"1.8.1","depth":2,"next":{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},"previous":{"title":"Database_System","level":"1.8","depth":1,"path":"docs/Database_System/README.md","ref":"docs/Database_System/README.md","articles":[{"title":"01_引言","level":"1.8.1","depth":2,"path":"docs/Database_System/01_引言.md","ref":"docs/Database_System/01_引言.md","articles":[]},{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},{"title":"03_SQL","level":"1.8.3","depth":2,"path":"docs/Database_System/03_SQL.md","ref":"docs/Database_System/03_SQL.md","articles":[]},{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},{"title":"05_高级SQL","level":"1.8.5","depth":2,"path":"docs/Database_System/05_高级SQL.md","ref":"docs/Database_System/05_高级SQL.md","articles":[]},{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"path":"docs/Database_System/07_关系数据库设计.md","ref":"docs/Database_System/07_关系数据库设计.md","articles":[]},{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},{"title":"09_并发控制","level":"1.8.9","depth":2,"path":"docs/Database_System/09_并发控制.md","ref":"docs/Database_System/09_并发控制.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Database_System/01_引言.md","mtime":"2026-08-02T03:59:36.379Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

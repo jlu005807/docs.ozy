@@ -3116,7 +3116,7 @@ MATRIX-CHAIN-<span class="hljs-built_in">MULTIPLY</span>(A, s, <span class="hljs
 <li>当然，具有最优子结构性质也可能意味着适合应用贪心策略</li>
 </ul>
 </blockquote>
-<p>使用动态规划方法时，我们用<strong>子问题的最优解</strong>来构造原问题的最优解，所以心确保考察了最优解中用到的<strong>所有</strong>子问题</p>
+<p>使用动态规划方法时，我们用<strong>子问题的最优解</strong>来构造原问题的最优解，所以必须确保考察了最优解中用到的<strong>所有</strong>子问题</p>
 <p>发掘最优子结构性质的过程中，实际上遵循了如下的通用模式：</p>
 <blockquote>
 <p>[!note]</p>
@@ -3279,7 +3279,7 @@ MATRIX-CHAIN-<span class="hljs-built_in">MULTIPLY</span>(A, s, <span class="hljs
 <hr></hr>
 <h3 id="步骤-1--刻画最长公共子序列的特征"><a name="步骤-1--刻画最长公共子序列的特征" class="anchor-navigation-ex-anchor" href="#步骤-1--刻画最长公共子序列的特征"><i class="fa fa-link" aria-hidden="true"></i></a>步骤 1 : 刻画最长公共子序列的特征</h3>
 <ul>
-<li>可以用暴力法求解LCS问题，枚举 X 的所有子序列，逐个检查这些子序列是否是 Y 的子序列，过程中始终保存当前能够找到的最长的那一个。由于 X 有 m 个元素，所以 X 有 2^m 个，<strong>暴力法的运行时间为指数级</strong>。</li>
+<li>可以用暴力法求解LCS问题，枚举 X 的所有子序列，逐个检查这些子序列是否是 Y 的子序列，过程中始终保存当前能够找到的最长的那一个。由于 X 有 m 个元素，所以 X 有 2^m 个子序列，<strong>暴力法的运行时间为指数级</strong>。</li>
 </ul>
 <p>LCS问题符合最优子结构特征:</p>
 <blockquote>
@@ -3470,7 +3470,7 @@ PRINT-<span class="hljs-built_in">LCS</span>(c, X, Y, m, n)
 <p><img src="assets/image-20250321140945634.png" alt="image-20250321140945634"></img></p>
 <p>给定一棵二叉搜索树 T ，假定一次搜索代价为访问的结点数，即此次搜索找到的结点在 T中的深度再加1，那么在 T 中进行一次搜索期望的代价为：</p>
 <p><img src="assets/image-20250321141048695.png" alt="image-20250321141048695"></img></p>
-<p>i对于一个给定的概率集合，我们希望构造一棵<strong>期望搜索代价最小</strong>的二叉搜索树，我们称这样一棵二叉搜索树为最优二叉搜索树。</p>
+<p>对于一个给定的概率集合，我们希望构造一棵<strong>期望搜索代价最小</strong>的二叉搜索树，我们称这样一棵二叉搜索树为最优二叉搜索树。</p>
 <p>最优二叉搜索树<strong>不一定是高度最矮</strong>的，最优二叉搜索树的<strong>根结点中的关键字也不一定是概率最高的关键字</strong>。</p>
 </blockquote>
 <hr></hr>
@@ -3573,7 +3573,7 @@ CONSTRUCT-OPTIMAL-<span class="hljs-built_in">BST</span>(root, n)
 <ul>
 <li>Longest Path in DAG </li>
 </ul>
-<p>给定一个<strong>有向图</strong>(Directed Acyclic Graph)以及一个起点s，求该图中s点到其余所有点的最长路径。</p>
+<p>给定一个<strong>有向无环图</strong>(Directed Acyclic Graph)以及一个起点s，求该图中s点到其余所有点的最长路径。</p>
 <h3 id="解答"><a name="解答" class="anchor-navigation-ex-anchor" href="#解答"><i class="fa fa-link" aria-hidden="true"></i></a>解答</h3>
 <p>最长路径问题不具有最优子结构属性。事实上，<strong>最长路径</strong>问题对于一般的图来说是<strong>NP-Hard</strong>问题。然而，对于有向无环图的最长路径问题，其具有线性时间解。这个想法类似于有向无环图中<a href="https://so.csdn.net/so/search?q=最短路径&amp;spm=1001.2101.3001.7020" target="_blank">最短路径</a>的线性时间解决方案，我们使用拓扑排序</p>
 <ol>
@@ -4041,7 +4041,7 @@ CONSTRUCT-OPTIMAL-<span class="hljs-built_in">BST</span>(root, n)
 </ul>
 <h3 id="解法一：动态规划"><a name="解法一：动态规划" class="anchor-navigation-ex-anchor" href="#解法一：动态规划"><i class="fa fa-link" aria-hidden="true"></i></a>解法一：动态规划</h3>
 <ul>
-<li><p>最优子结构：首先问题具有最优子结构，对于原问题的最优解，可以分为不同的最优子问题，即及有最大收益的子集同时背包重量减去对于最优解少的那个物品重量</p>
+<li><p>最优子结构：首先问题具有最优子结构，对于原问题的最优解，可以分为不同的最优子问题，即具有最大收益的子集，同时背包重量减去对应最优解中少装的那个物品的重量</p>
 <blockquote>
 <p>对于容量为W<em>W</em>的背包和n<em>n</em>个物品，考虑是否选择第n<em>n</em>个物品：</p>
 <ul>
@@ -4433,9 +4433,9 @@ PRINT-<span class="hljs-built_in">ACTIVITIES</span>(val, act, i, j)
     <span class="hljs-keyword">return</span> schedule
 </code></pre>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -4486,7 +4486,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"15_动态规划","level":"1.3.2.5","depth":3,"next":{"title":"16_贪心算法","level":"1.3.2.6","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","articles":[]},"previous":{"title":"04_分治策略","level":"1.3.2.4","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/04_分治策略.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/04_分治策略.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/15_动态规划.md","mtime":"2026-06-25T14:57:48.840Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"15_动态规划","level":"1.3.2.5","depth":3,"next":{"title":"16_贪心算法","level":"1.3.2.6","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/16_贪心算法.md","articles":[]},"previous":{"title":"04_分治策略","level":"1.3.2.4","depth":3,"path":"docs/DataStructure_and_Algorithms/Algorithms/04_分治策略.md","ref":"docs/DataStructure_and_Algorithms/Algorithms/04_分治策略.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Algorithms/15_动态规划.md","mtime":"2026-08-02T03:59:36.332Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

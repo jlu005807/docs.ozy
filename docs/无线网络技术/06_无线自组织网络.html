@@ -2651,12 +2651,12 @@
 </div>
 
 <h1 id="无线自组织网络"><a name="无线自组织网络" class="anchor-navigation-ex-anchor" href="#无线自组织网络"><i class="fa fa-link" aria-hidden="true"></i></a>无线自组织网络</h1>
-<p>拆解无线通信中最具韧性的形态——**无线自组织网络。</p>
+<p>拆解无线通信中最具韧性的形态——<strong>无线自组织网络</strong>。</p>
 <p>它不依赖基站，而是通过设备间的信任与多跳转发，在动态环境下构建连接。</p>
 <h3 id="ad-hoc-网络溯源与核心定义：去中心化的力量"><a name="ad-hoc-网络溯源与核心定义：去中心化的力量" class="anchor-navigation-ex-anchor" href="#ad-hoc-网络溯源与核心定义：去中心化的力量"><i class="fa fa-link" aria-hidden="true"></i></a>Ad Hoc 网络溯源与核心定义：去中心化的力量</h3>
-<p>Ad Hoc（无线自组织） 网络源于军事对“抗毁性”的极致追求。前身是分组无线网(Packet Radio Network)</p>
+<p>Ad Hoc（无线自组织）网络源于军事对“抗毁性”的极致追求，其前身是分组无线网（Packet Radio Network）。</p>
 <h4 id="11-核心定义解析"><a name="11-核心定义解析" class="anchor-navigation-ex-anchor" href="#11-核心定义解析"><i class="fa fa-link" aria-hidden="true"></i></a>1.1 核心定义解析</h4>
-<p>Ad Hoc网络由若干个无线终端构成一个临时性的、 无中心的网络，网络中亦不需要任何基础设施。</p>
+<p>Ad Hoc网络由若干个无线终端构成一个临时性的、无中心的网络，网络中亦不需要任何基础设施。</p>
 <p>而<strong>MANET（移动多跳网/对等网）</strong> 是一种特殊的在不借助任何中间网络设备的情况下，可在有限范围内实现多个移动终端临时互联互通的网络。</p>
 <p>其本质特征在于：</p>
 <ul>
@@ -2701,7 +2701,7 @@
 <h4 id="21-拓扑逻辑对比"><a name="21-拓扑逻辑对比" class="anchor-navigation-ex-anchor" href="#21-拓扑逻辑对比"><i class="fa fa-link" aria-hidden="true"></i></a>2.1 拓扑逻辑对比</h4>
 <ul>
 <li><strong>对等式结构（Flat）</strong>：所有节点地位对等。健壮性极佳（无单点故障），但可扩展性差。</li>
-<li><strong>分级结构（Hierarchical）</strong>：划分为簇（Cluster），由<strong>簇头、网关节点和簇成员</strong>组成。节点定位简单，吞吐量高，但层级维护极其复杂。对于通信频率也有区别，多频分级网络中，不同级采用不同通信频率</li>
+<li><strong>分级结构（Hierarchical）</strong>：划分为簇（Cluster），由<strong>簇头、网关节点和簇成员</strong>组成。节点定位简单，吞吐量高，但层级维护极其复杂。在通信频率上也有区别：多频分级网络中，不同层级采用不同的通信频率。</li>
 </ul>
 <h4 id="22-协议栈映射（考点：与-osi-七层模型区别）"><a name="22-协议栈映射（考点：与-osi-七层模型区别）" class="anchor-navigation-ex-anchor" href="#22-协议栈映射（考点：与-osi-七层模型区别）"><i class="fa fa-link" aria-hidden="true"></i></a>2.2 协议栈映射（考点：与 OSI 七层模型区别）</h4>
 <p>在 MANET 中，应用层通常合并了 OSI 的上三层，简化处理以降低开销。</p>
@@ -2767,8 +2767,8 @@
 </ul>
 </li>
 <li><p>被动型路由（按需型，Reactive）</p>
-<p>代表协议<strong>：AODV、DSR。</strong></p>
-<p>工作原理<strong>：平时“按兵不动”，节点内部根本不维护全局路由表。只有当源节点确实有数据包需要发送时，才临时向全网发起“路由请求（RREQ）”去寻找目标。</strong></p>
+<p><strong>代表协议</strong>：AODV、DSR。</p>
+<p><strong>工作原理</strong>：平时“按兵不动”，节点内部根本不维护全局路由表。只有当源节点确实有数据包需要发送时，才临时向全网发起“路由请求（RREQ）”去寻找目标。</p>
 <p><strong>优点</strong>：极大地节省了开销与带宽。<strong>没有数据发送时就不浪费资源，具有更好的网络可扩展性。</strong></p>
 <p><strong>缺点</strong>：首包延迟较高。每次发包前都必须先经历一轮“路由发现”的过程，增加了整体的通信时延。</p>
 <ul>
@@ -2807,8 +2807,8 @@
 </li>
 </ol>
 <h3 id="无线网状网（wmn，wireless-mesh-network）"><a name="无线网状网（wmn，wireless-mesh-network）" class="anchor-navigation-ex-anchor" href="#无线网状网（wmn，wireless-mesh-network）"><i class="fa fa-link" aria-hidden="true"></i></a>无线网状网（WMN，Wireless Mesh Network）</h3>
-<p>WMN 是从 MANET（移动自组织网络）发展而来的动态、自配置、多跳宽带网络</p>
-<p><strong>ANET</strong> 是一群到处乱跑的移动设备临时组建的“无中心通信群”，没有固定基站，也不一定能连上外网。</p>
+<p>WMN 是从 MANET（移动自组织网络）发展而来的动态、自配置、多跳宽带网络。</p>
+<p><strong>MANET</strong> 是一群到处乱跑的移动设备临时组建的“无中心通信群”，没有固定基站，也不一定能连上外网。</p>
 <p><strong>WMN</strong> 则引入了<strong>位置相对固定的“无线网状网路由器”</strong>，不仅能在内部多跳互联，还能<strong>通过网关节点直接接入高速有线因特网（骨干网）</strong></p>
 <p>WMN 能够完美运作，依赖于网络中三种身份的节点各司其职：</p>
 <ul>
@@ -2818,9 +2818,9 @@
 </ul>
 <p><strong>即插即用的快速部署</strong>；<strong>极强的健壮性（自愈能力）</strong></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2871,7 +2871,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"06_无线自组织网络","level":"1.15.6","depth":2,"next":{"title":"物联网安全","level":"1.16","depth":1,"path":"docs/物联网安全/README.md","ref":"docs/物联网安全/README.md","articles":[{"title":"01_物联网安全概述","level":"1.16.1","depth":2,"path":"docs/物联网安全/01_物联网安全概述.md","ref":"docs/物联网安全/01_物联网安全概述.md","articles":[]},{"title":"02_密码技术基础","level":"1.16.2","depth":2,"path":"docs/物联网安全/02_密码技术基础.md","ref":"docs/物联网安全/02_密码技术基础.md","articles":[]},{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"path":"docs/物联网安全/04_网络攻防实例.md","ref":"docs/物联网安全/04_网络攻防实例.md","articles":[]},{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},{"title":"06_入侵检测技术","level":"1.16.6","depth":2,"path":"docs/物联网安全/06_入侵检测技术.md","ref":"docs/物联网安全/06_入侵检测技术.md","articles":[]},{"title":"07_IPSec与VPN","level":"1.16.7","depth":2,"path":"docs/物联网安全/07_IPSec与VPN.md","ref":"docs/物联网安全/07_IPSec与VPN.md","articles":[]},{"title":"08_网络访问控制","level":"1.16.8","depth":2,"path":"docs/物联网安全/08_网络访问控制.md","ref":"docs/物联网安全/08_网络访问控制.md","articles":[]},{"title":"review","level":"1.16.9","depth":2,"path":"docs/物联网安全/review.md","ref":"docs/物联网安全/review.md","articles":[]}]},"previous":{"title":"05_卫星网络","level":"1.15.5","depth":2,"path":"docs/无线网络技术/05_卫星网络.md","ref":"docs/无线网络技术/05_卫星网络.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线网络技术/06_无线自组织网络.md","mtime":"2026-06-25T14:57:49.221Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"06_无线自组织网络","level":"1.15.6","depth":2,"next":{"title":"物联网安全","level":"1.16","depth":1,"path":"docs/物联网安全/README.md","ref":"docs/物联网安全/README.md","articles":[{"title":"01_物联网安全概述","level":"1.16.1","depth":2,"path":"docs/物联网安全/01_物联网安全概述.md","ref":"docs/物联网安全/01_物联网安全概述.md","articles":[]},{"title":"02_密码技术基础","level":"1.16.2","depth":2,"path":"docs/物联网安全/02_密码技术基础.md","ref":"docs/物联网安全/02_密码技术基础.md","articles":[]},{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"path":"docs/物联网安全/04_网络攻防实例.md","ref":"docs/物联网安全/04_网络攻防实例.md","articles":[]},{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},{"title":"06_入侵检测技术","level":"1.16.6","depth":2,"path":"docs/物联网安全/06_入侵检测技术.md","ref":"docs/物联网安全/06_入侵检测技术.md","articles":[]},{"title":"07_IPSec与VPN","level":"1.16.7","depth":2,"path":"docs/物联网安全/07_IPSec与VPN.md","ref":"docs/物联网安全/07_IPSec与VPN.md","articles":[]},{"title":"08_网络访问控制","level":"1.16.8","depth":2,"path":"docs/物联网安全/08_网络访问控制.md","ref":"docs/物联网安全/08_网络访问控制.md","articles":[]},{"title":"review","level":"1.16.9","depth":2,"path":"docs/物联网安全/review.md","ref":"docs/物联网安全/review.md","articles":[]}]},"previous":{"title":"05_卫星网络","level":"1.15.5","depth":2,"path":"docs/无线网络技术/05_卫星网络.md","ref":"docs/无线网络技术/05_卫星网络.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线网络技术/06_无线自组织网络.md","mtime":"2026-08-02T03:59:36.832Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

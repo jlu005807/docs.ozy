@@ -2748,7 +2748,7 @@
 <ul>
 <li><p>单片机是电子计算机的一种</p>
 </li>
-<li><p>将组成微型计算的各个功能部件：中央处理器（CPU）、存储器（RAM、ROM、EPROM）、定时/计数器、串行口、I/O接口电路等集成在一块集成电路芯片中从而构成完整的<strong>微型计算机</strong>，故称为单晶片微型计算机，简称单片机，也称为微控制器</p>
+<li><p>将组成微型计算机的各个功能部件：中央处理器（CPU）、存储器（RAM、ROM、EPROM）、定时/计数器、串行口、I/O接口电路等集成在一块集成电路芯片中，从而构成完整的<strong>微型计算机</strong>，故称为单片微型计算机，简称单片机，也称为微控制器</p>
 </li>
 <li><p>单片机真正能让开发者做到<strong>一位一位（bit）的编程</strong>。</p>
 </li>
@@ -2799,7 +2799,7 @@
 <p>由运算器和控制器组成</p>
 <ol>
 <li>运算器：8位算术逻辑运算单元<strong>ALU</strong>（Arithmetic Logic Unit）、8位累加器<strong>A</strong>（Accumulator）、8位寄存器B、程序状态字寄存器<strong>PSW</strong>（Program Status Word）、8位暂存<strong>寄存器TMP1和TMP2</strong>等，完成算术运算和逻辑运算</li>
-<li>控制器：程序计数器<strong>PC</strong>（Program Counter）、指令寄存器<strong>IR</strong>（Instruction Register）、指令译码器<strong>ID</strong>（Instruction Decoder）、<strong>堆栈指针SP</strong>、<strong>数据指针DPTR</strong>、定时控制逻辑和<strong>振荡器</strong>OSC等电路，根据PC取码存放在IR后，由ID译码，产生执行信号</li>
+<li>控制器：程序计数器<strong>PC</strong>（Program Counter）、指令寄存器<strong>IR</strong>（Instruction Register）、指令译码器<strong>ID</strong>（Instruction Decoder）、<strong>堆栈指针SP</strong>、<strong>数据指针DPTR</strong>、定时控制逻辑和<strong>振荡器</strong>OSC等电路，根据PC取出指令码存放在IR后，由ID译码，产生执行信号</li>
 </ol>
 <h4 id="存储器"><a name="存储器" class="anchor-navigation-ex-anchor" href="#存储器"><i class="fa fa-link" aria-hidden="true"></i></a>存储器</h4>
 <ol>
@@ -2822,7 +2822,7 @@
 </ol>
 <h5 id="程序存储器"><a name="程序存储器" class="anchor-navigation-ex-anchor" href="#程序存储器"><i class="fa fa-link" aria-hidden="true"></i></a>程序存储器</h5>
 <ul>
-<li>一般将<strong>只读存储器（ROM）</strong>用做程序存储器。可寻址空间为64KB，用于存放用户程序、数据和表格等信息</li>
+<li>一般将<strong>只读存储器（ROM）</strong>用作程序存储器。可寻址空间为64KB，用于存放用户程序、数据和表格等信息</li>
 </ul>
 <p><img src="assets/image-20250331113042440-1743391843479-1.png" alt="image-20250331113042440"></img></p>
 <p>MCS-51单片机按程序存储器可分为内部无ROM型（如8031）和内部有ROM型（如8051）两种，连接时EA引脚有区别。</p>
@@ -2841,7 +2841,7 @@
 </ul>
 <h5 id="数据存储器"><a name="数据存储器" class="anchor-navigation-ex-anchor" href="#数据存储器"><i class="fa fa-link" aria-hidden="true"></i></a>数据存储器</h5>
 <ul>
-<li><p>一般将随机存储器（RAM）用做数据存储器。可寻址空间为64KB</p>
+<li><p>一般将随机存储器（RAM）用作数据存储器。可寻址空间为64KB</p>
 </li>
 <li><p>片外RAM：</p>
 <p>​     最大范围：0000H～FFFFH，64KB；用指令<strong>MOVX访问</strong></p>
@@ -2886,7 +2886,7 @@
 <li><p>程序状态字PSW </p>
 <blockquote>
 <p>用于存放程序运行的<strong>状态信息</strong>，PSW中各位状态通常是在指令执行的过程中自动形成的，但也可以由用户根据需要采用传送指令加以改变</p>
-<p>例如：Cy(进借位)，AC(辅助进借位)，F0(用户)，RS1.RS0(工作寄存器组（区）选择)，OV(溢出标志)，P(奇偶标志位)</p>
+<p>例如：Cy(进借位)，AC(辅助进借位)，F0(用户)，RS1、RS0(工作寄存器组（区）选择)，OV(溢出标志)，P(奇偶标志位)</p>
 </blockquote>
 </li>
 <li><p>数据指针DPTR</p>
@@ -2914,7 +2914,7 @@
 <li><p>串行数据缓冲器（SBUF）</p>
 <blockquote>
 <p>存放需要发送和接收的数据</p>
-<p>发送缓冲器和接收缓冲器组成</p>
+<p>由发送缓冲器和接收缓冲器组成</p>
 <p>发送和接收的操作其实都是对串行数据缓冲器SBUF进行的</p>
 </blockquote>
 </li>
@@ -3013,7 +3013,7 @@
 </ol>
 <hr></hr>
 <h2 id="mcs-51单片机的工作方式"><a name="mcs-51单片机的工作方式" class="anchor-navigation-ex-anchor" href="#mcs-51单片机的工作方式"><i class="fa fa-link" aria-hidden="true"></i></a>MCS-51单片机的工作方式</h2>
-<p>MCS-51系列单片机的工作方式可分为：复位方式、程序执行方式、单片执行方式、掉电保护方式、节电工作方式和EPROM编程/校验方式</p>
+<p>MCS-51系列单片机的工作方式可分为：复位方式、程序执行方式、单步执行方式、掉电保护方式、节电工作方式和EPROM编程/校验方式</p>
 <h3 id="复位"><a name="复位" class="anchor-navigation-ex-anchor" href="#复位"><i class="fa fa-link" aria-hidden="true"></i></a>复位</h3>
 <ul>
 <li>系统<strong>开始运行和重新启动</strong>靠复位电路来实现，这种工作方式为复位方式</li>
@@ -3041,7 +3041,7 @@
 <p>程序执行方式是单片机基本工作方式，可分为<strong>连续执行</strong>工作方式和<strong>单步执行</strong>工作方式</p>
 <ol>
 <li>连续执行：单片机复位后立即转到<strong>0000H处执行程序</strong>。自动连续地执行下去</li>
-<li>单步执行：用户调试程序的一种工作方式，按一次，单片机就执行一条指令（仅仅执行一条）,<strong>利用单片机外部中断功能实现</strong></li>
+<li>单步执行：用户调试程序的一种工作方式，按一次，单片机就执行一条指令（仅仅执行一条），<strong>利用单片机外部中断功能实现</strong></li>
 </ol>
 <h3 id="节电方式"><a name="节电方式" class="anchor-navigation-ex-anchor" href="#节电方式"><i class="fa fa-link" aria-hidden="true"></i></a>节电方式</h3>
 <p>节电工作方式是低功耗的工作方式，可分为<strong>空闲（等待）方式</strong>和<strong>掉电（停机）方式</strong>。</p>
@@ -3077,7 +3077,7 @@
 </blockquote>
 <p>时序单位：</p>
 <ol>
-<li><p>时钟周期：振荡周期、节拍（用P表示)</p>
+<li><p>时钟周期：振荡周期、节拍（用P表示）</p>
 <blockquote>
 <p>为单片机提供时钟信号的<strong>振荡源（OSC）的周期</strong>。它是时序中的最小单位。</p>
 </blockquote>
@@ -3131,7 +3131,7 @@
 <ol>
 <li>无条件传送方式：CPU总是认为外设在<strong>任何时刻都处于“准备好”</strong>的状态</li>
 <li>查询传送方式：输入时，需要查询外设的输入<strong>数据是否准备好</strong>。输出时，需要查询外设是否把上一次输出的数据<strong>处理完毕</strong></li>
-<li>中断传送方式：<strong>CPU</strong>暂时中止当前的工作，转去处理所发生的事件。中断服务处理完该事件后，再返回到原来被中止的地方继续原来的工作，这样的过程称为中断**</li>
+<li>中断传送方式：<strong>CPU</strong>暂时中止当前的工作，转去处理所发生的事件。中断服务处理完该事件后，再返回到原来被中止的地方继续原来的工作，这样的过程称为中断</li>
 </ol>
 <h4 id="中断传送方式"><a name="中断传送方式" class="anchor-navigation-ex-anchor" href="#中断传送方式"><i class="fa fa-link" aria-hidden="true"></i></a>中断传送方式</h4>
 <ol>
@@ -3139,7 +3139,7 @@
 </ol>
 <h5 id="中断源与控制寄存器"><a name="中断源与控制寄存器" class="anchor-navigation-ex-anchor" href="#中断源与控制寄存器"><i class="fa fa-link" aria-hidden="true"></i></a>中断源与控制寄存器</h5>
 <ol>
-<li><p>¨标准MCS51有如下5个中断源：外2(INT0、INT1）、内2（T0、T1）、串1，外2可扩展</p>
+<li><p>标准MCS51有如下5个中断源：外2（INT0、INT1）、内2（T0、T1）、串1，外2可扩展</p>
 </li>
 <li><p>串行口  完成一帧发送(TI)或接收(RI)中断请求 </p>
 <blockquote>
@@ -3164,7 +3164,7 @@
 </ol>
 <h5 id="定时器计数器概述"><a name="定时器计数器概述" class="anchor-navigation-ex-anchor" href="#定时器计数器概述"><i class="fa fa-link" aria-hidden="true"></i></a>定时器/计数器概述</h5>
 <ul>
-<li>可编程定时器/计时器<ul>
+<li>可编程定时器/计数器<ul>
 <li>确定其工作方式是<strong>定时还是计数</strong>；</li>
 <li>预置定时或计数<strong>初值</strong>；</li>
 <li>当定时时间到或计数<strong>终止</strong>时，要不要发中断请求；</li>
@@ -3178,7 +3178,7 @@
 <li>计数器：计数输入信号来自外部引脚T0（P3.4）、T1（P3.5）上的<strong>计数脉冲</strong>，外部每输入一个脉冲，计数器做一次“+1”运算</li>
 </ul>
 <p>都可以设置初值以及溢出时都可以产生中断</p>
-<p>当加到计数器为全1时，再输入一个脉冲就使计数器回零，且计数器的溢出使TCON中TF0或TF1置1</p>
+<p>当计数器加到全1时，再输入一个脉冲就使计数器回零，且计数器的溢出使TCON中TF0或TF1置1</p>
 <p>由<strong>溢出时计数器的值减去计数初值</strong>才是加1计数器的计数值</p>
 <h4 id="定时器计数器的主要特性"><a name="定时器计数器的主要特性" class="anchor-navigation-ex-anchor" href="#定时器计数器的主要特性"><i class="fa fa-link" aria-hidden="true"></i></a>定时器/计数器的主要特性</h4>
 <ol>
@@ -3197,7 +3197,7 @@
 <h5 id="方式控制寄存器tmod-用于设置定时计数器的工作方式"><a name="方式控制寄存器tmod-用于设置定时计数器的工作方式" class="anchor-navigation-ex-anchor" href="#方式控制寄存器tmod-用于设置定时计数器的工作方式"><i class="fa fa-link" aria-hidden="true"></i></a><strong>方式控制</strong>寄存器TMOD 用于设置定时/计数器的工作方式</h5>
 <p><img src="assets/image-20250407111307339.png" alt="image-20250407111307339"></img></p>
 <ul>
-<li>GATE：门控位。选择内部中断（GATE=0),外部中断（GATE=1)</li>
+<li>GATE：门控位。选择内部中断（GATE=0），外部中断（GATE=1）</li>
 <li>C/_T：定时/计数模式选择位</li>
 <li>M1和M0：工作方式选择位</li>
 </ul>
@@ -3263,7 +3263,7 @@
 <p>模式3通常适用于要求增加一个额外的8位定时器的情况</p>
 <h4 id="计数初值的计算"><a name="计数初值的计算" class="anchor-navigation-ex-anchor" href="#计数初值的计算"><i class="fa fa-link" aria-hidden="true"></i></a>计数初值的计算</h4>
 <p>置入计数初值X可计算如下：</p>
-<p> 计数方式时：</p>
+<p>① 计数方式时：</p>
 <blockquote>
 <p>   X＝M－计数值（X即为计数值的补码）</p>
 <p>   例如：要计100个数，则计数初值X=M－100</p>
@@ -3380,7 +3380,7 @@
 <ul>
 <li>以数据块为单位传送信息。</li>
 <li>在一个数据块（信息帧）内，字符与字符间无间隔。</li>
-<li>接收时钟与发送进钟严格同步，通常要有同步时钟。</li>
+<li>接收时钟与发送时钟严格同步，通常要有同步时钟。</li>
 <li>字符数据间不允许有间隙，当线路空闲或没有字符可发送时，发送同步字符。</li>
 </ul>
 </li>
@@ -3418,7 +3418,7 @@
 <h3 id="串行通信的传送过程"><a name="串行通信的传送过程" class="anchor-navigation-ex-anchor" href="#串行通信的传送过程"><i class="fa fa-link" aria-hidden="true"></i></a>串行通信的传送过程</h3>
 <ul>
 <li>接收，串行<strong>数据</strong>通过RXD（P3.0）进入单片机。当接收控制器检测到接收端RXD的负跳变时，启动接收过程，则串行口按照程序设定的格式、以一定的频率（波特率）<strong>接收一帧数据</strong>，接收完毕，数据<strong>存入接收缓冲器SBUF</strong>中，并<strong>置RI为1</strong>。</li>
-<li>发送方，通过CPU执行 <strong>MOV SBUF</strong>， A指令启动发送过程，数据由TXD（P3.1）一位一位的发出，发送完最后一位，将<strong>TI置1</strong>。</li>
+<li>发送方，通过CPU执行 <strong>MOV SBUF</strong>, A指令启动发送过程，数据由TXD（P3.1）一位一位地发出，发送完最后一位，将<strong>TI置1</strong>。</li>
 </ul>
 <p><img src="assets/image-20250410111237587-1744254758463-1.png" alt="image-20250410111237587"></img></p>
 <blockquote>
@@ -3433,7 +3433,7 @@
 <ol>
 <li>方式0为移位寄存器方式，波特率是固定的：波特率=<code>Fosc/12</code>；</li>
 <li>方式1和方式3的波特率可变，由定时器T1溢出速率控制。方式1和方式3波特率=<strong>（2^SMOD/32）×（T1溢出率）</strong></li>
-<li><p>方式2为<strong>9位UART</strong>，方式2波特率=（2^SMOD/64）×Fosc。波特率仅与<strong>PCON中SMOD的值有关</strong>，当SMOD=0时，波特率为Fosc/64；当SMON=1时，波特率为Fosc/32。</p>
+<li><p>方式2为<strong>9位UART</strong>，方式2波特率=（2^SMOD/64）×Fosc。波特率仅与<strong>PCON中SMOD的值有关</strong>，当SMOD=0时，波特率为Fosc/64；当SMOD=1时，波特率为Fosc/32。</p>
 </li>
 <li><p>使用定时器作为波特率发生器</p>
 </li>
@@ -3467,7 +3467,7 @@
 <p><img src="assets/image-20250411180510089.png" alt="image-20250411180510089"></img></p>
 </blockquote>
 <ol>
-<li>P3口</li>
+<li>P2口</li>
 </ol>
 <blockquote>
 <ul>
@@ -3522,9 +3522,9 @@
 </table>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3575,7 +3575,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_单片机","level":"1.11.2","depth":2,"next":{"title":"03_51汇编语言","level":"1.11.3","depth":2,"path":"docs/物联网控制技术/03_51汇编语言.md","ref":"docs/物联网控制技术/03_51汇编语言.md","articles":[]},"previous":{"title":"01_概述物联网控制","level":"1.11.1","depth":2,"path":"docs/物联网控制技术/01_概述物联网控制.md","ref":"docs/物联网控制技术/01_概述物联网控制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/02_单片机.md","mtime":"2026-06-25T14:57:49.245Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_单片机","level":"1.11.2","depth":2,"next":{"title":"03_51汇编语言","level":"1.11.3","depth":2,"path":"docs/物联网控制技术/03_51汇编语言.md","ref":"docs/物联网控制技术/03_51汇编语言.md","articles":[]},"previous":{"title":"01_概述物联网控制","level":"1.11.1","depth":2,"path":"docs/物联网控制技术/01_概述物联网控制.md","ref":"docs/物联网控制技术/01_概述物联网控制.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网控制技术/02_单片机.md","mtime":"2026-08-02T03:59:36.861Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

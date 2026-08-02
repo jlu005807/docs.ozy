@@ -2728,7 +2728,7 @@
 <h1 id="进程的引入"><a name="进程的引入" class="anchor-navigation-ex-anchor" href="#进程的引入"><i class="fa fa-link" aria-hidden="true"></i></a>进程的引入</h1>
 <blockquote>
 <p>[!note]</p>
-<p>暂停：保存现场(PSW+PC，寄存器）</p>
+<p>暂停：保存现场(PSW+PC，寄存器)</p>
 <p>推进：恢复现场(寄存器，PSW+PC)</p>
 <p>暂停原因：(1) 自身原因：等待资源，启动IO  (2) 剥夺CPU—给其它程序运行机会</p>
 </blockquote>
@@ -2741,7 +2741,7 @@
 <p>进程是程序和数据一道通过处理器执行时所发生的活动</p>
 <p>进程是具有一定独立功能的程序关于一个数据集合的一次运行活动.</p>
 <ol>
-<li>进程是进程实体的运行过程，是系统进行资源分配和<strong>调度（对于没有内核级线程的前提下）</strong>的一个独立单位。</li>
+<li>进程是进程实体的运行过程，是系统进行资源分配和<strong>调度（在没有内核级线程的前提下）</strong>的一个独立单位。</li>
 </ol>
 <p>[!important]</p>
 <p>动态：是程序的一次执行过程。<strong>同一程序多次执行会对应多个进程</strong>。这是进程和程序的本质差异</p>
@@ -2756,9 +2756,9 @@
 <p>[!note]</p>
 <ul>
 <li>创建态：系统创建进程，操作系统给进程分配系统资源、PCB等等</li>
-<li>就绪态：已经具备运行条件，等待空闲的CPU，进行调用</li>
-<li>运行态：当CPU处于空闲阶段就会在就绪态的进程里面选择一个进行执行，也就是把CPU占据进入了运行态，一核的CPU就只可以一次运行一个进程，多少核的CPU可以有多少个进程处于运行态</li>
-<li>阻塞态：因为某个事件而暂时不可用运行</li>
+<li>就绪态：已经具备运行条件，等待空闲的CPU进行调度</li>
+<li>运行态：当CPU处于空闲状态时，就会在就绪态的进程里面选择一个进行执行，也就是占用CPU进入了运行态；单核CPU一次只能运行一个进程，有多少核的CPU就可以同时有多少个进程处于运行态</li>
+<li>阻塞态：因为等待某个事件而暂时不能运行</li>
 <li>终止态：运行进程从CPU撤销，操作系统就会回收资源、撤销PCB</li>
 </ul>
 </blockquote>
@@ -2789,7 +2789,7 @@
 <p>当调度某进程执行时，需要从该进程的PCB中<strong>查询其状态及优先级等参数</strong></p>
 <p>当调度到某进程后，根据PCB中的现场信息<strong>恢复现场</strong>，并根据PCB中的程序和数据的内存地址找到程序和数据</p>
 <p>进程执行过程中，当需要与其它进程<strong>通信</strong>时，也要访问PCB</p>
-<p>当进程发生进程切换时，需要将现场信息从系统栈弹出，保存于PCB中</p>
+<p>当发生进程切换时，需要将现场信息从系统栈弹出，保存于PCB中</p>
 <p>系统建立进程时建立PCB，撤销进程时撤销PCB.</p>
 </blockquote>
 </li>
@@ -2816,9 +2816,9 @@
 </ul>
 </blockquote>
 </li>
-<li><p>进程的表记</p>
+<li><p>进程的表示</p>
 <blockquote>
-<p><strong>进程的程序</strong>(PCB，代码和数据)称为进程影像(Process Image)</p>
+<p><strong>进程的程序</strong>(PCB，代码和数据)称为进程映像(Process Image)</p>
 <p><img src="assets/image-20250303092201704-1740964924920-3.png" alt="image-20250303092201704"></img></p>
 </blockquote>
 </li>
@@ -2843,7 +2843,7 @@
 <blockquote>
 <p><strong>地址寄存器</strong>:保存当前CPU所访问的内存单元的地址</p>
 <p><strong>通用寄存器</strong>:用于传送和暂存数据，也可参与算术逻辑运算，并保存运算结果</p>
-<p><strong>浮点寄存器</strong>:用于存储浮点数字，它决定着计算机的计算精度。</p>
+<p><strong>浮点寄存器</strong>:用于存储浮点数，它决定着计算机的计算精度。</p>
 <p><strong>SP</strong>(系统栈指针)</p>
 <p><strong>PSW</strong>(程序状态字)</p>
 <p><strong>PC</strong>(指令计数器)</p>
@@ -2934,7 +2934,7 @@
 <ul>
 <li>向系统申请一个空闲<strong>PCB</strong>，并指定唯一的进程标识</li>
 <li><strong>为新进程分配资源</strong></li>
-<li>初始化新进程的PCB<strong>加载程序</strong></li>
+<li>初始化新进程的PCB并<strong>加载程序</strong></li>
 <li>将PCB入<strong>就绪队列</strong>.</li>
 </ul>
 <p>例如：用户登录，作业调度，提供服务，应用请求.</p>
@@ -2957,7 +2957,7 @@
 <p>例如：</p>
 <ul>
 <li>Java语言中，子线程汇聚到父线程</li>
-<li>用于数学计算，例如矩阵。，</li>
+<li>用于数学计算，例如矩阵运算。</li>
 </ul>
 </blockquote>
 </li>
@@ -2966,7 +2966,7 @@
 <p><strong>停止</strong>当前进程的执行</p>
 <p>保存该进程的<strong>现场信息</strong>。</p>
 <p>将进程状态改为<strong>等待</strong>.</p>
-<p>引起进程等待事件，例如：请求系统服务，启动某种操作，新数据未获取，无新工作</p>
+<p>引起进程等待的事件，例如：请求系统服务，启动某种操作，新数据未获取，无新工作</p>
 </blockquote>
 </li>
 <li><p>进程唤醒</p>
@@ -2981,7 +2981,7 @@
 <p>父进程创建子进程与主程序调用子程序区别?</p>
 <ol>
 <li>进程创建子进程后，<strong>父进程与子进程可并发执行</strong></li>
-<li>主程序调用子程序后，<strong>主程序暂停在调用点</strong>，子程序开始执行，直到子程序执行完毕返回，主程序才开始执行</li>
+<li>主程序调用子程序后，<strong>主程序暂停在调用点</strong>，子程序开始执行，直到子程序执行完毕返回，主程序才继续执行</li>
 </ol>
 </blockquote>
 <hr></hr>
@@ -3029,7 +3029,7 @@
 <ul>
 <li><p>进程中一个<strong>相对独立的执行流</strong>。（轻量级进程）</p>
 <blockquote>
-<p>进程是CPU<strong>资源分配</strong>的最小单位</p>
+<p>进程是<strong>资源分配</strong>的最小单位</p>
 <p>线程是CPU调度和执行的最小单位（仅仅对于内核级线程，而用户级线程对于内核透明）</p>
 </blockquote>
 </li>
@@ -3048,7 +3048,7 @@
 <ol>
 <li><strong>调度</strong>：线程作为<strong>调度和分配</strong>的基本单位，进程作为<strong>拥有资源</strong>的基本单位；</li>
 <li><strong>并发性</strong>：不仅进程之间可以并发执行，同一个进程的多个线程之间也可并发执行；</li>
-<li><strong>拥有资源</strong>：进程是拥有资源的一个独立单位，线程不拥有系统资源，但可以访问隶属于进程的资源。进程所维护的是<strong>程序所包含的资源</strong>（静态资源）， 如：地址空间，打开的文件句柄集，文件系统状态，信号处理handler等；线程所维护的<strong>运行相关的资源</strong>（动态资源），如：运行栈，调度相关的控制信息，待处理的信号集等；</li>
+<li><strong>拥有资源</strong>：进程是拥有资源的一个独立单位，线程不拥有系统资源，但可以访问隶属于进程的资源。进程所维护的是<strong>程序所包含的资源</strong>（静态资源）， 如：地址空间，打开的文件句柄集，文件系统状态，信号处理handler等；线程所维护的是<strong>运行相关的资源</strong>（动态资源），如：运行栈，调度相关的控制信息，待处理的信号集等；</li>
 <li><strong>系统开销</strong>：在创建或撤消进程时，由于系统都要为之分配和回收资源，导致系统的开销明显大于创建或撤消线程时的开销。但是进程有独立的地址空间，一个进程崩溃后，在保护模式下不会对其它进程产生影响，而线程只是一个进程中的不同执行路径。线程有自己的堆栈和局部变量，但线程之间没有单独的地址空间，一个进程死掉就等于所有的线程死掉，所以<strong>多进程的程序要比多线程的程序健壮，但在进程切换时，耗费资源较大，效率要差一些。</strong></li>
 </ol>
 <p>联系：</p>
@@ -3071,7 +3071,7 @@
 <h3 id="线程的操作"><a name="线程的操作" class="anchor-navigation-ex-anchor" href="#线程的操作"><i class="fa fa-link" aria-hidden="true"></i></a>线程的操作</h3>
 <ol>
 <li>在进程创建时，同时为该进程创建第一个线程，用以运行程序，在以后适当的时候，通过“<strong>线程创建</strong>”系统调用创建线程</li>
-<li>线程<strong>共享进程的代码段和数据段</strong>。<strong>但是线程有各自的用户栈</strong>，可以独立调用，占用CPU运行</li>
+<li>线程<strong>共享进程的代码段和数据段</strong>。<strong>但是线程有各自的用户栈</strong>，可以被独立调度，占用CPU运行</li>
 <li>当线程被剥夺处理器时，只需将其线程现场保存在该线程对应的栈区</li>
 <li>当进程内的所有线程结束时，意味着进程结束，从而释放进程所占用的所有资源.</li>
 </ol>
@@ -3156,7 +3156,7 @@
 <blockquote>
 <p>由Lib程序支持</p>
 <p>每个task至少一个LWP</p>
-<p>用戶级别线程与LWP可以多对多</p>
+<p>用户级别线程与LWP可以多对多</p>
 <p>LWP对操作系统可见</p>
 <p>只有与LWP相联系的用户线程向前推进</p>
 </blockquote>
@@ -3208,7 +3208,7 @@
 <ol>
 <li><p>作业控制语言(JCL)：描述批处理作业控制意图的语言</p>
 </li>
-<li><p>作业说明书(JCL语句的序列）：一般以特殊符号起始</p>
+<li><p>作业说明书(JCL语句的序列)：一般以特殊符号起始</p>
 </li>
 <li><p>作业控制进程：解释并处理作业说明书的程序，执行作业控制程序的进程.</p>
 </li>
@@ -3238,7 +3238,7 @@
 </ol>
 <h1 id="处理机调度"><a name="处理机调度" class="anchor-navigation-ex-anchor" href="#处理机调度"><i class="fa fa-link" aria-hidden="true"></i></a>处理机调度</h1>
 <ul>
-<li>调度分为三个层次，分别为高级调度，中级调度，初级调度。</li>
+<li>调度分为三个层次，分别为高级调度，中级调度，低级调度。</li>
 </ul>
 <h2 id="高级调度"><a name="高级调度" class="anchor-navigation-ex-anchor" href="#高级调度"><i class="fa fa-link" aria-hidden="true"></i></a>高级调度</h2>
 <ul>
@@ -3274,9 +3274,9 @@
 </blockquote>
 <hr></hr>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3327,7 +3327,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_进程管理","level":"1.6.2","depth":2,"next":{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},"previous":{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/02_进程管理.md","mtime":"2026-06-25T14:57:48.924Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_进程管理","level":"1.6.2","depth":2,"next":{"title":"03_中断和处理器调度","level":"1.6.3","depth":2,"path":"docs/Operating_System/03_中断和处理器调度.md","ref":"docs/Operating_System/03_中断和处理器调度.md","articles":[]},"previous":{"title":"01_概论","level":"1.6.1","depth":2,"path":"docs/Operating_System/01_概论.md","ref":"docs/Operating_System/01_概论.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/02_进程管理.md","mtime":"2026-08-02T03:59:36.439Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

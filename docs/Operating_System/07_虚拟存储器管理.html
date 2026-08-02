@@ -2643,7 +2643,7 @@
 <li><div><a href="#内存页框分配策略静态策略">内存页框分配策略(静态策略)</a><i></i></div></li>
 <li><div><a href="#外存块的分配策略">外存块的分配策略</a><i></i></div></li>
 <li><div><a href="#页面调入时机">页面调入时机</a><i></i></div></li>
-<li><div><a href="#置换算法（淘汰算法">置换算法（淘汰算法</a><i class="level__parent level__item level__parent--opened" state="opened" onclick="var curState = this.getAttribute('state');var nextState = curState === 'opened' ? 'hidden' : 'opened';this.setAttribute('state', nextState);this.className = this.className.split(curState).join(nextState);var list = this.parentNode.nextElementSibling;if (nextState === 'hidden') {    list.style.display = 'none';} else {    list.style.display = 'block';}"></i></div>
+<li><div><a href="#置换算法（淘汰算法）">置换算法（淘汰算法）</a><i class="level__parent level__item level__parent--opened" state="opened" onclick="var curState = this.getAttribute('state');var nextState = curState === 'opened' ? 'hidden' : 'opened';this.setAttribute('state', nextState);this.className = this.className.split(curState).join(nextState);var list = this.parentNode.nextElementSibling;if (nextState === 'hidden') {    list.style.display = 'none';} else {    list.style.display = 'block';}"></i></div>
 <ul>
 <li><div><a href="#最佳淘汰算法">最佳淘汰算法</a><i></i></div></li>
 <li><div><a href="#先进先出fifo">先进先出(FIFO)</a><i></i></div></li>
@@ -2692,7 +2692,7 @@
 <li><p><strong>外存空间划分</strong></p>
 <blockquote>
 <ul>
-<li>静态等长，2^i, 为一块(block)，<strong>块是外存分配的基本单位，也是IO传输的基本单位</strong></li>
+<li>静态等长，2^i，为一块(block)，<strong>块是外存分配的基本单位，也是IO传输的基本单位</strong></li>
 <li>如果需求不足一个完整块，会形成块内<strong>“零头”</strong></li>
 </ul>
 </blockquote>
@@ -2763,7 +2763,7 @@
 <p><img src="assets/image-20250421112501867.png" alt="image-20250421112501867"></img></p>
 <ul>
 <li>缺页中断：在地址映射过程中，当需要访问的页不在内存时</li>
-<li>缺页中断处理程序：将所缺的页从外存调度内存的某个页框中，更新页表和快表</li>
+<li>缺页中断处理程序：将所缺的页从外存调入内存的某个页框中，更新页表和快表</li>
 </ul>
 <p>为了保持各个数据块的数据一致性，需要对页表和快表增加修改标志表明该页面是否被修改</p>
 <hr></hr>
@@ -2802,9 +2802,9 @@
 <h4 id="页面调入时机"><a name="页面调入时机" class="anchor-navigation-ex-anchor" href="#页面调入时机"><i class="fa fa-link" aria-hidden="true"></i></a>页面调入时机</h4>
 <ol>
 <li>请调：发生<strong>缺页中断时调入</strong>，但是调入时进程堵塞</li>
-<li>预调：<strong>将要访问时调入</strong>(根据程序顺序行为，不一定准)。预调可以节省因页故障而等待的时间。预调必须辅以请调（当预先调入依旧缺页中断</li>
+<li>预调：<strong>将要访问时调入</strong>(根据程序顺序行为，不一定准)。预调可以节省因页故障而等待的时间。预调必须辅以请调（当预先调入不准确时依旧会发生缺页中断）</li>
 </ol>
-<h4 id="置换算法（淘汰算法"><a name="置换算法（淘汰算法" class="anchor-navigation-ex-anchor" href="#置换算法（淘汰算法"><i class="fa fa-link" aria-hidden="true"></i></a>置换算法（淘汰算法</h4>
+<h4 id="置换算法（淘汰算法）"><a name="置换算法（淘汰算法）" class="anchor-navigation-ex-anchor" href="#置换算法（淘汰算法）"><i class="fa fa-link" aria-hidden="true"></i></a>置换算法（淘汰算法）</h4>
 <blockquote>
 <p>[!note]</p>
 <ul>
@@ -2820,7 +2820,7 @@
 <h5 id="最佳淘汰算法"><a name="最佳淘汰算法" class="anchor-navigation-ex-anchor" href="#最佳淘汰算法"><i class="fa fa-link" aria-hidden="true"></i></a>最佳淘汰算法</h5>
 <ul>
 <li>淘汰以后不再需要的或者在最长时间以后才会用到的页面。</li>
-<li>页故障率最低，为最理性的淘汰算法。然而，不能实现，因为<strong>无法准确预期页面</strong>“将来”的被访问情况。</li>
+<li>页故障率最低，为最理想的淘汰算法。然而，不能实现，因为<strong>无法准确预期页面</strong>“将来”的被访问情况。</li>
 <li>可以作为衡量其它算法性能的一个标准。</li>
 </ul>
 <h5 id="先进先出fifo"><a name="先进先出fifo" class="anchor-navigation-ex-anchor" href="#先进先出fifo"><i class="fa fa-link" aria-hidden="true"></i></a>先进先出(FIFO)</h5>
@@ -2840,7 +2840,7 @@
 <h5 id="最近最少使用算法lru"><a name="最近最少使用算法lru" class="anchor-navigation-ex-anchor" href="#最近最少使用算法lru"><i class="fa fa-link" aria-hidden="true"></i></a>最近最少使用算法(LRU)</h5>
 <ul>
 <li>淘汰最近一次<strong>访问时间距离当前时间间隔最长</strong>的页面。</li>
-<li>实现：stack，当一页面被访问时, 从栈中取出压到栈顶,</li>
+<li>实现：stack，当一页面被访问时，从栈中取出压到栈顶，</li>
 <li>栈底是: LRU page.</li>
 </ul>
 <p>但是LRU算法的实现开销很大，必须有硬件的支持</p>
@@ -2865,7 +2865,7 @@
 </li>
 <li><p>依据: 活跃访问页面应有较大的访问次数 </p>
 </li>
-<li><p>实现：<strong>记数器</strong>，调入清0，访问增1，淘汰选取最小者</p>
+<li><p>实现：<strong>计数器</strong>，调入清0，访问增1，淘汰选取最小者</p>
 <p>  Suffer: (1) 前期使用多，但以后不用，难换出</p>
 <p>​          (2) 刚调入的页面，引用少，被换出可能大</p>
 </li>
@@ -2931,7 +2931,7 @@
 <ul>
 <li>Δ开始时，全部清0,</li>
 <li>访问：置1</li>
-<li>Δ结束时(新D开始时)访问标志为1的，为该D期间工作集，</li>
+<li>Δ结束时(新Δ开始时)访问标志为1的，为该Δ期间工作集，</li>
 </ul>
 <p>[!note]</p>
 <p>工作集估计：<img src="assets/image-20250423090454516.png" alt="image-20250423090454516"></img></p>
@@ -3058,9 +3058,9 @@
 </ul>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3111,7 +3111,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"next":{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},"previous":{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/07_虚拟存储器管理.md","mtime":"2026-06-25T14:57:48.924Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"07_虚拟存储器管理","level":"1.6.7","depth":2,"next":{"title":"08_文件与文件系统","level":"1.6.8","depth":2,"path":"docs/Operating_System/08_文件与文件系统.md","ref":"docs/Operating_System/08_文件与文件系统.md","articles":[]},"previous":{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/07_虚拟存储器管理.md","mtime":"2026-08-02T03:59:36.439Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

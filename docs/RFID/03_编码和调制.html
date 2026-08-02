@@ -2713,7 +2713,7 @@
 </li>
 <li><p>信号的频谱：指<strong>频率的分布曲线</strong></p>
 <blockquote>
-<p>时域：电压和v和时间t之间的关系，即信号的<strong>幅度随时间变化的曲线</strong>,横轴是时间,纵轴是信号的幅度,一般的正弦波比如f(t)=sinwt就是时域曲线</p>
+<p>时域：电压v和时间t之间的关系，即信号的<strong>幅度随时间变化的曲线</strong>,横轴是时间,纵轴是信号的幅度,一般的正弦波比如f(t)=sinwt就是时域曲线</p>
 <p>频域：电压v在频率轴上的分布，即信号的<strong>幅度与频率</strong>的关系,函数比较复杂,可能是不连续的</p>
 </blockquote>
 </li>
@@ -2739,7 +2739,7 @@
 <li><p>传输损耗与失真</p>
 <blockquote>
 <p><strong>衰减</strong>：对于无线信道，衰减和<strong>距离、空气成分和电波频率</strong>有关</p>
-<p><strong>延迟变形</strong>：不同频率的成分在传输介质中<strong>传播速度不同而使信号变形</strong>的现象。个位元的信号成分可能<strong>溢出</strong>到其他位元，从而引起串扰。</p>
+<p><strong>延迟变形</strong>：不同频率的成分在传输介质中<strong>传播速度不同而使信号变形</strong>的现象。一个位元的信号成分可能<strong>溢出</strong>到其他位元，从而引起串扰。</p>
 <p><strong>噪声</strong>：在信号传输过程中，经常遇到的干扰是噪声。</p>
 <ul>
 <li>白噪声，热噪声</li>
@@ -2838,7 +2838,7 @@
 </li>
 </ul>
 <h2 id="rfid通信方式"><a name="rfid通信方式" class="anchor-navigation-ex-anchor" href="#rfid通信方式"><i class="fa fa-link" aria-hidden="true"></i></a>RFID通信方式</h2>
-<p>RFID通信是指读写器和标签之间，采用<strong>无线电信号</strong>传输信息，</p>
+<p>RFID通信是指读写器和标签之间采用<strong>无线电信号</strong>传输信息，</p>
 <p>其主要特点是：<strong>通信距离很短</strong></p>
 <p><img src="assets/image-20250331185659561.png" alt="image-20250331185659561"></img></p>
 <h3 id="信号的编码与调制"><a name="信号的编码与调制" class="anchor-navigation-ex-anchor" href="#信号的编码与调制"><i class="fa fa-link" aria-hidden="true"></i></a>信号的编码与调制</h3>
@@ -2856,7 +2856,7 @@
 <ul>
 <li>编码是为了达到某种目的而对<strong>信号进行的一种变换</strong>。其逆变换称为解码或译码。</li>
 <li>编码理论有信源编码、信道编码和保密编码</li>
-<li>其中信道编码：<strong>对信源编码器输出的信号进行再变换</strong>为适合于数字信道的数字信号，包括区分通路、适应信道条件和提高通信可靠性而进行的编码.</li>
+<li>其中信道编码：<strong>对信源编码器输出的信号进行再变换</strong>为适合于数字信道的数字信号，包括为区分通路、适应信道条件和提高通信可靠性而进行的编码。</li>
 </ul>
 <h3 id="数字编码方式"><a name="数字编码方式" class="anchor-navigation-ex-anchor" href="#数字编码方式"><i class="fa fa-link" aria-hidden="true"></i></a>数字编码方式</h3>
 <p>用不同的电平来表示两个二进制数字</p>
@@ -2879,7 +2879,7 @@
 <p>按信号是否归零，信号在上电平（正, 零,负）之间变化</p>
 <ol>
 <li>归零码：码元中间的信号<strong>回归到0电平</strong></li>
-<li><strong>非归零码</strong>：<strong>遇“1“信号电平发生变化</strong>，遇”0”时不变</li>
+<li><strong>非归零码</strong>：<strong>遇“1”信号电平发生变化</strong>，遇“0”时不变</li>
 </ol>
 <p>简单二元码：</p>
 <blockquote>
@@ -2940,7 +2940,7 @@
 <p>曼彻斯特码与数据时钟“异或”，便可恢复出<strong>NRZ码数据信号</strong></p>
 <p>通常,采用曼彻斯特码传输数据信息时,信息块格式：</p>
 <p><img src="assets/image-20250407175541015.png" alt="image-20250407175541015"></img></p>
-<p>起始位采用”1”码,结束位采用无跳变低电平</p>
+<p>起始位采用“1”码，结束位采用无跳变低电平</p>
 <blockquote>
 <p>[!tip]</p>
 <p><strong>11组合</strong>是非法码，出现的原因可能是传输错误或冲突</p>
@@ -2965,7 +2965,7 @@
 <ul>
 <li>将数据的NRZ码变换为<strong>更高频率的脉冲串</strong>，该脉冲串的脉冲波形参数受NRZ码的值0和1调制。</li>
 <li>主要的调制方式为<strong>频移键控FSK和相移键控PSK</strong></li>
-<li>FSK：用于频率低于135 kHz（射频载波频率为125 kHz）主要用于阅读器</li>
+<li>FSK：用于频率低于135 kHz（射频载波频率为125 kHz）的场合，主要用于阅读器</li>
 <li>PSK：<ul>
 <li>PSK1：绝对码<strong>2PSK</strong></li>
 <li>PSK2：相对码<strong>2DPSK</strong></li>
@@ -2983,7 +2983,7 @@
 </ol>
 <h3 id="载波调制解调方式"><a name="载波调制解调方式" class="anchor-navigation-ex-anchor" href="#载波调制解调方式"><i class="fa fa-link" aria-hidden="true"></i></a>载波调制解调方式</h3>
 <ol>
-<li><p>频移键控: FSK：频率在多个频率间进行调制，<strong>125KHz</strong>采用</p>
+<li><p>频移键控: FSK：频率在多个频率间进行调制，<strong>125kHz</strong>采用</p>
 <blockquote>
 <p>利用载波的<strong>频率</strong>变化来传递数字信息，是对载波的频率进行键控。</p>
 <p> 二进制频移键控载波的频率只有<strong>两种变化状态</strong>，在f1和f2两个频率点变化，分别对应1和0</p>
@@ -3047,9 +3047,9 @@
 <p>载波的幅度只有两种变化，分别对应二进制信息的1和0。</p>
 <p><img src="assets/image-20250407183609342.png" alt="image-20250407183609342"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3100,7 +3100,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"03_编码和调制","level":"1.12.3","depth":2,"next":{"title":"04_数据校验和防碰撞算法","level":"1.12.4","depth":2,"path":"docs/RFID/04_数据校验和防碰撞算法.md","ref":"docs/RFID/04_数据校验和防碰撞算法.md","articles":[]},"previous":{"title":"02_RFID基础与前端","level":"1.12.2","depth":2,"path":"docs/RFID/02_RFID基础与前端.md","ref":"docs/RFID/02_RFID基础与前端.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/03_编码和调制.md","mtime":"2026-06-25T14:57:48.965Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"03_编码和调制","level":"1.12.3","depth":2,"next":{"title":"04_数据校验和防碰撞算法","level":"1.12.4","depth":2,"path":"docs/RFID/04_数据校验和防碰撞算法.md","ref":"docs/RFID/04_数据校验和防碰撞算法.md","articles":[]},"previous":{"title":"02_RFID基础与前端","level":"1.12.2","depth":2,"path":"docs/RFID/02_RFID基础与前端.md","ref":"docs/RFID/02_RFID基础与前端.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/RFID/03_编码和调制.md","mtime":"2026-08-02T03:59:36.490Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

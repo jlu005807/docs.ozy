@@ -2688,7 +2688,7 @@
 </ul>
 <h3 id="客户---服务器（cs）"><a name="客户---服务器（cs）" class="anchor-navigation-ex-anchor" href="#客户---服务器（cs）"><i class="fa fa-link" aria-hidden="true"></i></a>客户 - 服务器（C/S）</h3>
 <p>客户 - 服务器（C/S）模型是应用层最核心的通信架构，也是理解 B/S、P2P 等衍生模式的基础。</p>
-<p>C/S 架构是应用层最经典、最核心的通信架构，其本质是 <strong>“主从式” 的应用进程协同模式 </strong></p>
+<p>C/S 架构是应用层最经典、最核心的通信架构，其本质是 <strong>“主从式” 的应用进程协同模式</strong></p>
 <ul>
 <li>客户（Client）：<strong>服务请求方</strong>，是主动发起通信、获取服务的应用进程（如浏览器进程、FTP 客户端进程）；</li>
 <li>服务器（Server）：<strong>服务提供方</strong>，是被动等待请求、提供服务的应用进程（如 Web 服务器进程、DNS 服务器进程）；</li>
@@ -2704,7 +2704,7 @@
 <li>传统互联网服务：文件传输（FTP）、电子邮件（SMTP/POP3）、远程登录（Telnet）、域名解析（DNS）等；</li>
 <li>现代网络服务：手机 APP 服务（微信、淘宝、抖音）、桌面软件服务（QQ、迅雷、Office 365）、企业内部系统（ERP 系统、考勤系统）等。</li>
 </ul>
-<p>C/S方式可以是面向连接的（TCP)，也可以是无连接的（UDP）</p>
+<p>C/S方式可以是面向连接的（TCP），也可以是无连接的（UDP）</p>
 <p>虽然客户端是 “主动请求方”，服务器是 “被动提供方”，但<strong>一旦面向连接的通信关系建立，双方地位平等</strong></p>
 <ul>
 <li>既可以<strong>客户端向服务器</strong>发数据（如你在 APP 上输入消息发送）</li>
@@ -2775,7 +2775,7 @@
 <ul>
 <li>仅运行 1 个服务进程</li>
 <li>按请求顺序 “逐一响应”，处理完一个再处理下一个</li>
-<li>使用无连接的UDP服务进程通常都工作在循环方式，</li>
+<li>使用无连接的UDP服务进程通常都工作在循环方式</li>
 <li>服务进程只使用一个服务套接字。每个客户则使用自己设定端口号的客户套接字（socket）</li>
 </ul>
 <p><img src="assets/image-20251225230044103.png" alt="image-20251225230044103" style="zoom:25%;"></img></p>
@@ -2810,10 +2810,10 @@
 <li><p>每个子域（如.<a href="https://edu.cn/" target="_blank">edu.cn</a>、.<a href="https://baidu.com/" target="_blank">baidu.com</a>）的管理机构，负责维护该子域下 “域名→IP” 的映射记录（即数据库分段）；</p>
 <p><img src="assets/image-20251225230708645.png" alt="image-20251225230708645" style="zoom:25%;"></img></p>
 </li>
-<li><p>根域名服务器：：DNS 域名树的最顶层服务器，不直接存储域名 - IP 映射，仅负责告知 “下一级顶级域服务器的地址”</p>
+<li><p>根域名服务器：DNS 域名树的最顶层服务器，不直接存储域名 - IP 映射，仅负责告知 “下一级顶级域服务器的地址”</p>
 </li>
 <li>顶级域名服务器：根服务器之下，负责管理某一类顶级域（如.com、.edu、.cn、.uk 等）；存储该顶级域下所有二级域服务器的地址</li>
-<li>权限域名服务器：：某一特定子域（区 /zone）的 “权威服务器”，是域名解析的 “终点”（存储最终映射记录）<ul>
+<li>权限域名服务器：某一特定子域（区 /zone）的 “权威服务器”，是域名解析的 “终点”（存储最终映射记录）<ul>
 <li>存储本辖域内所有主机的域名 - IP 映射</li>
 <li>所有主机必须在所属权限服务器注册，确保映射记录的准确性</li>
 <li>若自身无法解析（如子域已进一步细分），会告知下一级权限服务器地址</li>
@@ -2927,7 +2927,7 @@
 </ul>
 </blockquote>
 <h2 id="ftp（文件传输协议）"><a name="ftp（文件传输协议）" class="anchor-navigation-ex-anchor" href="#ftp（文件传输协议）"><i class="fa fa-link" aria-hidden="true"></i></a>FTP（文件传输协议）</h2>
-<p>FTP（文件传输协议）的核心是 “在异构主机间可靠传输文件”，其工作原理围绕<strong>客户机 / 服务器（C/S）架构</strong>展开，通过 “双连接分离控制与数据”“两种工作模式适配不同网络环境”</p>
+<p>FTP（文件传输协议）的核心是 “在异构主机间可靠传输文件”，其工作原理围绕<strong>客户机 / 服务器（C/S）架构</strong>展开，通过 “双连接分离控制与数据”“两种工作模式适配不同网络环境” 实现高效可靠的文件传输</p>
 <p>FTP 本质是 C/S 系统，客户机与服务器通过 “请求 - 执行 - 响应” 的逻辑协同工作：</p>
 <ul>
 <li><strong>FTP 客户机</strong>：运行在用户终端（电脑、服务器）的客户端程序（如 FileZilla、Windows 自带 FTP 客户端），是 “命令发起方”—— 用户通过客户机输入操作指令（如登录、上传、下载），并接收服务器返回的结果（如文件数据、目录列表）。</li>
@@ -2972,7 +2972,7 @@
 </li>
 </ol>
 <h3 id="客户浏览网页基本过程"><a name="客户浏览网页基本过程" class="anchor-navigation-ex-anchor" href="#客户浏览网页基本过程"><i class="fa fa-link" aria-hidden="true"></i></a>客户浏览网页基本过程</h3>
-<p>客户浏览网页的核心是 “浏览器与 Web 服务器的协同交互”，全程围绕 “建立连接→发起请求→传输资源→解析展示” </p>
+<p>客户浏览网页的核心是 “浏览器与 Web 服务器的协同交互”，全程围绕 “建立连接→发起请求→传输资源→解析展示” 展开</p>
 <ol>
 <li>浏览器要和 Web 服务器<strong>先建立TCP可靠的传输通道</strong>，才能传递后续的请求和网页数据。</li>
 <li>浏览器会主动向 Web 服务器发送 <strong>HTTP 请求报文</strong>，核心是传递 “访问需求”。</li>
@@ -2985,9 +2985,9 @@
 <p>URL 由四部分组成，核心结构为：<code>协议://主机:端口/路径</code></p>
 <p><img src="assets/image-20251225233035161.png" alt="image-20251225233035161"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:35
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3038,7 +3038,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"07_应用层","level":"1.7.7","depth":2,"next":{"title":"Database_System","level":"1.8","depth":1,"path":"docs/Database_System/README.md","ref":"docs/Database_System/README.md","articles":[{"title":"01_引言","level":"1.8.1","depth":2,"path":"docs/Database_System/01_引言.md","ref":"docs/Database_System/01_引言.md","articles":[]},{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},{"title":"03_SQL","level":"1.8.3","depth":2,"path":"docs/Database_System/03_SQL.md","ref":"docs/Database_System/03_SQL.md","articles":[]},{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},{"title":"05_高级SQL","level":"1.8.5","depth":2,"path":"docs/Database_System/05_高级SQL.md","ref":"docs/Database_System/05_高级SQL.md","articles":[]},{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"path":"docs/Database_System/07_关系数据库设计.md","ref":"docs/Database_System/07_关系数据库设计.md","articles":[]},{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},{"title":"09_并发控制","level":"1.8.9","depth":2,"path":"docs/Database_System/09_并发控制.md","ref":"docs/Database_System/09_并发控制.md","articles":[]}]},"previous":{"title":"06_传输层","level":"1.7.6","depth":2,"path":"docs/Computer_Networking/06_传输层.md","ref":"docs/Computer_Networking/06_传输层.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/07_应用层.md","mtime":"2026-06-25T14:57:48.427Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"07_应用层","level":"1.7.7","depth":2,"next":{"title":"Database_System","level":"1.8","depth":1,"path":"docs/Database_System/README.md","ref":"docs/Database_System/README.md","articles":[{"title":"01_引言","level":"1.8.1","depth":2,"path":"docs/Database_System/01_引言.md","ref":"docs/Database_System/01_引言.md","articles":[]},{"title":"02_关系模型","level":"1.8.2","depth":2,"path":"docs/Database_System/02_关系模型.md","ref":"docs/Database_System/02_关系模型.md","articles":[]},{"title":"03_SQL","level":"1.8.3","depth":2,"path":"docs/Database_System/03_SQL.md","ref":"docs/Database_System/03_SQL.md","articles":[]},{"title":"04_SQL进阶","level":"1.8.4","depth":2,"path":"docs/Database_System/04_SQL进阶.md","ref":"docs/Database_System/04_SQL进阶.md","articles":[]},{"title":"05_高级SQL","level":"1.8.5","depth":2,"path":"docs/Database_System/05_高级SQL.md","ref":"docs/Database_System/05_高级SQL.md","articles":[]},{"title":"06_E-R模型","level":"1.8.6","depth":2,"path":"docs/Database_System/06_E-R模型.md","ref":"docs/Database_System/06_E-R模型.md","articles":[]},{"title":"07_关系数据库设计","level":"1.8.7","depth":2,"path":"docs/Database_System/07_关系数据库设计.md","ref":"docs/Database_System/07_关系数据库设计.md","articles":[]},{"title":"08_事务","level":"1.8.8","depth":2,"path":"docs/Database_System/08_事务.md","ref":"docs/Database_System/08_事务.md","articles":[]},{"title":"09_并发控制","level":"1.8.9","depth":2,"path":"docs/Database_System/09_并发控制.md","ref":"docs/Database_System/09_并发控制.md","articles":[]}]},"previous":{"title":"06_传输层","level":"1.7.6","depth":2,"path":"docs/Computer_Networking/06_传输层.md","ref":"docs/Computer_Networking/06_传输层.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/07_应用层.md","mtime":"2026-08-02T03:59:35.775Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

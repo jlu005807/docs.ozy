@@ -2704,7 +2704,7 @@
 <blockquote>
 <p>[!tip]</p>
 <ul>
-<li>参与死琐的进程<strong>至少有二个</strong>；</li>
+<li>参与死锁的进程<strong>至少有两个</strong>；</li>
 <li>每个参与死锁的进程<strong>均等待资源</strong>；</li>
 <li>参与死锁的进程中至少<strong>有两个进程占有资源</strong>；</li>
 <li>死锁进程是系统中当前进程集合的一个<strong>子集</strong>。</li>
@@ -2751,7 +2751,7 @@
 <ul>
 <li><strong>圆圆的进程方方资源</strong></li>
 </ul>
-<p>定义: <code>G=(V,E), V=PÈR, P={p1,p2,…,pn}, R={r1,r2,…,rm},</code></p>
+<p>定义: <code>G=(V,E), V=P∪R, P={p1,p2,…,pn}, R={r1,r2,…,rm},</code></p>
 <ul>
 <li><code>E={(pi,rj)}&amp;&amp;{(rj,pi)}, pi属于P, rj属于R.</code></li>
 <li>申请边(pi,rj): pi申请rj；</li>
@@ -2766,7 +2766,7 @@
 <p>[!important]</p>
 <ul>
 <li>资源分配图的约简<ol>
-<li>寻找一个<strong>非孤立且没有请求边</strong>的节点pi, 若无算法结束</li>
+<li>寻找一个<strong>非孤立且没有请求边</strong>的节点pi，若无则算法结束</li>
 <li>去除pi的<strong>所有分配边</strong>使其成为一个孤立节点;</li>
 <li>寻找<strong>所有请求边都可满足</strong>的进程pj, 将pj的所有请求边全部<strong>改为分配边</strong>;</li>
 <li>转步骤1</li>
@@ -2795,7 +2795,7 @@
 </ul>
 <p><img src="assets/image-20250409083904615.png" alt="image-20250409083904615"></img></p>
 <ul>
-<li>进程pi可以申请资源rj中的实例和 对于任意<code>rl</code>，<code>pi</code>当前已占有<code>rl</code>, <code>F(rl)&lt;F(rj)</code>等价</li>
+<li>进程pi可以申请资源rj中的实例，等价于：对于<code>pi</code>当前已占有的任意资源<code>rl</code>，均有<code>F(rl)&lt;F(rj)</code></li>
 </ul>
 <blockquote>
 <p>[!note]</p>
@@ -2853,7 +2853,7 @@
 <p>[!note]</p>
 <p>银行家算法的保守性:</p>
 <ul>
-<li>实际上，如果在不安全状态真正实施资源分配，系统不一定处于死锁状态。因为分配资源后安照，<strong>死锁状态是不安全状态的真子集</strong></li>
+<li>实际上，如果在不安全状态真正实施资源分配，系统不一定处于死锁状态。因为<strong>死锁状态是不安全状态的真子集</strong></li>
 <li>即死锁状态包含于不安全状态，但是安全状态一定不会发生死锁</li>
 </ul>
 </blockquote>
@@ -2886,11 +2886,11 @@
 <ol>
 <li>重新启动</li>
 <li>终止进程：(1) 一次性全部终止；(2) 逐步终止(优先级，代价函数)</li>
-<li>剥夺资源(resource preemption，(1) 逐步剥夺  (2) 一次剥夺</li>
+<li>剥夺资源(resource preemption)：(1) 逐步剥夺  (2) 一次剥夺</li>
 <li>进程回退：参与死锁的进程回退到没有发生死锁的某个点，并由此点开始继续执行</li>
 </ol>
 <h3 id="鸵鸟算法"><a name="鸵鸟算法" class="anchor-navigation-ex-anchor" href="#鸵鸟算法"><i class="fa fa-link" aria-hidden="true"></i></a>鸵鸟算法</h3>
-<p>一个忽略潜在问题的一种算法策略，这种策略对计算机程序可能出现的问题采取无视态度（类似于鸵鸟在遇到危险时将头埋在地里，装作看不见）。鸵鸟算法的使用前提是，问题出现的概率很低。</p>
+<p>一种忽略潜在问题的算法策略，这种策略对计算机程序可能出现的问题采取无视态度（类似于鸵鸟在遇到危险时将头埋在地里，装作看不见）。鸵鸟算法的使用前提是，问题出现的概率很低。</p>
 <p><img src="assets/image-20250409093755283-1744162680764-2.png" alt="image-20250409093755283"></img></p>
 <h2 id="饥饿与活锁"><a name="饥饿与活锁" class="anchor-navigation-ex-anchor" href="#饥饿与活锁"><i class="fa fa-link" aria-hidden="true"></i></a>饥饿与活锁</h2>
 <blockquote>
@@ -2958,19 +2958,19 @@
 <blockquote>
 <p>[!NOTE]</p>
 <p>当S&lt;M+N时，一定没有死锁；</p>
-<p>当S&gt;=M+N时，至少有一个交叉有死锁。</p>
+<p>当S&gt;=M+N时，至少存在一种交叉执行会发生死锁。</p>
 <ul>
 <li>M：资源数量</li>
 <li>N：使用该类资源进程的数量</li>
 <li>S：所有进程所需要该类资源的总量</li>
 </ul>
-<p>反过来求当N个进程，每个进程所需同类资源为x1,x2, ... , xn，则当资源总数M大于等于<code>∑(Xi-1)+1</code></p>
+<p>反过来，若有N个进程，每个进程所需同类资源数为x1,x2, ... , xn，则当资源总数M大于等于<code>∑(Xi-1)+1</code>时，一定不会发生死锁</p>
 <p>这里考虑导致死锁的最坏情况，即每个进程都差一个资源就可以运行，所以在此基础上增多一个资源就可以打破死锁</p>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3021,7 +3021,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"next":{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},"previous":{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/05_死锁与饥饿.md","mtime":"2026-06-25T14:57:48.924Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"05_死锁与饥饿","level":"1.6.5","depth":2,"next":{"title":"06_主存管理","level":"1.6.6","depth":2,"path":"docs/Operating_System/06_主存管理.md","ref":"docs/Operating_System/06_主存管理.md","articles":[]},"previous":{"title":"04_互斥同步与通讯","level":"1.6.4","depth":2,"path":"docs/Operating_System/04_互斥同步与通讯.md","ref":"docs/Operating_System/04_互斥同步与通讯.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Operating_System/05_死锁与饥饿.md","mtime":"2026-08-02T03:59:36.439Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

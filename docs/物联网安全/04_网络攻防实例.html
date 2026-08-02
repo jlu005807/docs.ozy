@@ -2648,10 +2648,10 @@
 
 <h1 id="网络攻防技术"><a name="网络攻防技术" class="anchor-navigation-ex-anchor" href="#网络攻防技术"><i class="fa fa-link" aria-hidden="true"></i></a>网络攻防技术</h1>
 <h2 id="拒绝服务攻击（dos）"><a name="拒绝服务攻击（dos）" class="anchor-navigation-ex-anchor" href="#拒绝服务攻击（dos）"><i class="fa fa-link" aria-hidden="true"></i></a>拒绝服务攻击（DoS）</h2>
-<p>拒绝服务攻击（Denial of Service, DoS）在于对<strong>可用性（Availability）</strong>发起直接打击</p>
+<p>拒绝服务攻击（Denial of Service, DoS）的核心在于对<strong>可用性（Availability）</strong>发起直接打击</p>
 <p>其本质是通过恶意干涉，使得目标系统由于资源枯竭或逻辑崩溃，导致可用性降低或彻底丧失，从而剥夺合法用户获取不中断服务的权利。</p>
 <ul>
-<li>定义：DoS是指任何导致系统崩溃、带宽耗尽或存储空间填满，使得其可用性降低或者失去可用性均称为拒绝服务。</li>
+<li>定义：任何导致系统崩溃、带宽耗尽或存储空间填满，使得其可用性降低或者失去可用性的攻击行为，均称为拒绝服务攻击。</li>
 </ul>
 <p>DoS攻击通过人为制造极端供需失衡，主要演化为两种形式：<strong>带宽攻击</strong>与<strong>连通性攻击</strong>。前者侧重于通过海量垃圾流量充塞网络物理通道，而后者则针对操作系统在处理协议逻辑时的计算与存储上限。</p>
 <table>
@@ -2708,7 +2708,7 @@
 <li><strong>阻截法：</strong> 在路由器端截获目标机回传的 SYN/ACK 分组。</li>
 </ol>
 </li>
-<li><strong>过程描述：</strong> 攻击者发送 SYN，目标机返回 SYN/ACK 并将连接置于半开队列 ，目标机等待永远不会到达的 ACK ， 目标机超时（SYN Timeout）并重发 SYN/ACK。</li>
+<li><strong>过程描述：</strong> 攻击者发送 SYN，目标机返回 SYN/ACK 并将连接置于半开队列，目标机等待永远不会到达的 ACK，目标机超时（SYN Timeout）并重发 SYN/ACK。</li>
 </ul>
 </li>
 </ul>
@@ -2755,7 +2755,7 @@
 </tbody>
 </table>
 <h2 id="分布式拒绝服务（ddos）"><a name="分布式拒绝服务（ddos）" class="anchor-navigation-ex-anchor" href="#分布式拒绝服务（ddos）"><i class="fa fa-link" aria-hidden="true"></i></a>分布式拒绝服务（DDoS）</h2>
-<p>DDoS 攻击利用客户/服务器架构，通过主控端（Master）调度分布在全球的代理端（Agent/Zombie，俗称“肉鸡”）发起协同攻击。将多个计算机联合起来作为攻击平台，对一个或多个目标发动DoS 攻击，从而成倍地提高拒绝服务攻击的威力</p>
+<p>DDoS 攻击利用客户/服务器架构，通过主控端（Master）调度分布在全球的代理端（Agent/Zombie，俗称“肉鸡”）发起协同攻击。将多个计算机联合起来作为攻击平台，对一个或多个目标发动DoS 攻击，从而成倍地提高拒绝服务攻击的威力。</p>
 <ul>
 <li><strong>四部分结构：</strong> 攻击者（幕后）、主控端（发布命令）、代理端（运行 Daemon 进程发起实际攻击）、攻击目标。</li>
 <li>主控端和代理端分别用于控制和实际发起攻击</li>
@@ -2763,7 +2763,7 @@
 <li>攻击阶段分解：<ol>
 <li><strong>安置阶段：</strong> 利用漏洞在海量物联网节点安置端口监督程序（Daemon）。</li>
 <li><strong>指令阶段：</strong> 攻击者向主控端下发激活指令，主控端可在指令发出后立即下线以实现身份隐藏。</li>
-<li><strong>执行阶段：</strong> 数百个代理端同时向目标发起伪装过的残缺数据包或连接请求，形成流量洪峰。、</li>
+<li><strong>执行阶段：</strong> 数百个代理端同时向目标发起伪装过的残缺数据包或连接请求，形成流量洪峰。</li>
 </ol>
 </li>
 </ul>
@@ -2820,7 +2820,7 @@
 <td>传统流量类</td>
 <td>利用大流量的 ICMP 报文（如Ping包）给服务器带来极大负载。</td>
 <td>服务器负载与带宽。</td>
-<td>由于目前很多防火墙<strong>直接过滤</strong>ICMP报文，该攻击<strong>出场率已较低</strong></td>
+<td>由于目前很多防火墙<strong>直接过滤</strong>ICMP报文，该攻击<strong>出场率已较低</strong>。</td>
 </tr>
 </tbody>
 </table>
@@ -2874,7 +2874,7 @@
 <ul>
 <li><strong>严格区分用户权限（最小特权原则）</strong>：不要给普通用户分配建表、删表（<code>Drop Table</code>）等高级权限</li>
 <li><strong>强迫使用参数化语句（★ 最核心防御）</strong>：绝对不能把用户的输入“直接嵌入”到 SQL 语句中；而是通过<strong>参数传递</strong>拼接到SQL语句</li>
-<li><strong>严格验证用户输入（设卡过滤）</strong>：<strong>坚决拒绝包含分号（**</strong>;<strong>**）、注释符、转义序列等容易引发注入的特殊符号</strong></li>
+<li><strong>严格验证用户输入（设卡过滤）</strong>：<strong>坚决拒绝包含分号（;）、注释符、转义序列等容易引发注入的特殊符号</strong></li>
 <li><strong>善用数据库自带的安全参数集合</strong>：SQL Server 提供的 <strong>Parameters 集合</strong>。它自带<strong>类型检查和长度验证</strong>功能</li>
 </ul>
 </li>
@@ -2903,9 +2903,9 @@
 <li><strong>间谍软件（Spyware）与 广告软件（Adware）</strong>：这类通常不搞破坏，但非常烦人。它们潜伏在后台<strong>偷偷记录你的键盘输入（窃取账号）</strong>，或者疯狂弹窗给你强行推送广告。</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.126Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2956,7 +2956,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"next":{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},"previous":{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/04_网络攻防实例.md","mtime":"2026-06-25T14:57:49.235Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"04_网络攻防实例","level":"1.16.4","depth":2,"next":{"title":"05_防火墙技术","level":"1.16.5","depth":2,"path":"docs/物联网安全/05_防火墙技术.md","ref":"docs/物联网安全/05_防火墙技术.md","articles":[]},"previous":{"title":"03_感知层安全","level":"1.16.3","depth":2,"path":"docs/物联网安全/03_感知层安全.md","ref":"docs/物联网安全/03_感知层安全.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/物联网安全/04_网络攻防实例.md","mtime":"2026-08-02T03:59:36.848Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

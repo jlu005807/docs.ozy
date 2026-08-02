@@ -2655,11 +2655,11 @@
 <blockquote>
 <p>shell 是最主要的文本接口</p>
 <p>主机名是 <code>missing</code></p>
-<p>当前的工作目录（”current working directory”）或者说您当前所在的位置是 <code>~</code> (表示 “home”)</p>
+<p>当前的工作目录（“current working directory”）或者说您当前所在的位置是 <code>~</code> (表示 “home”)</p>
 <p><code>$</code> 符号表示您现在的身份不是 root 用户</p>
 </blockquote>
 <ul>
-<li><p>传递的参数中包含空格（例如一个名为 My Photos 的文件夹），用使用单引号，双引号将其包裹起来，要么使用转义符号 <code>\</code> 进行处理（<code>My\ Photos</code>）。</p>
+<li><p>传递的参数中包含空格（例如一个名为 My Photos 的文件夹）时，要么使用单引号、双引号将其包裹起来，要么使用转义符号 <code>\</code> 进行处理（<code>My\ Photos</code>）。</p>
 </li>
 <li><pre><code class="lang-shell">missing:~$ date
 Fri 10 Jan 2020 11:49:31 AM EST
@@ -2667,7 +2667,7 @@ missing:~$ echo hello
 hello
 </code></pre>
 </li>
-<li><p>对于命令<code>date 和 echo</code>,shell 是一个编程环境，所以它具备变量、条件、循环和函数，在 shell 中执行命令时，您实际上是在执行一段 shell 可以解释执行的简短代码，该指令并不是 shell 所了解的编程关键字，那么它会去咨询 <em>环境变量</em> <code>$PATH</code></p>
+<li><p>对于命令 <code>date</code> 和 <code>echo</code>，shell 是一个编程环境，所以它具备变量、条件、循环和函数，在 shell 中执行命令时，您实际上是在执行一段 shell 可以解释执行的简短代码，如果该指令并不是 shell 所了解的编程关键字，那么它会去咨询 <em>环境变量</em> <code>$PATH</code></p>
 </li>
 <li><pre><code class="lang-bash">missing:~$ <span class="hljs-built_in">echo</span> <span class="hljs-variable">$PATH</span>
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
@@ -2677,7 +2677,7 @@ missing:~$ /bin/echo <span class="hljs-variable">$PATH</span>
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 </code></pre>
 </li>
-<li><p>例如：执行 <code>echo</code> 命令时，shell 会在 <code>$PATH</code> 中搜索由 <code>:</code> 所分割的一系列目录，基于名字搜索该程序。（定某个程序名代表的是哪个具体的程序，可以使用 <code>which</code> 程序）。</p>
+<li><p>例如：执行 <code>echo</code> 命令时，shell 会在 <code>$PATH</code> 中搜索由 <code>:</code> 所分隔的一系列目录，基于名字搜索该程序。（要确定某个程序名代表的是哪个具体的程序，可以使用 <code>which</code> 程序）。</p>
 </li>
 <li><p>所以我们也可以绕过 <code>$PATH</code>，通过直接指定需要执行的程序的路径来执行该程序</p>
 </li>
@@ -2685,7 +2685,7 @@ missing:~$ /bin/echo <span class="hljs-variable">$PATH</span>
 <hr></hr>
 <h2 id="在-shell-中导航"><a name="在-shell-中导航" class="anchor-navigation-ex-anchor" href="#在-shell-中导航"><i class="fa fa-link" aria-hidden="true"></i></a>在 shell 中导航</h2>
 <ul>
-<li><p>shell 中的路径是一组被分割的目录，在 Linux 和 macOS 上使用 <code>/</code> 分割</p>
+<li><p>shell 中的路径是一组被分隔的目录，在 Linux 和 macOS 上使用 <code>/</code> 分隔</p>
 </li>
 <li><p>路径 <code>/</code> 代表的是系统的根目录</p>
 <blockquote>
@@ -2742,7 +2742,7 @@ drwxr-xr-x 1 missing  <span class="hljs-built_in">users</span>  4096 Jun 15  201
 <li>若是[ <strong>c</strong> ]则表示为装置文件里面的串行端口设备，例如键盘、鼠标(一次性读取装置)。</li>
 </ul>
 </li>
-<li><p>下来的字符中，以三个为一组，且均为『rwx』 的三个参数的组合。</p>
+<li><p>接下来的字符中，以三个为一组，且均为『rwx』 的三个参数的组合。</p>
 <ul>
 <li>[ r ]代表可读(read)、[ w ]代表可写(write)、[ x ]代表可执行(execute)。</li>
 <li>第一组为『文件拥有者的权限』；</li>
@@ -2870,9 +2870,9 @@ missing:~$ curl --<span class="hljs-built_in">head</span> --silent google.com | 
 <pre><code class="lang-bash">./semester |grep <span class="hljs-string">"last-modified"</span> &gt; last-modified.txt
 </code></pre>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.933Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2923,7 +2923,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"01_the_shell","level":"1.2.1","depth":2,"next":{"title":"02_Shell_Tools_and_Scripting","level":"1.2.2","depth":2,"path":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","ref":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","articles":[]},"previous":{"title":"计算机教育中缺失的一课","level":"1.2","depth":1,"path":"docs/计算机教育中缺失的一课/README.md","ref":"docs/计算机教育中缺失的一课/README.md","articles":[{"title":"01_the_shell","level":"1.2.1","depth":2,"path":"docs/计算机教育中缺失的一课/01_the_shell.md","ref":"docs/计算机教育中缺失的一课/01_the_shell.md","articles":[]},{"title":"02_Shell_Tools_and_Scripting","level":"1.2.2","depth":2,"path":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","ref":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","articles":[]},{"title":"03_Editors_Vim","level":"1.2.3","depth":2,"path":"docs/计算机教育中缺失的一课/03_Editors_Vim.md","ref":"docs/计算机教育中缺失的一课/03_Editors_Vim.md","articles":[]},{"title":"04_Data_Wrangling","level":"1.2.4","depth":2,"path":"docs/计算机教育中缺失的一课/04_Data_Wrangling.md","ref":"docs/计算机教育中缺失的一课/04_Data_Wrangling.md","articles":[]},{"title":"05_Command-line Environment","level":"1.2.5","depth":2,"path":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","ref":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","articles":[]},{"title":"06_Version_Control_Git","level":"1.2.6","depth":2,"path":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","ref":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","articles":[]},{"title":"07_Debugging and Profiling","level":"1.2.7","depth":2,"path":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","ref":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","articles":[]},{"title":"08_Metaprogramming","level":"1.2.8","depth":2,"path":"docs/计算机教育中缺失的一课/08_Metaprogramming.md","ref":"docs/计算机教育中缺失的一课/08_Metaprogramming.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机教育中缺失的一课/01_the_shell.md","mtime":"2026-06-25T14:57:49.287Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"01_the_shell","level":"1.2.1","depth":2,"next":{"title":"02_Shell_Tools_and_Scripting","level":"1.2.2","depth":2,"path":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","ref":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","articles":[]},"previous":{"title":"计算机教育中缺失的一课","level":"1.2","depth":1,"path":"docs/计算机教育中缺失的一课/README.md","ref":"docs/计算机教育中缺失的一课/README.md","articles":[{"title":"01_the_shell","level":"1.2.1","depth":2,"path":"docs/计算机教育中缺失的一课/01_the_shell.md","ref":"docs/计算机教育中缺失的一课/01_the_shell.md","articles":[]},{"title":"02_Shell_Tools_and_Scripting","level":"1.2.2","depth":2,"path":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","ref":"docs/计算机教育中缺失的一课/02_Shell_Tools_and_Scripting.md","articles":[]},{"title":"03_Editors_Vim","level":"1.2.3","depth":2,"path":"docs/计算机教育中缺失的一课/03_Editors_Vim.md","ref":"docs/计算机教育中缺失的一课/03_Editors_Vim.md","articles":[]},{"title":"04_Data_Wrangling","level":"1.2.4","depth":2,"path":"docs/计算机教育中缺失的一课/04_Data_Wrangling.md","ref":"docs/计算机教育中缺失的一课/04_Data_Wrangling.md","articles":[]},{"title":"05_Command-line Environment","level":"1.2.5","depth":2,"path":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","ref":"docs/计算机教育中缺失的一课/05_Command-line_Environment.md","articles":[]},{"title":"06_Version_Control_Git","level":"1.2.6","depth":2,"path":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","ref":"docs/计算机教育中缺失的一课/06_Version_Control_Git.md","articles":[]},{"title":"07_Debugging and Profiling","level":"1.2.7","depth":2,"path":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","ref":"docs/计算机教育中缺失的一课/07_Debugging_and_Profiling.md","articles":[]},{"title":"08_Metaprogramming","level":"1.2.8","depth":2,"path":"docs/计算机教育中缺失的一课/08_Metaprogramming.md","ref":"docs/计算机教育中缺失的一课/08_Metaprogramming.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/计算机教育中缺失的一课/01_the_shell.md","mtime":"2026-08-02T03:59:36.917Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

@@ -2670,7 +2670,7 @@
 <blockquote>
 <p>[!note]</p>
 <ul>
-<li><strong>查找亦称检索</strong>。给定一个文件包含n个记录（或称元 素、结点），每个记录都有一个关键词域。一个查找算法， 就是对给定的值K，在文件中找关键词等于K的那个记录。</li>
+<li><strong>查找亦称检索</strong>。给定一个文件包含n个记录（或称元素、结点），每个记录都有一个关键词域。一个查找算法，就是对给定的值K，在文件中找关键词等于K的那个记录。</li>
 <li>查找结果：成功或者失败</li>
 <li>平均查找长度：查找一个元素所作的关键词平均比较次数</li>
 </ul>
@@ -2878,7 +2878,7 @@
 <blockquote>
 <ul>
 <li>便于分析算法的时间效率，采用二叉树表示查找过程</li>
-<li>对于 有序表Rlow , Rlow+1 ,…, Rhigh ，对半查找的二叉判定树T(low,high) 的是按如下递归定义的扩充二叉树： <ul>
+<li>对于有序表Rlow , Rlow+1 ,…, Rhigh ，对半查找的二叉判定树T(low,high) 是按如下递归定义的扩充二叉树： <ul>
 <li>当high-low+1 &lt;= 0时：T(low, high)为空； </li>
 <li>当high-low+1 &gt; 0时，令mid=(low+high)/2 <ul>
 <li>T(low, high)的根结点是mid ； </li>
@@ -2888,9 +2888,9 @@
 </li>
 </ul>
 </li>
-<li>在二叉树中空指针的位置，都增加特殊的结点（空叶结点）， 由此生成的二叉树称为扩充二叉树。称空叶结点为外结点，其余结点为内结点</li>
-<li>对半查找算法的每次 成功查找对应判定树 的一个内结点，元素 比较次数为该结点的深度加1，用于计算查找成功的平均查找长度。</li>
-<li>每次不成功的查找对应判定树的一个外结 点，关键词的比较次 数为该结点的深度。用于计算查找失败的平均查找长度。</li>
+<li>在二叉树中空指针的位置，都增加特殊的结点（空叶结点），由此生成的二叉树称为扩充二叉树。称空叶结点为外结点，其余结点为内结点</li>
+<li>对半查找算法的每次成功查找对应判定树的一个内结点，元素比较次数为该结点的深度加1，用于计算查找成功的平均查找长度。</li>
+<li>每次不成功的查找对应判定树的一个外结点，关键词的比较次数为该结点的深度。用于计算查找失败的平均查找长度。</li>
 </ul>
 </blockquote>
 <ul>
@@ -3094,7 +3094,7 @@
 <li><p>过程</p>
 <blockquote>
 <ol>
-<li>将大数组分成若干子数组（块），每个块中的数值都 比后一块中数值小（块内不要求有序），建一个索引表记录每个子表的起始地址和各块中的最大关键字</li>
+<li>将大数组分成若干子数组（块），每个块中的数值都比后一块中数值小（块内不要求有序），建一个索引表记录每个子表的起始地址和各块中的最大关键字</li>
 <li>先将key依次和索引表中各最大关键字利用对半查找进行比较，确定待查记录所在的块（子表）</li>
 <li>确定了关键字所在的块后，从该块的指针项（指示该子表的第一个记录在表中位置）顺序查找</li>
 </ol>
@@ -3114,8 +3114,8 @@
 <p>[!note]</p>
 <ul>
 <li>一棵二叉树，其各结点关键词互异，且中根序列按其关键词递增排列</li>
-<li>二叉查找树中任一结点P，其左子树中结点的关键词都小于P的关键词，右子树中结点的关键词都大于P的关键词， 且结点P的左右子树也都是二叉查找树。</li>
-<li>查找、插入、删除平均时间复杂度O(logn)，但最坏情况时间复杂度为O(n)（根节点为最大节点或者最小结点</li>
+<li>二叉查找树中任一结点P，其左子树中结点的关键词都小于P的关键词，右子树中结点的关键词都大于P的关键词，且结点P的左右子树也都是二叉查找树。</li>
+<li>查找、插入、删除平均时间复杂度O(logn)，但最坏情况时间复杂度为O(n)（根结点为最大结点或者最小结点）</li>
 </ul>
 </blockquote>
 <pre><code class="lang-cpp"><span class="hljs-keyword">template</span>&lt;<span class="hljs-keyword">class</span> <span class="hljs-title class_">T</span>=<span class="hljs-type">int</span>&gt;
@@ -3165,7 +3165,7 @@
     }
 </code></pre>
 <ul>
-<li>插入：将关键词为K的结点插入二叉查找树，插入后仍为二 叉查找树，若K已在树中，则该节点大小加一。</li>
+<li>插入：将关键词为K的结点插入二叉查找树，插入后仍为二叉查找树，若K已在树中，则该结点大小加一。</li>
 </ul>
 <pre><code class="lang-cpp"><span class="hljs-comment">//当二叉排序树T中不存在关键字等千e.key的数据元素时,则插入该元素</span>
 <span class="hljs-comment">//注意传入二级指针</span>
@@ -3388,7 +3388,7 @@
 <li><p><strong>插入和删除</strong>：先使用二叉查找树的插入/删除方法，但插入/ 删除一个结点后，有可能破坏AVL树的平衡性。因此需对平衡树进行调整，恢复其平衡性，实现这种调整的操作称为“<strong>旋转（Rotation）</strong>”。</p>
 <blockquote>
 <ol>
-<li>插入新结点X后，若AVL树失去平衡，应调整失去平衡的最小子树，即找从<strong>X到根结点的路径上的第一个失衡结点A</strong>， 平衡以 A为根的子树。</li>
+<li>插入新结点X后，若AVL树失去平衡，应调整失去平衡的最小子树，即找从<strong>X到根结点的路径上的第一个失衡结点A</strong>，平衡以A为根的子树。</li>
 <li>调整策略： ①LL型：右转  ②RR型：左转 ③LR型：左转+右转 ④RL型：右转+左转</li>
 </ol>
 </blockquote>
@@ -3428,9 +3428,9 @@
 <blockquote>
 <ol>
 <li>二叉查找树的删除算法进行删除</li>
-<li>沿实际删除点到根结点的路径，向上找第 一个不平衡点为A，平衡以 A为根的子树。</li>
-<li>平衡后，可能使子树A高度变小。这样可能导致A的父结点 不满足平衡性。</li>
-<li>要继续向上考察结点的平衡性，最远可能至根结点， 即最多需要做O(logn)次旋转</li>
+<li>沿实际删除点到根结点的路径，向上找第一个不平衡点为A，平衡以A为根的子树。</li>
+<li>平衡后，可能使子树A高度变小。这样可能导致A的父结点不满足平衡性。</li>
+<li>要继续向上考察结点的平衡性，最远可能至根结点，即最多需要做O(logn)次旋转</li>
 </ol>
 <pre><code class="lang-cpp"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">remove</span><span class="hljs-params">(AVLnode* &amp;root, <span class="hljs-type">int</span> K)</span> </span>{
      <span class="hljs-keyword">if</span>(root==<span class="hljs-literal">NULL</span>) <span class="hljs-keyword">return</span>;
@@ -3704,9 +3704,9 @@
 </ul>
 </blockquote>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.124Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3757,7 +3757,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"09_Search","level":"1.3.1.9","depth":3,"next":{"title":"data_structure","level":"1.3.1.10","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/data_structure.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/data_structure.md","articles":[]},"previous":{"title":"08_Sort","level":"1.3.1.8","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","mtime":"2026-06-25T14:57:48.873Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"09_Search","level":"1.3.1.9","depth":3,"next":{"title":"data_structure","level":"1.3.1.10","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/data_structure.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/data_structure.md","articles":[]},"previous":{"title":"08_Sort","level":"1.3.1.8","depth":3,"path":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","ref":"docs/DataStructure_and_Algorithms/Data_structure/08_Sort.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/DataStructure_and_Algorithms/Data_structure/09_Search.md","mtime":"2026-08-02T03:59:36.374Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../../..","book":{"language":""}});
         });
     </script>
 </div>

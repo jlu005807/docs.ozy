@@ -2766,7 +2766,7 @@
 <ol>
 <li><p>码元速率（波特率）</p>
 </li>
-<li><p><strong>定义</strong>：每秒通过信道传输的 “码元数”（码元是承载数据信息的基本信号单元，比如一个高电平、一个相位变化、一个频率变化）。或者说是每秒中信道的电平变化数</p>
+<li><p><strong>定义</strong>：每秒通过信道传输的 “码元数”（码元是承载数据信息的基本信号单元，比如一个高电平、一个相位变化、一个频率变化）。或者说是每秒钟信道的电平变化数</p>
 </li>
 <li><p><strong>单位</strong>：波特（Baud），1 波特 = 1 个码元 / 秒。</p>
 </li>
@@ -2856,7 +2856,7 @@
 </ul>
 <p>模拟信号的核心是 “连续”—— 它的数值不会突然跳变，而是平滑过渡。</p>
 <ul>
-<li><strong>单模拟信号</strong>：最典型的是正弦波（比如数学里的正弦函数图像），是构成所有复杂模拟信号的 “基本单元”；<ul>
+<li><strong>简单模拟信号</strong>：最典型的是正弦波（比如数学里的正弦函数图像），是构成所有复杂模拟信号的 “基本单元”；<ul>
 <li>简单模拟信号的核心：正弦波三要素（考点重点）；数学表达式是：<em>x</em>(<em>t</em>)=<em>A</em>sin(2<em>π</em>f<em>t</em>+<em>φ</em>)</li>
 <li><strong>振幅 A</strong>：信号的 “强弱程度”（对应声音的 “大小”）；<strong>频率 f</strong>：信号每秒振动的次数（单位：赫兹 Hz），对应 “信号变化的快慢”；<strong>相位 φ</strong>：信号的 “起始位置”</li>
 </ul>
@@ -2934,9 +2934,9 @@
 </ol>
 <p><img src="assets/image-20251210211757182.png" alt="image-20251210211757182" style="zoom: 33%;"></img></p>
 <h5 id="极化编码"><a name="极化编码" class="anchor-navigation-ex-anchor" href="#极化编码"><i class="fa fa-link" aria-hidden="true"></i></a>极化编码</h5>
-<p><strong>采用正、负两种电压（比如 + 5V 和 - 5V），取消低电平（0V）</strong>，从根源上减轻直流分量（正负电压平均后接近 0V）</p>
+<p><strong>采用正、负两种电压（比如 + 5V 和 - 5V），取消零电平（0V）</strong>，从根源上减轻直流分量（正负电压平均后接近 0V）</p>
 <p>（1）<strong>非归零编码</strong>（NRZ：Non-Return to Zero）—— 基础款，应用广</p>
-<p><strong>每个比特间隙内，信号电平保持不变（不回到 0V）</strong>，直到下一个比特才可能变化。分为两种：NRZ-L 和 NRZ-</p>
+<p><strong>每个比特间隙内，信号电平保持不变（不回到 0V）</strong>，直到下一个比特才可能变化。分为两种：NRZ-L 和 NRZ-I</p>
 <p>NRZ-L（非归零电平编码） 是 “电平代表比特”</p>
 <p>NRZ-I（非归零反相编码） 是 “翻转代表比特”：<strong>电平翻转代表1，否则代表0</strong></p>
 <p><img src="assets/image-20251210212009131.png" alt="image-20251210212009131" style="zoom:33%;"></img></p>
@@ -2984,8 +2984,7 @@
 </ul>
 <p><img src="assets/image-20251210212422405.png" alt="image-20251210212422405" style="zoom:33%;"></img></p>
 <p>（4）4B/5B 编码 —— 解决连续 0/1 的终极方案</p>
-<p>4B/5B 编码的目标是 “用 5 个比特表示 4 个比特”，从根源上避免连续 0/1，解决连续0或1导致的同步丢失问
-题；同时提升编码效率。</p>
+<p>4B/5B 编码的目标是 “用 5 个比特表示 4 个比特”，从根源上避免连续 0/1，解决连续0或1导致的同步丢失问题；同时提升编码效率。</p>
 <ul>
 <li>映射关系：4 位二进制数（16 种组合）→ 5 位二进制数（32 种组合中选 16 种）；</li>
 <li>选取原则（关键！）：每个 5 比特码组中，<strong>不含多于 3 个连续 0</strong>，且<strong>不少于 2 个 1</strong>（确保有足够的跳变，避免同步丢失）；</li>
@@ -3034,7 +3033,7 @@
 <li>（4-PSK）：0° 相位 → 00；90° 相位 → 01；180° 相位 → 10；270° 相位 → 11；</li>
 <li>（8-PSK）：8 个相位状态（0°、45°、90°…315°），每个状态表示 3 个比特（比如 000、001…111）</li>
 </ol>
-<p>相移键控星座图” 是 PSK 的直观表示：星座图的 “每个点” 代表一个相位状态；星座图越密集（点数越多），每个状态承载的比特数越多，传输效率越高</p>
+<p>“相移键控星座图” 是 PSK 的直观表示：星座图的 “每个点” 代表一个相位状态；星座图越密集（点数越多），每个状态承载的比特数越多，传输效率越高</p>
 <p><img src="assets/image-20251210215257515.png" alt="image-20251210215257515" style="zoom: 25%;"></img></p>
 </blockquote>
 <h5 id="正交调幅（qam：quadrature-amplitude-modulation）"><a name="正交调幅（qam：quadrature-amplitude-modulation）" class="anchor-navigation-ex-anchor" href="#正交调幅（qam：quadrature-amplitude-modulation）"><i class="fa fa-link" aria-hidden="true"></i></a>正交调幅（QAM：Quadrature Amplitude Modulation）</h5>
@@ -3046,18 +3045,18 @@
 <li>横轴 / 纵轴：代表不同的相位分量；</li>
 <li>每个点的 “位置”：既体现振幅（离原点的距离），又体现相位（与横轴的夹角）；</li>
 </ul>
-<p>两种16相位QAM星座图：</p>
+<p>两种 16-QAM 星座图：</p>
 <p><img src="assets/image-20251210215419436.png" alt="image-20251210215419436" style="zoom:25%;"></img></p>
 <h4 id="模拟—数字编码"><a name="模拟—数字编码" class="anchor-navigation-ex-anchor" href="#模拟—数字编码"><i class="fa fa-link" aria-hidden="true"></i></a>模拟—数字编码</h4>
 <p>模拟 — 数字编码，本质是 “将连续变化的模拟信号（比如声音、温度、电压），转换成离散的二进制比特流（0/1）”，这个过程也叫 “模数转换（A/D 转换）”。</p>
 <p>模拟 — 数字编码要经过 “采样→量化→编码” 三个不可逆步骤：</p>
 <ul>
 <li>采样 —— 将连续的模拟信号离散化；<strong>采样频率（每秒采样次数）必须大于信号最高频率的 2 倍</strong>；</li>
-<li>量化—— 离散的采样值用2进制位数量化；<strong>量化位数（二进制位数）</strong>—— 量化级的数量 = 2^ 量化位数；</li>
-<li>编码—— 对量化后的数据用2进制编码</li>
+<li>量化—— 离散的采样值用二进制位数量化；<strong>量化位数（二进制位数）</strong>—— 量化级的数量 = 2^ 量化位数；</li>
+<li>编码—— 对量化后的数据用二进制编码</li>
 </ul>
 <p>模拟信号→采样点→量化等级→二进制比特流，完成 A/D 编码。</p>
-<p><strong>采样定理:采样频率大于信号最高频率的2倍｡</strong></p>
+<p><strong>采样定理：采样频率大于信号最高频率的2倍。</strong></p>
 <h4 id="模拟-—-模拟编码"><a name="模拟-—-模拟编码" class="anchor-navigation-ex-anchor" href="#模拟-—-模拟编码"><i class="fa fa-link" aria-hidden="true"></i></a>模拟 — 模拟编码</h4>
 <p>本质是 “用一个模拟信号去承载另一个模拟信号”，没有数字化过程，只是对原始模拟信号的参数（振幅、频率）进行调整，方便远距离传输或多信号复用。</p>
 <ul>
@@ -3112,7 +3111,7 @@
 <li>包含较多低频成分，甚至有直流分量（0Hz）：<ul>
 <li>直流分量：信号的平均电平不为 0（比如单极性编码的高电平持续存在，相当于直流）；</li>
 <li>低频成分：信号变化缓慢的部分（比如连续多个 0 对应的低电平，频率接近 0）。</li>
-<li>解决方法：发送设备产生一个高频信号作为基波来承载信息信号((基波称为载波信号)</li>
+<li>解决方法：发送设备产生一个高频信号作为载波来承载信息信号（该高频信号称为载波信号）</li>
 </ul>
 </li>
 <li>传输受限：许多信道不能传输低频或直流分量 —— 比如无线电波信道、传统电话线信道，会过滤掉低频信号，导致基带信号失真或无法传输。</li>
@@ -3132,7 +3131,7 @@
 <p>公式 1：无噪声信道的最大码元速率（波特率上限）<code>B=2×W(单位：Baud)</code>;<code>W</code> 是信道带宽（单位：Hz），<code>B</code>是最大波特率</p>
 <p>公式 2：无噪声信道的最大比特率（数据传输率上限）<em>S</em>=<em>B</em>×log2<em>N</em>=2×<em>W</em>×log2<em>N</em>(单位：bps)；S 是最大比特率，N 是码元状态数</p>
 <h3 id="香农shannon定理"><a name="香农shannon定理" class="anchor-navigation-ex-anchor" href="#香农shannon定理"><i class="fa fa-link" aria-hidden="true"></i></a>香农(Shannon)定理</h3>
-<p>信道总是要受到噪声的干扰，所以需要使用香农定理弥补奈氏准则</p>
+<p>信道总是要受到噪声的干扰，所以需要使用香农定理弥补奈氏准则的不足</p>
 <p>香农定理的核心是：<strong>有噪声时，信道的最大传输速率（信道容量）由 “信道带宽” 和 “信噪比” 共同决定</strong>，与码元状态数无关，它为现实信道的传输能力划定了理论上限。</p>
 <p>噪声环境中有限带宽介质信道的最大传输速率C与信道带宽和信号噪声功率比之间的关系</p>
 <p><em>C</em>=<em>W</em>×log2(1+<em>S</em>/<em>N</em>)（单位：bps）</p>
@@ -3299,7 +3298,7 @@
 <ul>
 <li>本质：FDM 在<strong>光纤通信</strong>中的特殊应用 —— 把 “频率” 换成 “光的波长”；</li>
 <li>用多个激光器产生不同波长的激光（每个波长 = 一个独立信道），将多路光信号调制到不同波长上，通过合波器合并后，在单根光纤中传输；</li>
-<li>同时各个信道之间也有类似于FDM一样的隔离频带</li>
+<li>同时各个信道之间也有类似于 FDM 的隔离频带</li>
 <li>接收端用分波器将不同波长的光信号分离，分别解调还原数据。</li>
 </ul>
 <p><img src="assets/image-20251211223121055.png" alt="image-20251211223121055" style="zoom:33%;"></img></p>
@@ -3378,9 +3377,9 @@
 <p>电路交换过程包括：电路建立、数据传输、电路拆除</p>
 <p><img src="assets/image-20251212143836122.png" alt="image-20251212143836122" style="zoom:33%;"></img></p>
 <h3 id="报文交换"><a name="报文交换" class="anchor-navigation-ex-anchor" href="#报文交换"><i class="fa fa-link" aria-hidden="true"></i></a>报文交换</h3>
-<p>报文交换是<strong>第二代数据交换技术</strong>，核心标签就是你提到的<strong>存储转发</strong>—— 它彻底改变了电路交换 “独占链路” 的模式，也是分组交换技术的前身。</p>
+<p>报文交换是<strong>第二代数据交换技术</strong>，核心标签就是<strong>存储转发</strong>—— 它彻底改变了电路交换 “独占链路” 的模式，也是分组交换技术的前身。</p>
 <ul>
-<li>通信双方不需要提前建立物理通路，发送方直接将完整的<strong>报文</strong>（发送到网络中。</li>
+<li>通信双方不需要提前建立物理通路，发送方直接将完整的<strong>报文</strong>发送到网络中。</li>
 <li>网络中的中间节点（如交换机、路由器）收到完整报文后，先将其<strong>全部存入本地缓存</strong>；然后校验转发</li>
 <li><strong>传输延迟极大</strong>：中间节点必须等待<strong>整个报文完全接收并校验完毕</strong>，才能开始转发。</li>
 <li>同时报文错误后，重传的代价很大，必须传递整个大报文</li>
@@ -3389,8 +3388,8 @@
 <p>分组交换的核心是<strong>将较长的报文拆分为较短的数据包，以包为单位存储转发</strong></p>
 <ul>
 <li>在报文交换的基础上，将完整的长报文拆分成若干个<strong>等长的短数据单元</strong>。</li>
-<li>给每个短数据单元<strong>附加通信控制信息</strong>，最终形成一个独立的<strong>分组（Packet）</strong>。比如源IP，目的IP，分组编号以及校验码等</li>
-<li>包长度一般比报文短得多，只要包到达后就可以转发，不必等待报文全部到达，缩短传输延迟；类似于”流水线“</li>
+<li>给每个短数据单元<strong>附加通信控制信息</strong>，最终形成一个独立的<strong>分组（Packet）</strong>。比如源IP、目的IP、分组编号以及校验码等</li>
+<li>包长度一般比报文短得多，只要包到达后就可以转发，不必等待报文全部到达，缩短传输延迟；类似于“流水线”</li>
 <li>同时<strong>容错性强</strong>：单个分组传输失败（比如丢失、损坏），只需重传这一个分组，无需重传整个报文</li>
 </ul>
 <p>分组交换的两种类型</p>
@@ -3408,7 +3407,7 @@
 </li>
 <li><p>虚电路：有连接、有序传输的 “逻辑专线”</p>
 <blockquote>
-<p>虚电路是 <strong>“分组交换 + 电路交换” 的结合体 </strong>;核心是 “维持同一次通信的所有包的关系，<strong>提前选定路径</strong>”</p>
+<p>虚电路是 <strong>“分组交换 + 电路交换” 的结合体</strong>；核心是 “维持同一次通信的所有包的关系，<strong>提前选定路径</strong>”</p>
 <ul>
 <li><strong>同一次通信的所有包维持关系，提前选定路径</strong></li>
 <li><strong>传输分组时仅需携带虚电路号，减少开销</strong></li>
@@ -3478,7 +3477,7 @@
 <ul>
 <li><strong>发送方操作：添加冗余码</strong>，按照<strong>预设的校验规则</strong>计算出一段<strong>冗余码</strong>，将数据和冗余码一起发送</li>
 <li><strong>接收方操作：规则校验</strong>：接收方收到 “原始数据 + 冗余码” 后，<strong>使用和发送方完全相同的校验规则</strong>重新计算；</li>
-<li><strong>编码效率</strong>：数据信息在整个发送信息中的比重，即<em>R</em>=<em>n/k</em>=原始数据比特数/(原始数据比特数+冗余码比特数)；</li>
+<li><strong>编码效率</strong>：数据信息在整个发送信息中的比重，即<em>R</em>=<em>k/n</em>=原始数据比特数/(原始数据比特数+冗余码比特数)；</li>
 </ul>
 <p>检错码 vs 纠错码</p>
 <ul>
@@ -3495,7 +3494,7 @@
 <p>奇偶校验码是最简单、最常用的检错码，核心是通过<strong>添加 1 位校验位</strong>，让数据中 “1” 的个数满足 “奇数” 或 “偶数” 规则，以此检测传输错误。</p>
 <ol>
 <li>偶校验：让 <code>数据单元 + 校验位</code> 中 <strong>“1” 的总数为偶数</strong>；<em>r</em>=<em>b</em>1⊕<em>b</em>2⊕<em>b</em>3⊕⋯⊕<em>bm</em></li>
-<li>奇校验：让 <code>数据单元 + 校验位</code> 中 <strong>“1” 的总数为奇数</strong>；<em>r</em>=<em>b</em>1⊕<em>b</em>2⊕<em>b</em>3⊕⋯⊕<em>b</em>m⊕1`即在偶校验结果的基础上<strong>异或 1</strong>，翻转结果的奇偶性；</li>
+<li>奇校验：让 <code>数据单元 + 校验位</code> 中 <strong>“1” 的总数为奇数</strong>；<em>r</em>=<em>b</em>1⊕<em>b</em>2⊕<em>b</em>3⊕⋯⊕<em>b</em>m⊕1，即在偶校验结果的基础上<strong>异或 1</strong>，翻转结果的奇偶性；</li>
 </ol>
 <p>发送方发送数据时，连同校验位<code>r</code>一起发送；接收方根据结果，判断是否发生差错</p>
 <p>当传输<strong>多块数据</strong>时，单一的 “逐块校验”（垂直校验）检错能力有限，因此衍生出水平校验和纵横校验</p>
@@ -3528,7 +3527,7 @@
 </tr>
 <tr>
 <td><strong>水平偶校验</strong></td>
-<td>1. 多块数据中<strong>同一位的奇数个错误</strong>（如块 1、块 3 的第 2 位同时翻转，共 2 个？不，奇数个：块 1、块 3、块 4 的第 2 位翻转，共 3 个）2. 单个数据单元内的<strong>突发错误</strong>（连续多个比特翻转，若总数为奇数）</td>
+<td>1. 多块数据中<strong>同一位的奇数个错误</strong>（如块 1、块 3、块 4 的第 2 位同时翻转，共 3 个）2. 单个数据单元内的<strong>突发错误</strong>（连续多个比特翻转，若总数为奇数）</td>
 <td>1. 多块数据中同一位的<strong>偶数个错误</strong>2. 同一数据单元内的偶数个比特错误</td>
 </tr>
 <tr>
@@ -3541,7 +3540,7 @@
 <h3 id="循环冗余校验码（crc）"><a name="循环冗余校验码（crc）" class="anchor-navigation-ex-anchor" href="#循环冗余校验码（crc）"><i class="fa fa-link" aria-hidden="true"></i></a>循环冗余校验码（CRC）</h3>
 <p>CRC 的本质是<strong>基于 “模 2 除法” 的余数校验</strong></p>
 <ol>
-<li>通信双方提前约定一个<strong>生成多项式Gx)</strong>（相当于校验规则）；如 G(x)=x^4+x^3+1=11001，即m=4</li>
+<li>通信双方提前约定一个<strong>生成多项式G(x)</strong>（相当于校验规则）；如 G(x)=x^4+x^3+1=11001，即m=4</li>
 <li>发送方将待发送数据 <em>U</em>(<em>x</em>) 左移 <em>m</em> 位（<em>m</em> 是 <em>G</em>(<em>x</em>) 的最高阶数），再用模 2 除法除以 <em>G</em>(<em>x</em>)，得到 <em>m</em> 位余数 <em>R</em>(<em>x</em>)；</li>
 <li>发送方将余数 <em>R</em>(<em>x</em>) 拼接在原始数据 <em>U</em>(<em>x</em>) 末尾，形成完整传输数据；</li>
 <li>接收方用同样的<em>G</em>(<em>x</em>)对收到的完整数据做模 2 除法：<ul>
@@ -3572,14 +3571,14 @@
 <ol>
 <li><strong>能检测出所有奇数位的突发性错误</strong>：无论错误比特数是 3、5、7 等奇数，CRC 都能 100% 检测；</li>
 <li><strong>能检测出所有长度小于 r 的突发性错误</strong>：比如 <em>r</em>=4，长度 1~3 位的连续错误，100% 检测；</li>
-<li><strong>检测长度为 r+1 的突发性错误的概率为(2^r-1)/2^r</strong>：比如 <em>r</em>=4，长度 5 位的突发错误，检测概率为 15/16=93.75%；</li>
-<li><strong>检测长度大于r+1 的突发性错误的概率为(2^r-1)/2^r </strong>：概率同样极高。</li>
+<li><strong>检测长度为 r+1 的突发性错误的概率为(2^(r-1)-1)/2^(r-1)</strong>：比如 <em>r</em>=4，长度 5 位的突发错误，检测概率为 7/8=87.5%；</li>
+<li><strong>检测长度大于 r+1 的突发性错误的概率为(2^r-1)/2^r</strong>：概率同样极高，比如 <em>r</em>=4 时为 15/16=93.75%。</li>
 </ol>
 <p><strong>CRC-32</strong> 是应用最广的标准，生成多项式为：</p>
 <p><img src="assets/image-20251213215920245.png" alt="image-20251213215920245"></img></p>
 <h3 id="校验和"><a name="校验和" class="anchor-navigation-ex-anchor" href="#校验和"><i class="fa fa-link" aria-hidden="true"></i></a>校验和</h3>
 <p> 发送方通过 “求和 + 取反” 生成校验和，接收方通过 “求和 + 校验” 判断数据是否出错，核心规则是<strong>二进制加法 + 进位循环 + 按位取反</strong>。</p>
-<p><strong>数据分段</strong>：待传输的数据被分成 <strong>4 个 8 比特（1 字节）的数据段</strong>；整个数据单元分成大小都为n（一般为16）</p>
+<p><strong>数据分段</strong>：待传输的数据被分成 <strong>4 个 8 比特（1 字节）的数据段</strong>；一般地，整个数据单元被分成大小均为 n 位（通常为 16 位）的数据段</p>
 <ul>
 <li>加法：<strong>二进制无符号加法</strong>，产生的进位需<strong>循环加到结果的最低位</strong>（这是校验和的关键规则即<strong>反码加法</strong>）；</li>
 <li>取反：<strong>按位取反</strong>，0 变 1，1 变 0；</li>
@@ -3600,9 +3599,9 @@
 </ol>
 <p><img src="assets/image-20251213220716461.png" alt="image-20251213220716461" style="zoom: 33%;"></img></p>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:48
+2026-08-02 03:59:35
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.934Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -3653,7 +3652,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_数据通信基础","level":"1.7.2","depth":2,"next":{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},"previous":{"title":"01_概述","level":"1.7.1","depth":2,"path":"docs/Computer_Networking/01_概述.md","ref":"docs/Computer_Networking/01_概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/02_数据通信基础.md","mtime":"2026-06-25T14:57:48.427Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_数据通信基础","level":"1.7.2","depth":2,"next":{"title":"03_物理层","level":"1.7.3","depth":2,"path":"docs/Computer_Networking/03_物理层.md","ref":"docs/Computer_Networking/03_物理层.md","articles":[]},"previous":{"title":"01_概述","level":"1.7.1","depth":2,"path":"docs/Computer_Networking/01_概述.md","ref":"docs/Computer_Networking/01_概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/Computer_Networking/02_数据通信基础.md","mtime":"2026-08-02T03:59:35.774Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

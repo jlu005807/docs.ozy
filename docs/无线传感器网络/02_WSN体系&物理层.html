@@ -2658,19 +2658,19 @@
 <h2 id="传感器网络节点协议栈"><a name="传感器网络节点协议栈" class="anchor-navigation-ex-anchor" href="#传感器网络节点协议栈"><i class="fa fa-link" aria-hidden="true"></i></a>传感器网络节点协议栈</h2>
 <p>传感器网络节点协议栈是无线传感器网络（WSN）的 “核心骨架”</p>
 <p>本质是一套<strong>分层协作 + 跨层管理</strong>的技术体系</p>
-<p>既通过<strong>五层协议栈</strong>实现 “数据传输从底层到上层的标准化流转”</p>
+<p>既通过<strong>五层协议栈</strong>实现 “数据传输从底层到上层的标准化流转”，又通过<strong>管理平台</strong>实现跨层的统一管理</p>
 <ol>
 <li><p>物理层：协议栈的 “基础设施层”，直接对接无线信道（如射频、光、超声波）；</p>
 <ul>
-<li>实现 “数字比特流” 与 “无线信号” 的相互转换，实现简单､强壮的信号调制和数据收发</li>
-<li>选择传输媒体（射频 / 光 / 超声波）、确定工作频率、信号调制解调（ASK、FSK、PSK)、能量感知（检测信号强度）；</li>
+<li>实现 “数字比特流” 与 “无线信号” 的相互转换，实现简单、健壮的信号调制和数据收发</li>
+<li>选择传输媒体（射频 / 光 / 超声波）、确定工作频率、信号调制解调（ASK、FSK、PSK）、能量感知（检测信号强度）；</li>
 </ul>
 </li>
 <li><p>数据链路层：负责 “相邻节点之间的直接通信管理”（只处理近距离、直接可达的节点交互）；</p>
 <ul>
 <li>负责 “相邻节点之间的直接通信管理”</li>
 <li>把物理层传来的 “零散比特流” 包装成 “数据帧”，确保相邻节点间传输 “无错、有序、高效”；<ul>
-<li>数据组帧，媒体访问控制（MAC)，差错控制，链路管理</li>
+<li>数据组帧，媒体访问控制（MAC），差错控制，链路管理</li>
 </ul>
 </li>
 </ul>
@@ -2678,7 +2678,7 @@
 <li><p>网络层：负责 “跨节点、多跳的数据路径规划”</p>
 <ul>
 <li>路由发现（找到从数据源到 Sink 节点的可用路径）、路由选择（选最优路径，如能量消耗最少、延迟最小）、路由维护（路径失效时重新找路，如节点移动 / 故障）；</li>
-<li>基于局部拓扑信息；数据为中心</li>
+<li>基于局部拓扑信息；以数据为中心</li>
 </ul>
 </li>
 <li><p>传输层：负责 “Sink 节点与传感器节点之间的端到端数据流控制”（确保数据从源头到终点的整体可靠）；</p>
@@ -2704,9 +2704,9 @@
 <p>WSN 物理层的无线通信，本质是 “靠电磁波当‘载体’，通过发射机和接收机的‘信号转换’，实现无实体线路的信息交换”。</p>
 <p><img src="assets/image-20251221223344779.png" alt="image-20251221223344779"></img></p>
 <ol>
-<li>发射机：将<strong>原始信号转换</strong>成更适合在给定传输介质上传输信号的设备电路｡</li>
+<li>发射机：将<strong>原始信号转换</strong>成更适合在给定传输介质上传输的信号的设备电路。</li>
 <li>信道：信号传输的载体</li>
-<li>接收机：从传输介质接受发射的信号并将其<strong>转换回原始形式</strong>的设备电路</li>
+<li>接收机：从传输介质接收发射的信号并将其<strong>转换回原始形式</strong>的设备电路</li>
 </ol>
 <hr></hr>
 <h3 id="无线通信频段"><a name="无线通信频段" class="anchor-navigation-ex-anchor" href="#无线通信频段"><i class="fa fa-link" aria-hidden="true"></i></a>无线通信频段</h3>
@@ -2740,7 +2740,7 @@
 </ul>
 <p>衍射（绕射）：信号的 “绕障能力”</p>
 <ul>
-<li>无线电波遇到障碍物时，不会被完全阻挡，，<strong>沿着障碍物边缘弯曲传播</strong>，到达障碍物后方的接收点，这个过程叫衍射（也叫绕射）。</li>
+<li>无线电波遇到障碍物时，不会被完全阻挡，而是<strong>沿着障碍物边缘弯曲传播</strong>，到达障碍物后方的接收点，这个过程叫衍射（也叫绕射）。</li>
 <li>绕障能力与<strong>波长正相关</strong>—— 波长越长（频率越低），绕障能力越强</li>
 <li>衍射后的信号会发生偏转</li>
 </ul>
@@ -2801,11 +2801,11 @@
 </ol>
 <h3 id="调制与解调"><a name="调制与解调" class="anchor-navigation-ex-anchor" href="#调制与解调"><i class="fa fa-link" aria-hidden="true"></i></a>调制与解调</h3>
 <p>调制与解调是 WSN 物理层 “信号适配无线传输” 的核心技术，本质是 “给数字信号装载体、传出去、再还原” 的完整流程</p>
-<p>调制（Modulation）：把信号转换成适合在信道中传输的形式的一种过程；具体来说就是来自<strong>信道字符集</strong>的每一个符号被映射为一个或者有限多个波形（Waveforms），也称<strong>码元(码片)</strong>，且波形长度相同。承载信息量的基本信号单位 </p>
+<p>调制（Modulation）：把信号转换成适合在信道中传输的形式的一种过程；具体来说就是来自<strong>信道字符集</strong>的每一个符号被映射为一个或者有限多个波形（Waveforms），也称<strong>码元（码片）</strong>，且波形长度相同。码元是承载信息的基本信号单位。</p>
 <p>其中，波形的长度为符号持续期，也称符号周期</p>
 <p>解调（Demodulation）：调制的逆过程，其作用是将已调信号中的调制信号恢复出来</p>
 <ul>
-<li><strong>基带信号</strong>：传感器采集的 “原始数据”，是符号的序列（不一定是0/1），其中符号来自信道字符集。并且根据字符集的数量分为二进制调制（两个符号），多进制调制。</li>
+<li><strong>基带信号</strong>：传感器采集的 “原始数据”，是符号的序列（不一定是0/1），其中符号来自信道字符集。并且根据字符集中符号的数量分为二进制调制（两个符号）和多进制调制。</li>
 <li><strong>载波信号</strong>：高频周期性振荡信号（如 2.4GHz 正弦波）</li>
 <li><strong>载波调制</strong>：用基带信号控制载波的参数（幅度、频率、相位），让原始数据具备无线传输能力；</li>
 <li><strong>已调信号</strong>：载波被基带信号 “改造” 后形成的信号，兼具传输能力和数据承载能力；</li>
@@ -2850,19 +2850,19 @@
 <li><p>关键公式：数据率（bps）= 符号速率（波特）× 单个波形编码比特数</p>
 <p>（例：4 进制调制，符号速率 1000 波特，单个符号编 2 比特→数据率 = 2000bps）。</p>
 <ul>
-<li>符号速率（Symbol rate），也称码元传输速率、传码率，是单位时间内传输的符号个数。是符号周期的倒数。单位为“波特”,又称波特率，常用符号"Baud"表示，简写为"B"</li>
+<li>符号速率（Symbol rate），也称码元传输速率、传码率，是单位时间内传输的符号个数。是符号周期的倒数。单位为“波特”，又称波特率，常用符号"Baud"表示，简写为"B"</li>
 <li>对于二进制调制而言，符号速率=“比特率”</li>
 </ul>
 </li>
 </ul>
 <h4 id="噪声和干扰"><a name="噪声和干扰" class="anchor-navigation-ex-anchor" href="#噪声和干扰"><i class="fa fa-link" aria-hidden="true"></i></a>噪声和干扰</h4>
-<p>对于发送端来说，多径传播会导致信号失真，传播过程中则噪声和干扰会导致信号失真</p>
+<p>对于发送的信号来说，多径传播会导致信号失真，传播过程中的噪声和干扰也会导致信号失真</p>
 <ul>
 <li><strong>噪声</strong>：导体电子热运动产生的 “固有杂音”（加性高斯白噪声 AWGN），无法避免，会让信号失真；</li>
 <li><strong>干扰</strong>：外部无用信号，主要分 3 类：<ol>
 <li>多用户干扰：其他节点同时发射同频段信号；</li>
 <li>同信道干扰：相同频率的干扰源（如附近 WiFi）；</li>
-<li>临信道干扰：邻近频率的干扰源（如相邻信道设备）</li>
+<li>邻信道干扰：邻近频率的干扰源（如相邻信道设备）</li>
 </ol>
 </li>
 </ul>
@@ -2900,7 +2900,7 @@
 <li>全双工通信：双向同时传输（如电话，功耗高，少用）。</li>
 </ul>
 <p><img src="assets/image-20251223182656935.png" alt="image-20251223182656935"></img></p>
-<p>对于WSN 节点 “低功耗、廉价” 的特性，物理层使用分组传输与同步：确保信号 “被正确识别”</p>
+<p>针对 WSN 节点 “低功耗、廉价” 的特性，物理层使用分组传输与同步：确保信号 “被正确识别”</p>
 <ul>
 <li>用串行传输（比特一位一位传），需保证 “码元同步”（识别每个比特起止）和 “字符同步”（识别数据边界）；</li>
 <li>同步实现：发射端先发送 “Training（训练序列）”，接收端校准频率、相位后，再检测帧边界、接收数据；</li>
@@ -2919,9 +2919,9 @@
 <li><strong>电池电压</strong>影响发射功率：电池电压下降（如 1.4V→1.18V）会导致发射功率降低，通信距离缩短。</li>
 </ul>
 <p></p><footer class="page-footer" style="font-size:1.0rem;"><span class="copyright">©<a href="https://jlu005807.github.io/" target="_blank">OZY</a> all right reserved</span><span class="footer-modification">该文件修订时间：
-2026-06-25 14:57:49
+2026-08-02 03:59:36
 </span></footer><script>window.__tbfed_pagefooter_config = {"theme_colors":{"color-theme-1":"#000000ff","color-theme-2":"#d9d9d9ff"}};</script><script src="./gitbook/honkit-plugin-tbfed-pagefooter/footer-theme.js"></script><p></p>
-<!-- Giscus 评论组件开始 - 2026-06-25T14:58:05.125Z -->
+<!-- Giscus 评论组件开始 - 2026-08-02T03:59:47.935Z -->
 <p><script type="text/javascript">
 /* Giscus Theme Mapping and Config */
 window.giscusThemeMapping = {"color-theme-1":"gruvbox","color-theme-2":"dark_dimmed","default":"light","sepia":"preferred_color_scheme","night":"dark_dimmed","white":"light"};
@@ -2972,7 +2972,7 @@ window.giscusConfig = {"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","cate
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"02_WSN体系&物理层","level":"1.10.2","depth":2,"next":{"title":"03_MAC协议","level":"1.10.3","depth":2,"path":"docs/无线传感器网络/03_MAC协议.md","ref":"docs/无线传感器网络/03_MAC协议.md","articles":[]},"previous":{"title":"01_WSN概述","level":"1.10.1","depth":2,"path":"docs/无线传感器网络/01_WSN概述.md","ref":"docs/无线传感器网络/01_WSN概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/02_WSN体系&物理层.md","mtime":"2026-06-25T14:57:49.148Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-06-25T14:58:01.631Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"02_WSN体系&物理层","level":"1.10.2","depth":2,"next":{"title":"03_MAC协议","level":"1.10.3","depth":2,"path":"docs/无线传感器网络/03_MAC协议.md","ref":"docs/无线传感器网络/03_MAC协议.md","articles":[]},"previous":{"title":"01_WSN概述","level":"1.10.1","depth":2,"path":"docs/无线传感器网络/01_WSN概述.md","ref":"docs/无线传感器网络/01_WSN概述.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-lunr","-search","-sharing","search-pro","chapter-fold","expandable-chapters","anchor-navigation-ex","code","page-treeview-simple","flexible-alerts","versions-select","tbfed-pagefooter","add-giscus"],"styles":{"website":"styles/website.css","ebook":"styles/website.css","pdf":"styles/website.css","mobi":"styles/website.css","epub":"styles/website.css"},"pluginsConfig":{"tbfed-pagefooter":{"copyright":"&copy;<a href=\"https://jlu005807.github.io/\">OZY</a>","show_modify_time":true,"font_size":"1.0rem","modify_label":"该文件修订时间：","modify_format":"YYYY-MM-DD HH:mm:ss","show_power":false,"hover":true},"chapter-fold":{},"search-pro":{},"code":{"copyButtons":true},"versions-select":{"type":"branches"},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"anchor-navigation-ex":{"showLevel":false,"associatedWithSummary":true,"mode":"float","showGoTop":true,"printLog":false,"multipleH1":true,"float":{"floatIcon":"fa fa-navicon","showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""},"pageTop":{"showLevelIcon":false,"level1Icon":"","level2Icon":"","level3Icon":""}},"flexible-alerts":{"style":"callout","note":{"label":"Note","icon":"fa fa-info-circle","className":"info"},"tip":{"label":"Tip","icon":"fa fa-lightbulb-o","className":"tip"},"warning":{"label":"Warning","icon":"fa fa-exclamation-triangle","className":"warning"},"danger":{"label":"Attention","icon":"fa fa-ban","className":"danger"}},"versions":{"options":[{"value":"https://jlu005807.github.io/docs.ozy","text":"docs.ozy","selected":true},{"value":"https://jlu005807.github.io/","text":"github.io.ozy"},{"value":"https://jlu005807.github.io/photo.ozy/","text":"photo.ozy"}]},"add-giscus":{"repo":"jlu005807/docs.ozy","repoId":"R_kgDOPrTeig","category":"General","categoryId":"DIC_kwDOPrTeis4CvFgy","theme_config":{"default":"light","color-theme-1":"gruvbox","color-theme-2":"dark_dimmed"}},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"page-treeview-simple":{"copyright":"Copyright © aleen42","minHeaderCount":"1","minHeaderDeep":"1","collapsed":false},"expandable-chapters":{}},"theme":"default","author":"ozy","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"docs.ozy","language":"zh-hans","gitbook":"3.2.3","description":"我的文档站点"},"file":{"path":"docs/无线传感器网络/02_WSN体系&物理层.md","mtime":"2026-08-02T03:59:36.732Z","type":"markdown"},"gitbook":{"version":"6.0.4","time":"2026-08-02T03:59:44.824Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>
